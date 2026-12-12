@@ -1,23 +1,30 @@
-# OPERATION ANNOY HER 4.0 💗 — for Menu, from Visura
+# OPERATION ANNOY HER 8.0 — The Final Experience ❤️ for Menu, from Visura
 
 A personalized interactive prank/love site (single `index.html`, vanilla JS, no backend).
 
 Live: https://visura-algo.github.io/operation-annoy-her/
 
 ## Screens
-1. **HEY MENU!!** welcome.
-2. **MENU, DO YOU LOVE ME?** — YES works; NO dodges (mouse + touch, always on-screen, mercy rule after 9 dodges).
+Midnight rose-gold cinematic redesign with a bottom navigation bar
+(Home · Our Little Questions · Choose Our Story · A Letter for You ·
+The Little Us Generator · Little Surprises).
+
+1. **HEY MENU.** — cinematic welcome with two entries:
+   **GOOD MORNING, MANIKA ☀️** (animated sunrise greeting, skip/replay)
+   and **ENTER OUR LITTLE WORLD ❤️** (loading screen → the YES/NO question).
+2. **MENU, DO YOU LOVE ME?** — YES works; NO dodges (mouse + touch, always on-screen, mercy rule).
 3. **Girlfriend Authentication** — fake scan incl. “Scanning Menu's boyfriend tolerance…”.
-4. **Relationship Quiz (7 questions)** — 5 multiple-choice + 2 open text questions
-   (favourite memory / what to do next). Answers are stored **only in the session** (in-memory
-   JS object, never uploaded). Progress bar + final score.
-4b. **HOW WELL DO YOU KNOW VISURA? 💗** — separate 5-question quiz (favourite colour = Black,
-   dream car = Koenigsegg, dream bike = Kawasaki Ninja H2R, favourite food = Menu ❤️,
-   favourite hobby = Irritating Menu 😂). Options shuffled, instant feedback, score + full review.
+4. **THE LITTLE THINGS ABOUT US ❤️ (24 questions)** — Section A Everyday Connection (8),
+   Section B Little Relationship Moments (8, incl. open text), Section C Imagine Us (8 scenarios).
+   Back/next with saved answers restored, progress by section. Session-only storage; consent sharing.
 5. **Answer summary + sharing** — “SEND MY ANSWERS TO VISURA 💌” opens a confirmation dialog
-   explaining nothing is sent yet. The summary includes **both** quizzes and both scores.
-   From there Menu can use the native share sheet, WhatsApp (`wa.me` link), or copy-to-clipboard.
-   Cancel = nothing happens. No tracking, no accounts.
+   explaining nothing is sent yet; summary includes the 24 answers (+ story choices if played).
+   Native share / WhatsApp / copy-to-clipboard. Cancel = nothing happens. No tracking, no accounts.
+   (The old “How Well Do You Know Visura?” quiz was removed in 8.0.)
+6. **Choose Our Story** — branching texting/calls/date-planning story with multiple endings.
+7. **The Little Us Generator** — random little-moment ideas (texting/calls/meeting/challenges)
+   with favourites. **The Little Time Capsule** 🤫 — four “open when…” envelopes
+   (messages editable via `PERSONAL.capsuleMessages` in `index.html`).
 6. **Secret Surprise Corner** (from the finale) — Infinite Love Button with a love meter,
    The Potato Question 🥔, a Secret Boyfriend Scan, the Official Menu Certificate
    (Professional Visura Annoyer ❤️ — shareable/printable), and a hidden **Good Morning, Manika ❤️**
