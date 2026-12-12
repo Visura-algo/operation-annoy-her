@@ -36,8 +36,9 @@ Intended song: “Sobana (සොබනා)” — Ridma Weerawardena. Only use a
 you have permission to use (don't download/extract it from YouTube).
 
 Until the file exists the player shows a graceful “Our song will play here soon 💗” state.
-The site attempts autoplay on load; browsers that block sound-autoplay show
-“A little song for you, Menu 🎶 — PLAY OUR SONG ❤️”, and music then starts on her first tap.
+The site attempts autoplay on load. Browsers that permit it play immediately; browsers that
+block sound-autoplay show a full-screen gate — “HEY MENU!! 💗 / Tap anywhere to enter ❤️” —
+and Sobana starts on that first tap (autoplay with sound is never guaranteed; browser policy decides).
 One single `<audio>` element plays across all screens (never restarts on navigation),
 with a floating player: play/pause + volume slider (starts at 35%).
 

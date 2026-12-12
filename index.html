@@ -74,6 +74,12 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
 #volWrap{display:flex; align-items:center; gap:4px; flex:0 0 auto}
 #volSlider{width:74px; accent-color:var(--deep); height:48px; margin:0}
 @media (max-width:400px){ #volSlider{width:54px} #songPrompt{white-space:normal} }
+/* autoplay-blocked entry overlay (only shown when the browser refuses sound autoplay) */
+#enterOverlay{position:fixed; inset:0; z-index:90; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+  text-align:center; padding:24px; cursor:pointer; background:linear-gradient(160deg,#ffe6f1 0%, #ffbcd6 55%, #ff9ec4 100%); transition:opacity .6s ease}
+#enterOverlay[hidden]{display:none}
+#enterOverlay.leaving{opacity:0; pointer-events:none}
+#enterOverlay .tap-cta{font-family:'Baloo 2','Nunito',sans-serif; font-size:clamp(22px,6.5vw,32px); font-weight:800; color:var(--deep); animation:bob 1.8s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){ .bg-heart{animation:none !important} }
 .screen.active{display:flex; animation:screenIn .55s cubic-bezier(.22,1,.36,1)}
 @keyframes screenIn{from{opacity:0; transform:translateY(22px) scale(.98)}to{opacity:1; transform:none}}
@@ -199,6 +205,14 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
     <button class="btn btn-small" id="shareCancelBtn" type="button" style="margin-top:12px;background:#fff;border:2px solid #ffd0e2">Cancel</button>
     <p class="hint" id="shareStatus" aria-live="polite"></p>
   </div>
+</div>
+
+<!-- autoplay gate: shown ONLY if the browser blocks sound autoplay on load -->
+<div id="enterOverlay" hidden role="button" tabindex="0" aria-label="Tap anywhere to enter">
+  <span class="big-emoji" aria-hidden="true">💌</span>
+  <h1 class="title">HEY MENU!! 💗</h1>
+  <p class="tap-cta">Tap anywhere to enter ❤️</p>
+  <p class="subtitle" style="margin:0">🎶 Sobana is waiting for you…</p>
 </div>
 
 <main>
@@ -439,17 +453,40 @@ function songUI(){
     songPrompt.textContent= userPausedSong ? 'Tap play to continue our song 💗' : 'Tap PLAY OUR SONG ❤️';
   }
 }
+let interactedWithPage = false;
+const enterOverlay = $('#enterOverlay');
+function maybeShowEnterOverlay(){
+  if(songUnavailable || userPausedSong || interactedWithPage || !song.paused) return;
+  enterOverlay.hidden = false;
+}
+function hideEnterOverlay(){
+  if(enterOverlay.hidden) return;
+  enterOverlay.classList.add('leaving');
+  setTimeout(()=>{ enterOverlay.hidden=true; enterOverlay.classList.remove('leaving');
+    const b=$('#openBtn'); if(b) b.focus({preventScroll:true}); }, reducedMotion?0:650);
+}
+function enterSite(){
+  /* called synchronously inside a user-gesture handler (tap/click/key) — required by iOS Safari */
+  interactedWithPage = true;
+  if(songUnavailable){ hideEnterOverlay(); return; }
+  userPausedSong = false;
+  const p = song.play();
+  if(p && p.then) p.then(()=>{ songUI(); hideEnterOverlay(); }).catch(()=>{ songUI(); /* stay on overlay so she can tap again */ });
+  else { songUI(); hideEnterOverlay(); }
+}
+enterOverlay.addEventListener('pointerdown', e=>{ e.preventDefault(); enterSite(); });
+enterOverlay.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); enterSite(); } });
 function tryPlaySong(){
   if(songUnavailable || userPausedSong) { songUI(); return; }
   const p = song.play();           // browsers block autoplay-with-sound: promise rejects, we handle it
-  if(p && p.catch) p.catch(()=>{ songUI(); });  // blocked -> prompt stays visible, first tap will start it
+  if(p && p.catch) p.catch(err=>{ songUI(); if(err && err.name==='NotAllowedError') maybeShowEnterOverlay(); });
   else songUI();
 }
-song.addEventListener('play', songUI);
+song.addEventListener('play', ()=>{ songUI(); if(!song.paused && !enterOverlay.classList.contains('leaving')) enterOverlay.hidden = true; });
 song.addEventListener('pause', songUI);
-song.addEventListener('error', ()=>{ songUnavailable=true; songUI(); }, true);
+song.addEventListener('error', ()=>{ songUnavailable=true; songUI(); enterOverlay.hidden=true; }, true);
 /* the 404 error can fire before this script runs — re-check shortly after load */
-function markSongUnavailableIfBroken(){ if(song.error || song.networkState===3){ songUnavailable=true; songUI(); } }
+function markSongUnavailableIfBroken(){ if(song.error || song.networkState===3){ songUnavailable=true; songUI(); enterOverlay.hidden=true; } }
 addEventListener('load', markSongUnavailableIfBroken);
 setTimeout(markSongUnavailableIfBroken, 2500);
 playBtn.addEventListener('click', ()=>{
@@ -460,10 +497,12 @@ playBtn.addEventListener('click', ()=>{
 });
 playBtn.addEventListener('dblclick', e=>e.preventDefault());
 volSlider.addEventListener('input', ()=>{ song.volume=parseFloat(volSlider.value); });
-/* attempt autoplay on load; if blocked, start on her first interaction (unless she paused) */
+/* attempt autoplay on load; if blocked, the entry overlay appears and her first tap starts the song */
 tryPlaySong();
+setTimeout(()=>{ if(song.paused) maybeShowEnterOverlay(); }, 1200); // safety net if the rejection was missed
 document.addEventListener('pointerdown', function firstTouch(e){
   if(e.target.closest && e.target.closest('#playSongBtn')) return; // play button handles itself on click
+  interactedWithPage = true;
   if(!userPausedSong && song.paused && !songUnavailable) tryPlaySong();
 }, {capture:true});
 songUI();
