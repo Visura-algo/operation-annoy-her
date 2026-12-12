@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffd6e8">
+<meta name="description" content="OPERATION ANNOY HER 💗 — a cute, funny interactive surprise">
+<title>OPERATION ANNOY HER 💗</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💗</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#ff6b9d; --pink2:#ff8fb8; --deep:#e83e7a; --soft:#ffe3ef; --bg:#ffd9e9;
+  --card:#fff8fb; --ink:#6b2144; --muted:#a85d81; --yes:#ff4d8d; --no:#fff;
+  --radius:28px; --shadow:0 18px 40px rgba(232,62,122,.22);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0; font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif; color:var(--ink);
+  background:
+    radial-gradient(circle at 15% 10%, #ffeef6 0 120px, transparent 121px),
+    radial-gradient(circle at 85% 85%, #ffc7dd 0 160px, transparent 161px),
+    linear-gradient(160deg,#ffe6f1 0%, #ffbcd6 55%, #ff9ec4 100%);
+  background-attachment:fixed; overflow-x:hidden; min-height:100dvh;
+  padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom);
+}
+h1,h2,h3,.display{font-family:'Baloo 2','Nunito',system-ui,sans-serif; line-height:1.15; margin:0}
+p{margin:0}
+button{font-family:inherit; cursor:pointer; touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
+
+/* floating background hearts */
+#bgHearts{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0}
+.bg-heart{position:absolute; bottom:-40px; opacity:0; animation:floatUp linear forwards; font-size:var(--s,20px)}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0deg) scale(.7);opacity:0}12%{opacity:.85}100%{transform:translateY(-105dvh) rotate(35deg) scale(1.15);opacity:0}}
+
+/* top controls */
+#toggles{position:fixed; top:calc(10px + env(safe-area-inset-top)); right:10px; z-index:50; display:flex; gap:8px}
+.toggle-btn{min-height:40px; padding:8px 12px; border-radius:999px; border:2px solid #fff; background:rgba(255,255,255,.9);
+  color:var(--deep); font-weight:800; font-size:13px; box-shadow:0 6px 16px rgba(232,62,122,.2)}
+.toggle-btn[aria-pressed="true"]{background:var(--deep); color:#fff}
+#restartTop{left:10px; right:auto}
+
+/* screens */
+.screen{display:none; min-height:100dvh; position:relative; z-index:1; flex-direction:column; align-items:center; justify-content:center;
+  padding:84px 18px 36px; text-align:center; width:100%; max-width:640px; margin:0 auto}
+.screen.active{display:flex; animation:screenIn .55s cubic-bezier(.22,1,.36,1)}
+@keyframes screenIn{from{opacity:0; transform:translateY(22px) scale(.98)}to{opacity:1; transform:none}}
+.card{background:var(--card); border:3px solid #fff; border-radius:var(--radius); box-shadow:var(--shadow);
+  padding:32px 22px; width:100%; position:relative}
+.sparkle{position:absolute; font-size:20px; animation:twinkle 1.8s ease-in-out infinite}
+@keyframes twinkle{0%,100%{transform:scale(.7) rotate(0deg);opacity:.5}50%{transform:scale(1.25) rotate(20deg);opacity:1}}
+.big-emoji{font-size:64px; display:block; margin-bottom:10px; animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+.title{font-size:clamp(38px,11vw,58px); color:var(--deep); letter-spacing:.5px}
+.subtitle{font-size:clamp(16px,4.6vw,20px); color:var(--muted); font-weight:700; margin:14px auto 4px; max-width:420px}
+.script{font-family:'Dancing Script',cursive; font-size:clamp(22px,6vw,28px); color:var(--pink)}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:56px; padding:14px 28px;
+  border-radius:999px; border:none; font-size:18px; font-weight:800; font-family:'Baloo 2',sans-serif;
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease; text-decoration:none}
+.btn:active{transform:scale(.94)}
+.btn-primary{background:linear-gradient(135deg,var(--yes),var(--deep)); color:#fff; box-shadow:0 12px 26px rgba(232,62,122,.4); margin-top:24px; width:100%; max-width:340px}
+.btn-primary:hover{transform:translateY(-2px) scale(1.02)}
+.btn-yes{background:linear-gradient(135deg,var(--yes),var(--deep)); color:#fff; box-shadow:0 12px 26px rgba(232,62,122,.4); min-width:140px; min-height:60px}
+.btn-no{background:#fff; color:var(--deep); border:3px solid var(--pink2); min-width:120px; min-height:60px; box-shadow:0 8px 18px rgba(232,62,122,.15)}
+.btn-small{background:#ffe3ef; color:var(--deep); min-height:48px; font-size:15px; padding:10px 20px}
+.hint{font-size:13px; color:var(--muted); font-weight:700; margin-top:16px}
+.tease{min-height:26px; font-weight:800; color:var(--deep); margin-top:14px; font-size:16px}
+.pulse{animation:pulseBtn .5s ease}
+@keyframes pulseBtn{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+
+/* NO button arena */
+#noArena{position:relative; width:100%; min-height:230px; margin-top:10px}
+#yesBtn{position:relative; z-index:2}
+#noBtn{position:absolute; z-index:3; transition:left .28s cubic-bezier(.34,1.56,.64,1), top .28s cubic-bezier(.34,1.56,.64,1), transform .2s; will-change:left,top}
+#noBtn.initial{position:relative}
+
+/* progress */
+.progress-wrap{width:100%; max-width:420px; margin:0 auto 18px; text-align:left}
+.progress-label{font-size:13px; font-weight:800; color:var(--muted); margin-bottom:6px}
+.progress{height:14px; background:#ffe3ef; border-radius:999px; overflow:hidden; border:2px solid #fff}
+.progress-bar{height:100%; width:0%; background:linear-gradient(90deg,var(--pink2),var(--deep)); border-radius:999px; transition:width .5s ease}
+
+/* verification */
+.scan-box{width:150px; height:150px; margin:18px auto; border-radius:50%; border:4px solid var(--pink2); position:relative; overflow:hidden; background:#ffeef5; display:flex; align-items:center; justify-content:center; font-size:58px}
+.scan-line{position:absolute; left:6%; right:6%; height:4px; background:var(--deep); box-shadow:0 0 14px var(--deep); animation:scan 1.1s ease-in-out infinite alternate; border-radius:4px}
+@keyframes scan{from{top:12%}to{top:86%}}
+.check-list{text-align:left; max-width:340px; margin:18px auto 0; display:flex; flex-direction:column; gap:10px}
+.check-item{display:flex; gap:10px; align-items:center; background:#fff; border:2px solid #ffe3ef; border-radius:16px; padding:12px 14px; font-weight:800; opacity:.45; transition:opacity .3s, border-color .3s}
+.check-item.active{opacity:1; border-color:var(--pink2)}
+.check-item.done{opacity:1; border-color:#ffb8d1; background:#fff0f6}
+.check-icon{width:28px; height:28px; flex:0 0 28px; border-radius:50%; background:#ffe3ef; display:flex; align-items:center; justify-content:center; font-size:15px}
+.check-item.done .check-icon{background:var(--yes); color:#fff}
+.spinner{display:inline-block; width:16px;height:16px;border:3px solid #ffd0e2;border-top-color:var(--deep);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* quiz */
+.options{display:flex; flex-direction:column; gap:12px; margin-top:22px; width:100%}
+.option-btn{min-height:56px; padding:14px 18px; border-radius:18px; border:3px solid #ffd0e2; background:#fff; color:var(--ink);
+  font-size:17px; font-weight:800; text-align:left; transition:all .18s; width:100%}
+.option-btn:hover,.option-btn:active{border-color:var(--pink); transform:translateX(4px)}
+.option-btn.selected{background:var(--deep); color:#fff; border-color:var(--deep)}
+.quiz-feedback{min-height:52px; margin-top:16px; font-weight:800; color:var(--deep); font-size:17px; display:flex; align-items:center; justify-content:center}
+#quizCard .q-text{font-size:clamp(23px,6.5vw,30px); color:var(--ink)}
+
+/* envelope / letter */
+.envelope{width:min(300px,80vw); height:190px; margin:22px auto; position:relative; cursor:pointer; perspective:800px; background:none; border:none; padding:0}
+.env-back{position:absolute; inset:0; background:linear-gradient(160deg,#ff8fb8,#ff6b9d); border-radius:14px; box-shadow:var(--shadow)}
+.env-letter{position:absolute; left:8%; right:8%; top:8%; height:84%; background:#fffdf7; border-radius:10px; display:flex; align-items:center; justify-content:center; font-family:'Dancing Script',cursive; font-size:26px; color:var(--deep); transition:transform .8s cubic-bezier(.22,1,.36,1); z-index:1; padding:10px; text-align:center}
+.envelope.open .env-letter{transform:translateY(-62%) scale(1.05); z-index:3}
+.env-flap{position:absolute; left:0; right:0; top:0; height:55%; background:linear-gradient(180deg,#ffb8d1,#ff8fb8); clip-path:polygon(0 0,100% 0,50% 100%); transform-origin:top; transition:transform .7s ease; z-index:2; border-radius:14px 14px 0 0}
+.envelope.open .env-flap{transform:rotateX(180deg); z-index:0}
+.env-front{position:absolute; inset:0; background:linear-gradient(200deg,transparent 49%,#ff7dab 50%,transparent 51%),linear-gradient(160deg,transparent 49%,#ff7dab 50%,transparent 51%); border-radius:14px; z-index:2}
+.env-seal{position:absolute; left:50%; top:52%; transform:translate(-50%,-50%); z-index:4; font-size:34px; transition:opacity .3s}
+.envelope.open .env-seal{opacity:0}
+.letter-paper{background:#fffdf7; border-radius:20px; border:2px dashed #ffb8d1; padding:22px 18px; margin-top:16px; min-height:120px; display:flex; flex-direction:column; justify-content:center; gap:10px; width:100%}
+.letter-line{font-family:'Dancing Script',cursive; font-size:clamp(21px,5.8vw,26px); color:#9c2b5c; animation:lineIn .6s ease both}
+@keyframes lineIn{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
+.letter-line.sweet{font-family:'Nunito',sans-serif; font-weight:800}
+
+/* burst hearts & confetti */
+#fxCanvas{position:fixed; inset:0; pointer-events:none; z-index:60}
+.burst-heart{position:fixed; z-index:61; pointer-events:none; animation:burstFly 1.4s ease-out forwards}
+@keyframes burstFly{0%{transform:translate(0,0) scale(.6) rotate(0deg);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(1.3) rotate(var(--rot));opacity:0}}
+.heart-rain{font-size:clamp(34px,9vw,52px); letter-spacing:6px; animation:bob 2s ease-in-out infinite}
+.footer-note{margin-top:22px; font-size:13px; color:var(--muted); font-weight:700}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:380px){ .card{padding:26px 16px} .btn-yes{min-width:118px} .btn-no{min-width:104px} }
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+  .bg-heart,.scan-line{display:none}
+}
+</style>
+</head>
+<body>
+<div id="bgHearts" aria-hidden="true"></div>
+<canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+<div id="toggles">
+  <button id="restartTop" class="toggle-btn" type="button" aria-label="Restart from the beginning">↺ Restart</button>
+  <button id="musicBtn" class="toggle-btn" type="button" aria-pressed="false">🎵 Music: OFF</button>
+  <button id="sfxBtn" class="toggle-btn" type="button" aria-pressed="true">🔊 Sound: ON</button>
+</div>
+
+<main>
+<!-- 1 WELCOME -->
+<section class="screen active" id="s-welcome" aria-labelledby="welcomeTitle">
+  <div class="card">
+    <span class="sparkle" style="top:12px;left:14px">✨</span><span class="sparkle" style="top:16px;right:16px;animation-delay:.6s">⭐</span>
+    <span class="big-emoji" aria-hidden="true">💌</span>
+    <h1 class="title" id="welcomeTitle">HEY YOUUU!! 💗</h1>
+    <p class="subtitle">Someone has prepared something <strong>VERY important</strong> for you.</p>
+    <p class="script" style="margin-top:10px">no take-backs. open it. 👉👈</p>
+    <button class="btn btn-primary" id="openBtn" type="button">OPEN YOUR SURPRISE 💌</button>
+    <p class="hint">⚠️ Warning: may contain extreme cuteness &amp; mild annoyance</p>
+  </div>
+  <p class="footer-note">OPERATION ANNOY HER 💗 • a very serious mission</p>
+</section>
+
+<!-- 2 IMPOSSIBLE NO -->
+<section class="screen" id="s-question" aria-labelledby="qTitle">
+  <div class="card">
+    <span class="big-emoji" aria-hidden="true">🥺</span>
+    <h2 class="title" id="qTitle" style="font-size:clamp(32px,9vw,48px)">DO YOU LOVE ME? 🥺</h2>
+    <p class="subtitle">Choose wisely. One button is… shy.</p>
+    <div id="noArena">
+      <button class="btn btn-yes" id="yesBtn" type="button">YES 💗</button>
+      <button class="btn btn-no initial" id="noBtn" type="button">NO 🙄</button>
+    </div>
+    <p class="tease" id="teaseMsg" aria-live="polite"></p>
+  </div>
+  <p class="footer-note">🤫 the NO button has trust issues</p>
+</section>
+
+<!-- 2b CORRECT -->
+<section class="screen" id="s-correct" aria-labelledby="correctTitle">
+  <div class="card">
+    <div class="heart-rain" aria-hidden="true">💗💖💗</div>
+    <h2 class="title" id="correctTitle">CORRECT ANSWER!! ❤️</h2>
+    <p class="subtitle">Your boyfriend is officially the luckiest person alive.</p>
+    <p class="script" style="margin-top:12px">see? even the NO button knew. 😌</p>
+    <button class="btn btn-primary" id="toVerifyBtn" type="button">CONTINUE 💕</button>
+  </div>
+</section>
+
+<!-- 3 VERIFICATION -->
+<section class="screen" id="s-verify" aria-labelledby="verifyTitle">
+  <div class="card">
+    <h2 class="title" id="verifyTitle" style="font-size:clamp(26px,7.5vw,40px)">GIRLFRIEND AUTHENTICATION SYSTEM</h2>
+    <div class="scan-box" aria-hidden="true"><span id="scanFace">👧🏻</span><div class="scan-line" id="scanLine"></div></div>
+    <p id="verifyStatus" aria-live="polite" style="font-weight:800;color:var(--deep)">Scanning… please hold still 😌</p>
+    <div class="check-list" id="checkList">
+      <div class="check-item"><span class="check-icon">1</span> Checking girlfriend status…</div>
+      <div class="check-item"><span class="check-icon">2</span> Checking cuteness…</div>
+      <div class="check-item"><span class="check-icon">3</span> Checking boyfriend tolerance…</div>
+      <div class="check-item"><span class="check-icon">4</span> Calculating love percentage…</div>
+    </div>
+    <div id="verifySuccess" hidden>
+      <h3 style="font-size:30px;color:var(--deep);margin-top:20px">VERIFICATION SUCCESSFUL ❤️</h3>
+      <p class="subtitle">100% certified girlfriend. Unfortunately, your boyfriend's annoying behaviour cannot be uninstalled.</p>
+      <button class="btn btn-primary" id="toQuizBtn" type="button">NEXT ➡️</button>
+    </div>
+  </div>
+</section>
+
+<!-- 4 QUIZ -->
+<section class="screen" id="s-quiz" aria-labelledby="quizTitle">
+  <div class="progress-wrap">
+    <div class="progress-label" id="quizProgressLabel">Question 1 of 4</div>
+    <div class="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quizProgress"><div class="progress-bar" id="quizBar"></div></div>
+  </div>
+  <div class="card" id="quizCard">
+    <span class="big-emoji" id="quizEmoji" aria-hidden="true">📝</span>
+    <h2 class="q-text display" id="quizTitle">Who is more annoying?</h2>
+    <div class="options" id="quizOptions"></div>
+    <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+    <button class="btn btn-primary" id="quizNextBtn" type="button" hidden>NEXT ➡️</button>
+  </div>
+</section>
+
+<!-- 4b QUIZ RESULT -->
+<section class="screen" id="s-quiz-done" aria-labelledby="examTitle">
+  <div class="card">
+    <span class="big-emoji" aria-hidden="true">🏆</span>
+    <h2 class="title" id="examTitle" style="font-size:clamp(30px,9vw,46px)">EXAM COMPLETED!</h2>
+    <p class="subtitle" id="examScore">Love percentage: 100% 💗</p>
+    <p style="font-weight:800;margin-top:14px">Congratulations! You have successfully survived another day with your boyfriend.</p>
+    <p class="script" style="margin-top:10px" id="examVerdict">official verdict: she passed. obviously. 😌</p>
+    <button class="btn btn-primary" id="toLetterBtn" type="button">OPEN YOUR LETTER 💌</button>
+  </div>
+</section>
+
+<!-- 5 LETTER -->
+<section class="screen" id="s-letter" aria-labelledby="letterTitle">
+  <div class="card">
+    <h2 class="title" id="letterTitle" style="font-size:clamp(28px,8vw,42px)">A LITTLE MESSAGE FOR YOU 💌</h2>
+    <button class="envelope" id="envelope" type="button" aria-label="Open the envelope">
+      <div class="env-back"></div><div class="env-letter">for you 💗<br>tap to open!</div>
+      <div class="env-flap"></div><div class="env-front"></div><div class="env-seal">💗</div>
+    </button>
+    <p class="hint" id="envHint">👆 tap the envelope, impatient human</p>
+    <div class="letter-paper" id="letterPaper" hidden aria-live="polite"></div>
+    <button class="btn btn-primary" id="letterNextBtn" type="button" hidden>NEXT 💌</button>
+    <button class="btn btn-small" id="letterSkipBtn" type="button" hidden style="margin-top:12px">Skip to the end ➡️</button>
+  </div>
+  <p class="footer-note">psst… this letter is 100% endless (terms &amp; conditions apply)</p>
+</section>
+
+<!-- 6 FINAL -->
+<section class="screen" id="s-final" aria-labelledby="finalTitle">
+  <div class="card">
+    <span class="big-emoji" aria-hidden="true">🎀</span>
+    <div class="heart-rain" aria-hidden="true">💗 💖 💗</div>
+    <h2 class="title" id="finalTitle">MISSION COMPLETED 💗</h2>
+    <p class="subtitle">You have officially survived <strong>Operation Annoy Her</strong>.</p>
+    <img alt="" id="finalArt" hidden style="max-width:100%;border-radius:18px;margin-top:16px">
+    <p style="font-weight:800;margin-top:16px;font-size:18px">Sorry for annoying you. Actually, no I'm not. 😂❤️</p>
+    <p class="script" style="margin-top:10px">now go collect your prize: one (1) very annoying boyfriend 🏆</p>
+    <button class="btn btn-primary" id="againBtn" type="button">PLAY AGAIN ↺ 💕</button>
+    <button class="btn btn-small" id="confettiBtn" type="button" style="margin-top:12px">🎉 More confetti!</button>
+  </div>
+  <p class="footer-note">OPERATION ANNOY HER 💗 • mission accomplished, agent cutie</p>
+</section>
+</main>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- tiny utils ---------- */
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function showScreen(id){
+  $$('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+  window.scrollTo({top:0, behavior: reducedMotion ? 'auto' : 'smooth'});
+}
+
+/* ---------- sound (WebAudio, no files, no autoplay) ---------- */
+let audioCtx = null, sfxOn = true, musicOn = false, musicTimer = null, musicStep = 0;
+function ctx(){ if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); return audioCtx; }
+function tone(freq, t=0, dur=.18, type='sine', vol=.12){
+  try{
+    const c=ctx(), o=c.createOscillator(), g=c.createGain(), now=c.currentTime+t;
+    o.type=type; o.frequency.value=freq;
+    g.gain.setValueAtTime(0,now); g.gain.linearRampToValueAtTime(vol,now+.02); g.gain.exponentialRampToValueAtTime(.001,now+dur);
+    o.connect(g).connect(c.destination); o.start(now); o.stop(now+dur+.05);
+  }catch(e){}
+}
+function pop(){ if(sfxOn){ tone(660,0,.12,'sine',.14); tone(990,.07,.14,'sine',.1);} }
+function jingle(){ if(!sfxOn) return; [523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.25,'triangle',.13)); }
+const MELODY=[523,659,784,659,587,659,523,440,523,659,784,880,784,659,587,523];
+function musicTick(){
+  if(!musicOn) return;
+  const f=MELODY[musicStep % MELODY.length]; musicStep++;
+  tone(f,0,.4,'triangle',.06); tone(f/2,0,.4,'sine',.035);
+  musicTimer=setTimeout(musicTick, 420);
+}
+$('#musicBtn').addEventListener('click', e=>{
+  musicOn=!musicOn;
+  e.currentTarget.setAttribute('aria-pressed', musicOn);
+  e.currentTarget.textContent = musicOn ? '🎵 Music: ON' : '🎵 Music: OFF';
+  if(musicOn){ musicStep=0; musicTick(); } else { clearTimeout(musicTimer); }
+});
+$('#sfxBtn').addEventListener('click', e=>{
+  sfxOn=!sfxOn;
+  e.currentTarget.setAttribute('aria-pressed', sfxOn);
+  e.currentTarget.textContent = sfxOn ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+  if(sfxOn) pop();
+});
+/* gentle pop on every primary button press (delegated) */
+document.addEventListener('click', e=>{ if(e.target.closest('button') && !e.target.closest('#sfxBtn')) pop(); });
+
+/* ---------- floating background hearts ---------- */
+const bg = $('#bgHearts');
+function spawnBgHeart(){
+  if(reducedMotion) return;
+  const h=document.createElement('span'); h.className='bg-heart';
+  h.textContent=['💗','💖','💕','✨','🌸'][Math.floor(Math.random()*5)];
+  h.style.left=(Math.random()*96)+'vw'; h.style.setProperty('--s',(14+Math.random()*22)+'px');
+  h.style.fontSize='var(--s)'; h.style.animationDuration=(6+Math.random()*6)+'s';
+  bg.appendChild(h); setTimeout(()=>h.remove(), 13000);
+}
+for(let i=0;i<7;i++) setTimeout(spawnBgHeart, i*700);
+setInterval(spawnBgHeart, 2600);
+
+/* ---------- heart burst + confetti (canvas) ---------- */
+function burstHearts(x=innerWidth/2, y=innerHeight/2, n=16){
+  if(reducedMotion) n=4;
+  for(let i=0;i<n;i++){
+    const s=document.createElement('span'); s.className='burst-heart';
+    s.textContent=['💗','💖','❤️','✨'][i%4];
+    s.style.left=x+'px'; s.style.top=y+'px'; s.style.fontSize=(16+Math.random()*20)+'px';
+    const a=Math.random()*Math.PI*2, d=70+Math.random()*130;
+    s.style.setProperty('--tx', Math.cos(a)*d+'px'); s.style.setProperty('--ty', (Math.sin(a)*d-50)+'px');
+    s.style.setProperty('--rot', (Math.random()*160-80)+'deg');
+    document.body.appendChild(s); setTimeout(()=>s.remove(),1500);
+  }
+}
+const canvas=$('#fxCanvas'), c2d=canvas.getContext('2d'); let pieces=[], confettiRAF=null;
+function sizeCanvas(){ canvas.width=innerWidth; canvas.height=innerHeight; }
+addEventListener('resize', sizeCanvas); sizeCanvas();
+function launchConfetti(n=140){
+  if(reducedMotion) n=25;
+  const colors=['#ff4d8d','#ff8fb8','#ffd93d','#ffffff','#c084fc','#7dd3fc'];
+  for(let i=0;i<n;i++) pieces.push({x:Math.random()*canvas.width, y:-20-Math.random()*canvas.height*.4,
+    w:6+Math.random()*8, h:8+Math.random()*10, vy:2+Math.random()*3.2, vx:-1.2+Math.random()*2.4,
+    rot:Math.random()*Math.PI, vr:-.08+Math.random()*.16, color:colors[i%colors.length], heart:Math.random()<.25});
+  if(!confettiRAF) confettiLoop();
+}
+function confettiLoop(){
+  c2d.clearRect(0,0,canvas.width,canvas.height);
+  pieces=pieces.filter(p=>p.y<canvas.height+30);
+  for(const p of pieces){
+    p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+    c2d.save(); c2d.translate(p.x,p.y); c2d.rotate(p.rot); c2d.fillStyle=p.color;
+    if(p.heart){ c2d.font=p.w*2+'px serif'; c2d.fillText('💗',-p.w,-p.h/2); }
+    else c2d.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+    c2d.restore();
+  }
+  if(pieces.length){ confettiRAF=requestAnimationFrame(confettiLoop); }
+  else { confettiRAF=null; c2d.clearRect(0,0,canvas.width,canvas.height); }
+}
+
+/* ---------- screen 1: welcome ---------- */
+$('#openBtn').addEventListener('click', e=>{
+  const b=e.currentTarget, r=b.getBoundingClientRect();
+  b.classList.add('pulse'); burstHearts(r.left+r.width/2, r.top+r.height/2, 18); jingle();
+  setTimeout(()=>showScreen('s-question'), 450);
+});
+
+/* ---------- screen 2: impossible NO ---------- */
+const noBtn=$('#noBtn'), yesBtn=$('#yesBtn'), arena=$('#noArena'), tease=$('#teaseMsg');
+const TEASES=[
+  "Nice try 😂","Are you seriously trying that? 🙄","The button disagrees! 🚫",
+  "One more attempt? 😂","It knows what you did. 👀","Resistance is futile, cutie 💅",
+  "The NO button has filed a restraining order 📄","Okay wow, persistent huh? 😭","Fine — I give up trying to stop you… almost 😏"
+];
+let noAttempts=0, noStopped=false;
+function dodgeNo(clientX, clientY){
+  if(noStopped) return;
+  noAttempts++;
+  tease.textContent = TEASES[Math.min(noAttempts-1, TEASES.length-1)];
+  /* YES grows a tiny bit each dodge — subtle, capped */
+  const scale=Math.min(1.35, 1 + noAttempts*0.04);
+  yesBtn.style.transform='scale('+scale+')';
+  /* keep NO strictly inside the visible arena/screen */
+  const a=arena.getBoundingClientRect();
+  const bw=noBtn.offsetWidth||120, bh=noBtn.offsetHeight||60;
+  const pad=4;
+  let x, y, tries=0;
+  do{
+    x = pad + Math.random()*Math.max(10,(a.width-bw-pad*2));
+    y = pad + Math.random()*Math.max(10,(a.height-bh-pad*2));
+    tries++;
+  }while(tries<12 && clientX && Math.abs((a.left+x+bw/2)-clientX)<110 && Math.abs((a.top+y+bh/2)-clientY)<90);
+  noBtn.classList.remove('initial');
+  noBtn.style.left=x+'px'; noBtn.style.top=y+'px';
+  if(noAttempts>=TEASES.length){
+    /* mercy rule: stop dodging, shrink a little, let her click it for a joke reply */
+    noStopped=true;
+    noBtn.textContent='ok fine, click me 🙄';
+    noBtn.style.transform='scale(.85)';
+  }
+}
+noBtn.addEventListener('pointerenter', e=>{ if(e.pointerType==='mouse') dodgeNo(e.clientX,e.clientY); });
+noBtn.addEventListener('pointerdown', e=>{ e.preventDefault(); dodgeNo(e.clientX,e.clientY); });
+noBtn.addEventListener('touchstart', e=>{ e.preventDefault(); const t=e.changedTouches[0]; dodgeNo(t.clientX,t.clientY); }, {passive:false});
+noBtn.addEventListener('click', ()=>{
+  if(noStopped){
+    tease.textContent="See? Even when you CAN click NO… the only correct answer is YES 😂💗 Now press YES!";
+  }
+});
+yesBtn.addEventListener('click', e=>{
+  const r=e.currentTarget.getBoundingClientRect();
+  burstHearts(r.left+r.width/2, r.top+r.height/2, 26); launchConfetti(90); jingle();
+  showScreen('s-correct');
+});
+$('#toVerifyBtn').addEventListener('click', async ()=>{
+  showScreen('s-verify'); runVerification();
+});
+
+/* ---------- screen 3: verification ---------- */
+let verifying=false;
+async function runVerification(){
+  if(verifying) return; verifying=true;
+  const items=$$('#checkList .check-item'), status=$('#verifyStatus'), success=$('#verifySuccess');
+  success.hidden=true; $('#scanLine').style.display='';
+  items.forEach(it=>{ it.className='check-item'; it.querySelector('.check-icon').textContent=it.querySelector('.check-icon').textContent.replace('✓',''); });
+  items.forEach((it,i)=>it.querySelector('.check-icon').textContent=String(i+1));
+  const labels=["Checking girlfriend status… 👀","Checking cuteness… 💅","Checking boyfriend tolerance… 😤","Calculating love percentage… 💗"];
+  for(let i=0;i<items.length;i++){
+    items[i].classList.add('active');
+    items[i].querySelector('.check-icon').innerHTML='<span class="spinner"></span>';
+    status.textContent=labels[i];
+    $('#scanFace').textContent=['👧🏻','🥰','😤','💗'][i];
+    await wait(reducedMotion?250:1050);
+    items[i].classList.remove('active'); items[i].classList.add('done');
+    items[i].querySelector('.check-icon').textContent='✓';
+    tone(880+i*60,0,.15,'sine',.1);
+  }
+  status.textContent="Identity confirmed: 100% girlfriend 💗";
+  $('#scanFace').textContent='💖'; $('#scanLine').style.display='none';
+  await wait(reducedMotion?200:600);
+  success.hidden=false; jingle(); burstHearts(innerWidth/2, innerHeight*0.35, 18);
+  verifying=false;
+}
+$('#toQuizBtn').addEventListener('click', ()=>{ resetQuiz(); showScreen('s-quiz'); });
+
+/* ---------- screen 4: quiz ---------- */
+const QUIZ=[
+  {q:"Who is more annoying?", emoji:"🙄", options:[
+    {t:"Me", fb:"WRONG. It's him. It's always him. 😂"},
+    {t:"You", fb:"Correct! And he wears it proudly. 🏅"},
+    {t:"Both of us 😂", fb:"Diplomatic AND accurate. Points! 💗"}]},
+  {q:"Who should apologize first?", emoji:"🕊️", options:[
+    {t:"Me", fb:"Hmm… technically correct, emotionally devastating. 😭"},
+    {t:"You", fb:"He agrees. (He wrote this quiz.) 😌"},
+    {t:"Whoever wants peace.", fb:"A wise peacemaker. Nobel prize when? 🏆"}]},
+  {q:"How much do you love your boyfriend?", emoji:"💗", options:[
+    {t:"A little", fb:"LIAR. The detector says otherwise. 📟"},
+    {t:"A lot", fb:"Approved answer. ✅💕"},
+    {t:"More than he deserves.", fb:"Accurate. The system respects the honesty. 😭💗"}]},
+  {q:"What is your boyfriend's biggest talent?", emoji:"🎪", options:[
+    {t:"Being annoying.", fb:"True, but that's categorized under 'charm'. 😏"},
+    {t:"Asking unnecessary questions.", fb:"Guilty as charged. This quiz is evidence. 📝"},
+    {t:"Making you laugh.", fb:"Aww. That's… actually sweet. 🥹"},
+    {t:"All of the above.", fb:"CORRECT. Certified professional. 🏅💗"}]}
+];
+let qi=0, loveScore=0;
+function resetQuiz(){ qi=0; loveScore=0; renderQuestion(); }
+function renderQuestion(){
+  const item=QUIZ[qi], wrap=$('#quizOptions');
+  $('#quizProgressLabel').textContent='Question '+(qi+1)+' of '+QUIZ.length;
+  const pct=Math.round((qi)/QUIZ.length*100);
+  $('#quizBar').style.width=pct+'%'; $('#quizProgress').setAttribute('aria-valuenow', pct);
+  $('#quizEmoji').textContent=item.emoji; $('#quizTitle').textContent=item.q;
+  $('#quizFeedback').textContent=''; $('#quizNextBtn').hidden=true;
+  wrap.innerHTML='';
+  item.options.forEach((opt,i)=>{
+    const b=document.createElement('button'); b.type='button'; b.className='option-btn'; b.textContent=(i+1)+'. '+opt.t;
+    b.addEventListener('click', ()=>{
+      $$('#quizOptions .option-btn').forEach(x=>x.disabled=true);
+      b.classList.add('selected'); pop();
+      loveScore += (i===item.options.length-1 ? 35 : 25);
+      $('#quizFeedback').textContent=opt.fb;
+      tone(784,0,.15,'triangle',.1);
+      $('#quizBar').style.width=Math.round(((qi+1)/QUIZ.length)*100)+'%';
+      $('#quizProgress').setAttribute('aria-valuenow', Math.round(((qi+1)/QUIZ.length)*100));
+      $('#quizNextBtn').hidden=false;
+      $('#quizNextBtn').textContent = qi===QUIZ.length-1 ? 'SEE RESULTS 🏆' : 'NEXT ➡️';
+    });
+    wrap.appendChild(b);
+  });
+  const card=$('#quizCard'); card.style.animation='none'; void card.offsetWidth; card.style.animation='';
+}
+$('#quizNextBtn').addEventListener('click', ()=>{
+  if(qi<QUIZ.length-1){ qi++; renderQuestion(); }
+  else{
+    const pct=Math.min(100, Math.round(loveScore/ (QUIZ.length*35) *100) || 100);
+    const shown = pct>=98 ? 100 : Math.max(87, pct);
+    $('#examScore').textContent='Love percentage: '+shown+'% 💗 • Annoyance survived: 100% 😂';
+    const verdicts=["official verdict: she passed. obviously. 😌","official verdict: suspiciously in love. noted. 📝","official verdict: boyfriend remains undefeated at being annoying. 🏆"];
+    $('#examVerdict').textContent=verdicts[Math.floor(Math.random()*verdicts.length)];
+    jingle(); launchConfetti(80); showScreen('s-quiz-done');
+  }
+});
+
+/* ---------- screen 5: endless love letter ---------- */
+const LETTER=[
+  "You're honestly one of my favourite people. 💗",
+  "Even though annoying you is one of my favourite hobbies… 😂",
+  "I hope you know how special you are to me. Like, properly special.",
+  "Every day with you is funnier, softer and way more dramatic (good dramatic). 🎬",
+  "Thank you for tolerating my nonsense at a professional level. 🏅",
+  "Consider this letter officially endless. Unlike my patience when you steal my fries. 🍟",
+  "P.S. — YOU ARE SO LOVED. Case closed. No appeals. 💌❤️"
+];
+let letterOpened=false, letterIdx=0;
+function resetLetter(){
+  letterOpened=false; letterIdx=0;
+  $('#envelope').classList.remove('open');
+  $('#letterPaper').hidden=true; $('#letterPaper').innerHTML='';
+  $('#letterNextBtn').hidden=true; $('#letterSkipBtn').hidden=true;
+  $('#envHint').hidden=false;
+  $('#letterNextBtn').textContent='NEXT 💌';
+}
+$('#envelope').addEventListener('click', ()=>{
+  if(letterOpened) return; letterOpened=true;
+  $('#envelope').classList.add('open'); jingle();
+  $('#envHint').hidden=true; $('#letterPaper').hidden=false;
+  setTimeout(()=>{ revealLine(); $('#letterNextBtn').hidden=false; $('#letterSkipBtn').hidden=false; }, reducedMotion?100:750);
+});
+function revealLine(){
+  if(letterIdx>=LETTER.length) return;
+  const p=document.createElement('p');
+  p.className='letter-line'+(letterIdx===LETTER.length-1?' sweet':'');
+  p.textContent=LETTER[letterIdx];
+  $('#letterPaper').appendChild(p); letterIdx++; tone(660+letterIdx*40,0,.15,'sine',.08);
+  if(letterIdx>=LETTER.length){
+    $('#letterNextBtn').textContent='MISSION COMPLETE ➡️ 💗';
+    burstHearts(innerWidth/2, innerHeight*0.4, 20);
+  }
+  $('#letterPaper').scrollIntoView({behavior: reducedMotion?'auto':'smooth', block:'nearest'});
+}
+$('#letterNextBtn').addEventListener('click', ()=>{
+  if(letterIdx<LETTER.length) revealLine();
+  else goFinal();
+});
+$('#letterSkipBtn').addEventListener('click', ()=>{
+  while(letterIdx<LETTER.length) revealLine();
+});
+$('#toLetterBtn').addEventListener('click', ()=>{ resetLetter(); showScreen('s-letter'); });
+
+/* ---------- screen 6: final ---------- */
+function goFinal(){
+  showScreen('s-final'); launchConfetti(160); jingle();
+  burstHearts(innerWidth/2, innerHeight*0.35, 30);
+  if(!reducedMotion) setTimeout(()=>launchConfetti(90),700);
+}
+$('#confettiBtn').addEventListener('click', ()=>launchConfetti(130));
+$('#againBtn').addEventListener('click', restartAll);
+$('#restartTop').addEventListener('click', restartAll);
+
+function restartAll(){
+  noAttempts=0; noStopped=false; tease.textContent='';
+  noBtn.classList.add('initial'); noBtn.style.left=''; noBtn.style.top=''; noBtn.style.transform='';
+  noBtn.textContent='NO 🙄'; yesBtn.style.transform='';
+  verifying=false; resetQuiz(); resetLetter();
+  showScreen('s-welcome');
+}
+/* init */
+resetQuiz(); resetLetter();
+</script>
+</body>
+</html>
