@@ -1,7 +1,7 @@
-Drop Menuji's Sinhala love song here, named exactly:
+Drop Menu's Sinhala love song here, named exactly:
 
     sinhala-love-song.mp3
 
 Only use a file you have permission to use. The floating player
 shows a graceful "our song will play here soon" state until the
-file exists, and Menuji can also just tap play once it's added.
+file exists, and Menu can also just tap play once it's added.
