@@ -18,7 +18,13 @@ Live: https://visura-algo.github.io/operation-annoy-her/
    explaining nothing is sent yet. The summary includes **both** quizzes and both scores.
    From there Menu can use the native share sheet, WhatsApp (`wa.me` link), or copy-to-clipboard.
    Cancel = nothing happens. No tracking, no accounts.
-6. **Love letter** — animated envelope, 7 sections from Visura to Menu.
+6. **Secret Surprise Corner** (from the finale) — Infinite Love Button with a love meter,
+   The Potato Question 🥔, a Secret Boyfriend Scan, the Official Menu Certificate
+   (Professional Visura Annoyer ❤️ — shareable/printable), and a hidden **Good Morning, Manika ❤️**
+   animated sunrise greeting (replay + skip; that screen uses “Manika” exactly, Menu elsewhere).
+   Plus occasional cute boyfriend notifications (dismissible, never while typing/reading)
+   and several hidden easter eggs.
+7. **Love letter** — animated envelope, 7 sections from Visura to Menu.
 7. **YOU SURVIVED OPERATION ANNOY HER!** — confetti, view/send answers, play again.
 
 ## ✏️ Personalize it
@@ -29,11 +35,14 @@ All names/text live in the `PERSONAL` constant at the top of the `<script>` in `
 Drop the song you have permission to use at:
 
 ```
-assets/music/sobana.mp3
+assets/music/sobana.mp3     (Sobana — Ridma Weerawardena, default song)
+assets/music/adariyee.mp3   (Adariyee — Cozzy, per the file's own metadata)
 ```
 
-Intended song: “Sobana (සොබනා)” — Ridma Weerawardena. Only use a legally obtained file
-you have permission to use (don't download/extract it from YouTube).
+Only use legally obtained files you have permission to use (don't download/extract them from YouTube).
+One persistent `<audio>` element plays whichever song Menu selects in the floating player —
+switching fades out/in on the same element, keeps her volume, never overlaps. Sobana is the
+default on every fresh load; the choice persists for the session only.
 
 Until the file exists the player shows a graceful “Our song will play here soon 💗” state.
 The site attempts autoplay on load. Browsers that permit it play immediately; browsers that

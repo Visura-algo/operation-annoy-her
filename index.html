@@ -49,7 +49,85 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
 
 /* screens */
 .screen{display:none; min-height:100dvh; position:relative; z-index:1; flex-direction:column; align-items:center; justify-content:center;
-  padding:84px 18px 108px; text-align:center; width:100%; max-width:640px; margin:0 auto}
+  padding:84px 18px 168px; text-align:center; width:100%; max-width:640px; margin:0 auto}
+.no-print{display:none!important}
+/* toast: notifications + easter-egg secrets (one at a time, dismissible, top-centre so controls stay clear) */
+#toast{position:fixed; top:calc(64px + env(safe-area-inset-top)); left:50%; transform:translate(-50%,-16px); z-index:85; opacity:0; pointer-events:none;
+  transition:opacity .35s ease, transform .35s ease; background:rgba(255,248,251,.97); border:2px solid #fff; border-radius:18px;
+  box-shadow:0 14px 30px rgba(232,62,122,.28); padding:12px 14px; width:min(92vw,400px); display:flex; gap:10px; align-items:center}
+#toast.show{opacity:1; transform:translate(-50%,0); pointer-events:auto}
+#toastMsg{flex:1; font-weight:800; font-size:14px; text-align:left; color:var(--ink)}
+#toastClose{flex:0 0 auto; width:36px; height:36px; border-radius:50%; border:none; background:#ffe3ef; color:var(--deep); font-weight:900; font-size:16px}
+#toast.secret{border-color:#ffd93d; background:#fff8e6}
+/* boyfriend loading overlay */
+#loadingScreen{position:fixed; inset:0; z-index:95; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;
+  background:linear-gradient(160deg,#ffe6f1,#ffbcd6); padding:24px; text-align:center}
+#loadingScreen[hidden]{display:none}
+#loadBarWrap{width:min(80vw,320px); height:16px; background:#fff; border-radius:999px; overflow:hidden; border:2px solid #ffd0e2}
+#loadBar{height:100%; width:0%; background:linear-gradient(90deg,var(--pink2),var(--deep)); transition:width .35s ease}
+#loadMsg{font-family:'Baloo 2',sans-serif; font-weight:800; font-size:clamp(18px,5.5vw,24px); color:var(--deep); min-height:30px}
+/* surprise corner panels */
+.panel{background:var(--card); border:3px solid #fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:24px 18px; width:100%; margin-top:18px; position:relative}
+.meter{height:20px; background:#ffe3ef; border-radius:999px; overflow:hidden; border:2px solid #fff; margin-top:14px}
+.meter-bar{height:100%; width:0%; background:linear-gradient(90deg,var(--pink2),var(--deep)); transition:width .45s cubic-bezier(.22,1,.36,1)}
+.meter-label{font-family:'Baloo 2',sans-serif; font-weight:800; color:var(--deep); margin-top:8px; min-height:24px}
+.scan-status{min-height:28px; font-weight:800; color:var(--deep)}
+.secret-heart{cursor:pointer; font-size:20px; display:inline-block; animation:bob 2.6s ease-in-out infinite}
+.hidden-sparkle{cursor:pointer; opacity:.55; font-size:15px}
+#welcomeEmoji{cursor:pointer}
+/* certificate */
+.cert{border:4px double var(--pink); outline:3px solid #ffd0e2; outline-offset:6px; background:#fffdf7; border-radius:14px; padding:34px 20px; width:100%}
+.cert-title{font-size:clamp(26px,8vw,40px); color:var(--deep); letter-spacing:2px}
+.cert-name{font-family:'Baloo 2',sans-serif; font-size:clamp(30px,9vw,46px); color:var(--ink); margin:10px 0 2px}
+.cert hr{border:none; border-top:2px dashed #ffb8d1; margin:16px auto; width:70%}
+/* music player: song selector + equalizer */
+#musicPlayer{flex-wrap:wrap; border-radius:26px; padding:8px 14px 10px 8px}
+#songSelectRow{display:flex; gap:8px; width:100%; padding-left:6px}
+.song-pill{flex:1; min-height:38px; border-radius:999px; border:2px solid #ffd0e2; background:#fff; color:var(--deep); font-weight:800; font-size:13px; padding:6px 8px}
+.song-pill[aria-pressed="true"]{background:var(--deep); color:#fff; border-color:var(--deep)}
+.eq{display:none; align-items:flex-end; gap:2px; height:16px; flex:0 0 auto}
+.eq span{width:3px; background:var(--deep); border-radius:2px; height:30%}
+#musicPlayer.playing .eq{display:flex}
+#musicPlayer.playing .eq span{animation:eqBounce .7s ease-in-out infinite alternate}
+#musicPlayer.playing .eq span:nth-child(2){animation-delay:.15s} #musicPlayer.playing .eq span:nth-child(3){animation-delay:.3s}
+@keyframes eqBounce{from{height:20%}to{height:100%}}
+#songTitle{cursor:pointer}
+/* good morning sunrise */
+.sky{position:relative; overflow:hidden; border-radius:28px; width:100%; min-height:72vh; box-shadow:var(--shadow); color:#fff}
+.sky-night{position:absolute; inset:0; background:linear-gradient(#070b22,#16264d 55%,#33507e)}
+.sky-dawnlayer{position:absolute; inset:0; opacity:0; transition:opacity 4.5s ease; background:linear-gradient(#ffd9a0,#ffb3c8 45%,#ffe3ef 72%,#fff3e0)}
+.sky.playing .sky-dawnlayer{opacity:1}
+.stars{position:absolute; inset:0; transition:opacity 3s ease}
+.sky.playing .stars{opacity:0}
+.star{position:absolute; width:3px; height:3px; border-radius:50%; background:#fff; animation:twinkle 2.2s ease-in-out infinite}
+.sun{position:absolute; left:50%; bottom:6%; width:150px; height:150px; margin-left:-75px; border-radius:50%;
+  background:radial-gradient(circle,#fff7d6 0%,#ffd93d 55%,#ff9e5e 100%); box-shadow:0 0 60px 18px rgba(255,190,80,.55);
+  transform:translateY(190px); transition:transform 5.5s cubic-bezier(.22,1,.36,1)}
+.sky.playing .sun{transform:translateY(0)}
+.cloud{position:absolute; width:150px; height:44px; border-radius:999px; background:rgba(255,255,255,.75); opacity:.8}
+.cloud::after{content:""; position:absolute; width:70px; height:70px; border-radius:50%; background:inherit; top:-32px; left:26px}
+.cloud.c1{top:16%; left:-40px; animation:drift 26s linear infinite}
+.cloud.c2{top:34%; left:55%; transform:scale(.7); animation:drift 34s linear infinite reverse}
+.cloud.c3{top:8%; left:60%; transform:scale(1.25); animation:drift 42s linear infinite}
+@keyframes drift{from{margin-left:0}to{margin-left:60px}}
+.sky-heart{position:absolute; bottom:-24px; font-size:16px; opacity:0; animation:skyRise 6s linear infinite}
+@keyframes skyRise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-52vh);opacity:0}}
+.morning-content{position:relative; z-index:2; padding:90px 22px 64px; display:flex; flex-direction:column; align-items:center; gap:16px; min-height:72vh; justify-content:center}
+.gm-title{font-size:clamp(30px,9vw,52px); color:#fff; text-shadow:0 2px 18px rgba(255,160,60,.0); opacity:0; transform:translateY(18px); transition:opacity 1.4s ease .4s, transform 1.4s ease .4s, text-shadow 1.4s ease .4s}
+.sky.playing .gm-title{opacity:1; transform:none; text-shadow:0 0 26px rgba(255,190,80,.95), 0 2px 10px rgba(160,60,90,.35)}
+.gm-msg{max-width:480px}
+.gm-msg p{font-weight:700; font-size:clamp(15px,4.4vw,18px); color:#6b2144; background:rgba(255,251,244,.88); border-radius:16px; padding:12px 16px; margin-top:10px;
+  opacity:0; transform:translateY(14px); transition:opacity 1s ease, transform 1s ease}
+.sky.playing .gm-msg p{opacity:1; transform:none}
+.sky.playing .gm-msg p:nth-child(1){transition-delay:1.2s} .sky.playing .gm-msg p:nth-child(2){transition-delay:2s}
+.sky.playing .gm-msg p:nth-child(3){transition-delay:2.8s} .sky.playing .gm-msg p:nth-child(4){transition-delay:3.6s}
+.gm-sign{font-family:'Dancing Script',cursive; font-size:26px!important}
+.gm-btns{display:flex; flex-direction:column; align-items:center; gap:10px; opacity:0; transition:opacity 1s ease 4.2s; width:100%}
+.sky.playing .gm-btns{opacity:1}
+.sky.skip *{transition:none!important; animation:none!important}
+.sky.skip .sky-dawnlayer{opacity:1} .sky.skip .sun{transform:none} .sky.skip .stars{opacity:0}
+.sky.skip .gm-title,.sky.skip .gm-msg p,.sky.skip .gm-btns{opacity:1; transform:none}
+@media print{ #toggles,#musicPlayer,#bgHearts,#fxCanvas,.screen{display:none!important} #s-certificate{display:flex!important; position:static; min-height:auto; padding:10px} .no-print{display:none!important} }
 .text-answer{width:100%; min-height:96px; padding:14px 16px; border-radius:18px; border:3px solid #ffd0e2; background:#fff; color:var(--ink); font-family:inherit; font-size:17px; font-weight:700; resize:vertical; margin-top:18px}
 .text-answer:focus{border-color:var(--pink); outline:none}
 .kq-art{font-size:54px; display:block; margin:4px 0 8px; animation:bob 2.4s ease-in-out infinite}
@@ -187,10 +265,26 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
     <div id="songTitle">A little song for you, Menu 🎶</div>
     <div id="songPrompt">Tap play — a song Visura picked for you 💗</div>
   </div>
+  <div class="eq" aria-hidden="true"><span></span><span></span><span></span></div>
   <div id="volWrap">
     <span aria-hidden="true">🔉</span>
     <input id="volSlider" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Volume">
   </div>
+  <div id="songSelectRow" role="group" aria-label="Choose a song">
+    <button class="song-pill" id="songSobanaBtn" type="button" aria-pressed="true">🎶 Sobana ❤️</button>
+    <button class="song-pill" id="songAdariBtn" type="button" aria-pressed="false">🎶 Adariyee ❤️</button>
+  </div>
+</div>
+
+<!-- cute toast: occasional boyfriend notifications + easter-egg secrets -->
+<div id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastClose" type="button" aria-label="Dismiss">×</button></div>
+
+<!-- boyfriend loading screen (brief, skippable) -->
+<div id="loadingScreen" hidden>
+  <span class="big-emoji" aria-hidden="true">💗</span>
+  <div id="loadBarWrap" aria-hidden="true"><div id="loadBar"></div></div>
+  <p id="loadMsg" aria-live="polite">Loading Visura's patience…</p>
+  <p class="hint">tap anywhere to skip 😂</p>
 </div>
 
 <!-- sharing confirmation: nothing is sent until Menu confirms -->
@@ -220,7 +314,7 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
 <section class="screen active" id="s-welcome" aria-labelledby="welcomeTitle">
   <div class="card">
     <span class="sparkle" style="top:12px;left:14px">✨</span><span class="sparkle" style="top:16px;right:16px;animation-delay:.6s">⭐</span>
-    <span class="big-emoji" aria-hidden="true">💌</span>
+    <span class="big-emoji" id="welcomeEmoji" aria-hidden="true" title="psst…">💌</span>
     <h1 class="title" id="welcomeTitle">HEY MENU!! 💗</h1>
     <p class="subtitle">This little website was made <strong>especially for you</strong>.</p>
     <p style="font-weight:700;color:var(--muted);margin-top:10px">Your boyfriend has spent an unreasonable amount of time creating this. Please appreciate his efforts. 😂</p>
@@ -379,10 +473,100 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
     <p class="script" style="margin-top:10px">now go collect your prize: one (1) very annoying boyfriend 🏆</p>
     <button class="btn btn-primary" id="finalSendBtn" type="button">SEND MY ANSWERS TO VISURA 💌</button>
     <button class="btn btn-small" id="finalViewBtn" type="button" style="margin-top:12px">View my answers 👀</button><br>
+    <button class="btn btn-primary" id="toSurpriseBtn" type="button">SECRET SURPRISE CORNER 🎁</button>
     <button class="btn btn-primary" id="againBtn" type="button">PLAY AGAIN ↺ 💕</button>
     <button class="btn btn-small" id="confettiBtn" type="button" style="margin-top:12px">🎉 More confetti!</button>
+    <div style="margin-top:18px"><span class="secret-heart" id="secretHeart" role="button" tabindex="0" aria-label="A tiny heart">💗</span></div>
   </div>
-  <p class="footer-note">OPERATION ANNOY HER 💗 • mission accomplished, agent cutie</p>
+  <p class="footer-note">OPERATION ANNOY HER 💗 • mission accomplished, agent cutie <span class="hidden-sparkle" id="hiddenSparkle" role="button" tabindex="0" aria-label="A tiny sparkle">✨</span></p>
+</section>
+
+<!-- SECRET SURPRISE CORNER -->
+<section class="screen" id="s-surprise" aria-labelledby="surpriseTitle">
+  <div class="card">
+    <span class="big-emoji" aria-hidden="true">🎁</span>
+    <h2 class="title" id="surpriseTitle" style="font-size:clamp(28px,8vw,42px)">SECRET SURPRISE CORNER</h2>
+    <p class="subtitle">Officially unofficial. Highly suspicious. Extremely cute.</p>
+  </div>
+
+  <div class="panel" aria-labelledby="loveBtnTitle">
+    <h3 id="loveBtnTitle" class="display" style="font-size:24px;color:var(--deep)">INFINITE LOVE BUTTON ❤️</h3>
+    <button class="btn btn-primary" id="loveBtn" type="button">HOW MUCH DO YOU LOVE VISURA? ❤️</button>
+    <div class="meter" aria-hidden="true"><div class="meter-bar" id="loveMeterBar"></div></div>
+    <p class="meter-label" id="loveMeterLabel">Love meter: 0% 💗</p>
+    <p class="tease" id="loveMsg" aria-live="polite"></p>
+  </div>
+
+  <div class="panel" aria-labelledby="potatoTitle">
+    <span class="big-emoji" aria-hidden="true">🥔</span>
+    <h3 id="potatoTitle" class="display" style="font-size:24px;color:var(--deep)">THE POTATO QUESTION</h3>
+    <p class="subtitle" style="margin-top:6px">Would you still love Visura if he became a potato?</p>
+    <div class="options" id="potatoOptions"></div>
+    <p class="tease" id="potatoMsg" aria-live="polite"></p>
+  </div>
+
+  <div class="panel" aria-labelledby="scanTitle">
+    <h3 id="scanTitle" class="display" style="font-size:24px;color:var(--deep)">🕵️ SOMETHING SUSPICIOUS IS HAPPENING…</h3>
+    <p class="scan-status" id="boyfriendScanStatus" aria-live="polite">An absolutely scientific scan awaits.</p>
+    <button class="btn btn-primary" id="boyfriendScanBtn" type="button">RUN THE BOYFRIEND SCAN 🔍</button>
+    <p class="tease" id="scanResult" aria-live="polite"></p>
+  </div>
+
+  <div class="panel">
+    <button class="btn btn-primary" id="toCertBtn" type="button" style="margin-top:0">🏆 MY OFFICIAL CERTIFICATE</button><br>
+    <button class="btn btn-small" id="toMorningBtn" type="button" style="margin-top:12px">psst… there's a sunrise in here ☀️</button><br>
+    <button class="btn btn-small" id="surpriseBackBtn" type="button" style="margin-top:12px">← Back to the finale</button>
+  </div>
+</section>
+
+<!-- OFFICIAL MENU CERTIFICATE -->
+<section class="screen" id="s-certificate" aria-labelledby="certTitle">
+  <div class="cert" role="img" aria-label="Official certificate: Menu has achieved the title Professional Visura Annoyer">
+    <div style="font-size:30px" aria-hidden="true">💗 🏆 💗</div>
+    <h2 class="cert-title display" id="certTitle">OFFICIAL CERTIFICATE</h2>
+    <p style="font-weight:800;color:var(--muted);margin-top:12px">This certifies that</p>
+    <p class="cert-name">MENU</p>
+    <p style="font-weight:700;color:var(--muted)">has successfully achieved the title:</p>
+    <p class="display" style="font-size:clamp(22px,6.5vw,32px);color:var(--deep);margin-top:8px">“PROFESSIONAL VISURA ANNOYER ❤️”</p>
+    <hr>
+    <p style="font-weight:800">Presented by: Visura 💌</p>
+    <p class="hint" id="certDate">Date: —</p>
+    <p class="hint" id="certNumber" style="margin-top:4px">Certificate No: —</p>
+    <p style="font-size:22px;margin-top:10px" aria-hidden="true">💖 ✨ 💖</p>
+  </div>
+  <div class="no-print" style="display:contents">
+    <button class="btn btn-primary" id="certShareBtn" type="button">SHARE MY CERTIFICATE 💌</button>
+    <button class="btn btn-small" id="certPrintBtn" type="button" style="margin-top:12px">Print / Save as PDF 🖨️</button><br>
+    <button class="btn btn-small" id="certBackBtn" type="button" style="margin-top:12px">← Back to surprises</button>
+    <p class="hint" id="certStatus" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- GOOD MORNING, MANIKA -->
+<section class="screen" id="s-morning" aria-labelledby="gmHeading" style="padding-left:8px;padding-right:8px">
+  <div class="sky" id="sky">
+    <div class="sky-night"></div><div class="sky-dawnlayer"></div>
+    <div class="stars" id="gmStars" aria-hidden="true"></div>
+    <div class="sun" aria-hidden="true"></div>
+    <div class="cloud c1" aria-hidden="true"></div><div class="cloud c2" aria-hidden="true"></div><div class="cloud c3" aria-hidden="true"></div>
+    <div id="gmHearts" aria-hidden="true"></div>
+    <div class="morning-content">
+      <h2 class="gm-title display" id="gmHeading">GOOD MORNING, MANIKA ❤️</h2>
+      <div class="gm-msg">
+        <p>Another beautiful morning, and here's your reminder that someone is thinking about you.</p>
+        <p>I hope today brings you happiness, little reasons to smile, and everything your heart wishes for.</p>
+        <p>Now get up, sleepyhead. Someone has a whole day of annoying you planned. 😂❤️</p>
+        <p class="gm-sign">— Visura</p>
+      </div>
+      <div class="gm-btns">
+        <button class="btn btn-primary" id="gmStartBtn" type="button" style="margin-top:0">START YOUR DAY, MANIKA ❤️</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+          <button class="btn btn-small" id="gmReplayBtn" type="button">↺ Replay sunrise</button>
+          <button class="btn btn-small" id="gmSkipBtn" type="button">Skip ⏩</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 </main>
 
@@ -396,7 +580,11 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
 const PERSONAL = {
   herName: "Menu",
   hisName: "Visura",
-  songFile: "assets/music/sobana.mp3", // Sobana (සොබනා) — Ridma Weerawardena (add your licensed file here)
+  songFile: "assets/music/sobana.mp3", // default song (refresh always returns to Sobana)
+  songs: [ // one persistent <audio> element switches between these — never two at once
+    { id:"sobana",   title:"Sobana",   artist:"Ridma Weerawardena", file:"assets/music/sobana.mp3" },
+    { id:"adariyee", title:"Adariyee", artist:"Cozzy",              file:"assets/music/adariyee.mp3" } // artist from the MP3's own metadata
+  ],
   initialVolume: 0.35,
   // 💌 Love letter sections (6+). Edit freely — one reveal per NEXT tap.
   letterSections: [
@@ -439,20 +627,52 @@ function jingle(){ if(!sfxOn) return; [523,659,784,1047].forEach((f,i)=>tone(f,i
 const song = $('#song'), playBtn = $('#playSongBtn'), songTitle = $('#songTitle'), songPrompt = $('#songPrompt'), volSlider = $('#volSlider');
 song.volume = PERSONAL.initialVolume; volSlider.value = PERSONAL.initialVolume;
 let userPausedSong = false, songUnavailable = false;
+let currentSongId = PERSONAL.songs[0].id; // session-only memory; a refresh returns to Sobana
+const unavailableSongs = new Set();
+const currentSong = () => PERSONAL.songs.find(s=>s.id===currentSongId) || PERSONAL.songs[0];
+const playerEl = $('#musicPlayer'), sobanaPill=$('#songSobanaBtn'), adariPill=$('#songAdariBtn');
 function songUI(){
-  if(songUnavailable){
-    playBtn.textContent='🎶'; playBtn.disabled=true; playBtn.setAttribute('aria-label','Song coming soon');
-    songTitle.textContent='A little song for you, '+HER+' 🎶';
-    songPrompt.textContent='Our song will play here soon 💗';
+  const cur = currentSong(), broken = unavailableSongs.has(cur.id);
+  playerEl.classList.toggle('playing', !song.paused && !broken);
+  sobanaPill.setAttribute('aria-pressed', cur.id==='sobana');
+  adariPill.setAttribute('aria-pressed', cur.id==='adariyee');
+  if(broken){
+    playBtn.textContent='🎶'; playBtn.disabled=true; playBtn.setAttribute('aria-label','This song is unavailable');
+    songTitle.textContent=cur.title+' 🎶';
+    songPrompt.textContent='This song is taking a nap 💤 — try the other one ❤️';
   } else if(!song.paused){
     playBtn.textContent='⏸'; playBtn.disabled=false; playBtn.setAttribute('aria-label','Pause song');
-    songTitle.textContent='Now Playing ❤️'; songPrompt.textContent='For '+HER+', with love — '+HIM+' 🎶';
+    songTitle.textContent=cur.title+' ❤️'; songPrompt.textContent='Now Playing ❤️ — '+cur.artist;
   } else {
-    playBtn.textContent='❤️'; playBtn.disabled=false; playBtn.setAttribute('aria-label','Play our song');
+    playBtn.textContent='❤️'; playBtn.disabled=false; playBtn.setAttribute('aria-label','Play '+cur.title);
     songTitle.textContent='A little song for you, '+HER+' 🎶';
-    songPrompt.textContent= userPausedSong ? 'Tap play to continue our song 💗' : 'Tap PLAY OUR SONG ❤️';
+    songPrompt.textContent= userPausedSong ? 'Tap play to continue our song 💗' : ('Tap PLAY OUR SONG ❤️ — '+cur.title);
   }
 }
+function switchSong(id){
+  if(id===currentSongId || !PERSONAL.songs.some(s=>s.id===id)) { if(id===currentSongId && song.paused && !unavailableSongs.has(id)) { userPausedSong=false; const p=song.play(); if(p&&p.catch)p.catch(()=>songUI()); } return; }
+  const targetLevel = parseFloat(volSlider.value);
+  const wasPlaying = !song.paused;
+  const doSwitch = ()=>{
+    currentSongId = id;
+    songUnavailable = unavailableSongs.has(id);
+    song.src = currentSong().file; song.load();
+    song.volume = targetLevel; // keep her volume setting across the switch
+    userPausedSong = false;
+    if(unavailableSongs.has(id)){ songUI(); return; }
+    const p = song.play(); // selector tap is a user gesture, so playback is allowed
+    if(p && p.catch) p.catch(()=>songUI());
+    songUI();
+  };
+  if(wasPlaying && !reducedMotion){ // gentle fade-out, then switch on the SAME element
+    let v = song.volume;
+    const step = ()=>{ v = Math.max(0, v - targetLevel/6); song.volume = v;
+      if(v>0) setTimeout(step, 60); else doSwitch(); };
+    step();
+  } else doSwitch();
+}
+sobanaPill.addEventListener('click', ()=>switchSong('sobana'));
+adariPill.addEventListener('click', ()=>switchSong('adariyee'));
 let interactedWithPage = false;
 const enterOverlay = $('#enterOverlay');
 function maybeShowEnterOverlay(){
@@ -484,9 +704,9 @@ function tryPlaySong(){
 }
 song.addEventListener('play', ()=>{ songUI(); if(!song.paused && !enterOverlay.classList.contains('leaving')) enterOverlay.hidden = true; });
 song.addEventListener('pause', songUI);
-song.addEventListener('error', ()=>{ songUnavailable=true; songUI(); enterOverlay.hidden=true; }, true);
+song.addEventListener('error', ()=>{ unavailableSongs.add(currentSongId); songUnavailable=true; songUI(); enterOverlay.hidden=true; }, true);
 /* the 404 error can fire before this script runs — re-check shortly after load */
-function markSongUnavailableIfBroken(){ if(song.error || song.networkState===3){ songUnavailable=true; songUI(); enterOverlay.hidden=true; } }
+function markSongUnavailableIfBroken(){ if(song.error || song.networkState===3){ unavailableSongs.add(currentSongId); songUnavailable=true; songUI(); enterOverlay.hidden=true; } }
 addEventListener('load', markSongUnavailableIfBroken);
 setTimeout(markSongUnavailableIfBroken, 2500);
 playBtn.addEventListener('click', ()=>{
@@ -574,8 +794,22 @@ function confettiLoop(){
 $('#openBtn').addEventListener('click', e=>{
   const b=e.currentTarget, r=b.getBoundingClientRect();
   b.classList.add('pulse'); burstHearts(r.left+r.width/2, r.top+r.height/2, 18); jingle();
-  setTimeout(()=>showScreen('s-question'), 450);
+  runLoadingThen(()=>showScreen('s-question')); // brief + tap-to-skip, never a forced wait
 });
+/* ---------- boyfriend loading screen (skippable) ---------- */
+const LOAD_MSGS=["Loading Visura's patience…","Calculating how annoying Visura is…","Downloading unlimited love…","Checking Menu's boyfriend tolerance…","Almost done… Visura is still annoying.","ERROR 404: PATIENCE NOT FOUND 😂❤️"];
+let loadDone=false, loadTimers=[];
+function runLoadingThen(cb){
+  if(reducedMotion){ cb(); return; }
+  const ov=$('#loadingScreen'), bar=$('#loadBar'), msg=$('#loadMsg');
+  ov.hidden=false; bar.style.width='0%'; msg.textContent=LOAD_MSGS[0]; loadDone=false;
+  const finish=()=>{ if(loadDone) return; loadDone=true; loadTimers.forEach(clearTimeout); loadTimers=[]; ov.hidden=true; ov.onclick=null; cb(); };
+  ov.onclick=finish;
+  LOAD_MSGS.forEach((m,idx)=>{
+    loadTimers.push(setTimeout(()=>{ msg.textContent=m; bar.style.width=Math.round((idx+1)/LOAD_MSGS.length*100)+'%';
+      if(idx===LOAD_MSGS.length-1) loadTimers.push(setTimeout(finish,600)); }, idx*320));
+  });
+}
 
 /* ---------- screen 2: impossible NO ---------- */
 const noBtn=$('#noBtn'), yesBtn=$('#yesBtn'), arena=$('#noArena'), tease=$('#teaseMsg');
@@ -863,6 +1097,12 @@ function revealLine(){
   if(letterIdx>=LETTER.length){
     $('#letterNextBtn').textContent='MISSION COMPLETE ➡️ 💗';
     burstHearts(innerWidth/2, innerHeight*0.4, 20);
+    /* easter egg #4: a secret line hiding at the very bottom of the letter */
+    if(!document.querySelector('.secret-letter-line')){
+      const s=document.createElement('p'); s.className='letter-line sweet secret-letter-line';
+      s.textContent='✨ psst… secret at the bottom: this letter could never fit how much Visura loves you. ❤️';
+      s.style.animationDelay='.5s'; $('#letterPaper').appendChild(s);
+    }
   }
   $('#letterPaper').scrollIntoView({behavior: reducedMotion?'auto':'smooth', block:'nearest'});
 }
@@ -944,6 +1184,156 @@ function restartAll(){
   verifying=false; resetQuiz(); resetKQuiz(); resetLetter();
   showScreen('s-welcome');
 }
+/* ================= 6.0 CUTE ANNOYANCE ================= */
+/* ---------- toast + occasional notifications (never while typing/reading an exam or letter) ---------- */
+let toastTimer=null, toastBusyUntil=0;
+function showToast(text, ms=5200, secret=false){
+  const t=$('#toast'); $('#toastMsg').textContent=text;
+  t.classList.toggle('secret', !!secret); t.classList.add('show');
+  clearTimeout(toastTimer); toastBusyUntil=Date.now()+ms;
+  toastTimer=setTimeout(()=>{ t.classList.remove('show'); toastBusyUntil=0; }, ms);
+}
+$('#toastClose').addEventListener('click', ()=>{ $('#toast').classList.remove('show'); clearTimeout(toastTimer); toastBusyUntil=0; });
+const NOTIFS=[
+  "BREAKING NEWS: Visura is thinking about Menu. 📰💗",
+  "URGENT: Your boyfriend needs attention. 🚨😂",
+  "A reminder that someone thinks you're special ❤️",
+  "Visura has requested one additional smile. 😌",
+  "Your boyfriend is currently being annoying. (Status: normal.) 😏"
+];
+let notifTimer=null, notifIdx=0;
+function notifAllowed(){
+  if(document.hidden || Date.now()<toastBusyUntil) return false;
+  const ae=document.activeElement;
+  if(ae && (ae.tagName==='TEXTAREA' || ae.tagName==='INPUT')) return false;
+  if(!$('#shareModal').hidden || !$('#enterOverlay').hidden) return false;
+  const active=document.querySelector('.screen.active');
+  return !!active && ['s-welcome','s-question','s-correct','s-surprise','s-final'].includes(active.id);
+}
+function scheduleNotif(ms){
+  clearTimeout(notifTimer);
+  notifTimer=setTimeout(()=>{
+    if(notifAllowed()){ showToast(NOTIFS[notifIdx%NOTIFS.length], 5600); notifIdx++; scheduleNotif(45000+Math.random()*25000); }
+    else scheduleNotif(18000); // quietly try again later — never interrupt
+  }, ms);
+}
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden) clearTimeout(notifTimer); else scheduleNotif(15000); });
+scheduleNotif(12000); // first one after ~12s, then roughly every minute — occasional, not constant
+
+/* ---------- infinite love button ---------- */
+const LOVE_MSGS=["AGAIN? YOU REALLY LOVE HIM 😭","Visura is getting emotional. 🥹","Okay, we get it. YOU LOVE HIM. 😌","The love meter has officially broken. 📉❤️","STOPPP… actually don't 😂❤️","Visura just got 20% more annoying from happiness.","Scientists confirm: this is forever. 🔬💗","Error: love cannot be contained. 🚨"];
+let lovePct=0, loveClicks=0, loveMaxed=false;
+$('#loveBtn').addEventListener('click', e=>{
+  loveClicks++;
+  lovePct=Math.min(100, lovePct+9+Math.floor(Math.random()*8));
+  $('#loveMeterBar').style.width=lovePct+'%';
+  const maxed = lovePct>=100;
+  $('#loveMeterLabel').textContent = maxed ? 'LOVE LEVEL: UNMEASURABLE ❤️' : 'Love meter: '+lovePct+'% 💗';
+  $('#loveMsg').textContent = LOVE_MSGS[(loveClicks-1)%LOVE_MSGS.length];
+  if(maxed && !loveMaxed){ loveMaxed=true; const r=e.currentTarget.getBoundingClientRect();
+    requestAnimationFrame(()=>{ burstHearts(r.left+r.width/2, r.top, 16); launchConfetti(45); }); jingle(); }
+});
+
+/* ---------- the potato question ---------- */
+const POTATO=[
+  {t:"Obviously ❤️", r:"Correct. Potato Visura is still a very lucky potato. 🥔❤️"},
+  {t:"What kind of potato?", r:"MENU IS ASKING IMPORTANT QUESTIONS HERE 😭"},
+  {t:"No. 😂", r:"Rude. Even potato Visura is hurt. (He's fine. He's potato.) 🥔😂"},
+  {t:"I need to think about this.", r:"Take your time. Potato Visura will wait — he has all the time in the world. He's a potato. 🥔"}
+];
+(function renderPotato(){
+  const wrap=$('#potatoOptions');
+  POTATO.forEach(opt=>{
+    const b=document.createElement('button'); b.type='button'; b.className='option-btn'; b.textContent=opt.t;
+    b.addEventListener('click', ()=>{
+      $$('#potatoOptions .option-btn').forEach(x=>x.disabled=true);
+      b.classList.add('selected'); pop();
+      $('#potatoMsg').textContent=opt.r;
+    });
+    wrap.appendChild(b);
+  });
+})();
+
+/* ---------- secret boyfriend scan ---------- */
+const SCAN_STEPS=["Scanning Menu's boyfriend tolerance…","Measuring annoyance levels…","Double-checking… just in case…","Consulting the experts (Menu)…"];
+let scanningBoyfriend=false;
+async function runBoyfriendScan(){
+  if(scanningBoyfriend) return; scanningBoyfriend=true;
+  const btn=$('#boyfriendScanBtn'), status=$('#boyfriendScanStatus'), result=$('#scanResult');
+  btn.disabled=true; result.textContent='';
+  for(const step of SCAN_STEPS){ status.textContent=step; tone(720,0,.12,'sine',.08); await wait(reducedMotion?200:680); }
+  status.textContent='Scan complete. 🔍';
+  result.textContent='RESULT: VISURA LEVELS ARE TOO HIGH.';
+  await wait(reducedMotion?150:800);
+  result.textContent+=' Unfortunately, there is no known cure. ❤️';
+  btn.disabled=false; btn.textContent='RUN IT AGAIN 🔍'; scanningBoyfriend=false;
+}
+$('#boyfriendScanBtn').addEventListener('click', runBoyfriendScan);
+
+/* ---------- official Menu certificate ---------- */
+let certNo=null, certDateStr='';
+function initCert(){
+  if(certNo) return;
+  const d=new Date();
+  certDateStr=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  certNo='MENU-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000);
+  $('#certDate').textContent='Date: '+certDateStr;
+  $('#certNumber').textContent='Certificate No: '+certNo;
+}
+function certText(){ return '🏆 OFFICIAL CERTIFICATE 🏆\nThis certifies that MENU has achieved the title:\n"PROFESSIONAL VISURA ANNOYER ❤️"\nPresented by: Visura 💌\nDate: '+certDateStr+'\nCertificate No: '+certNo; }
+$('#certShareBtn').addEventListener('click', async ()=>{
+  initCert(); const status=$('#certStatus'), text=certText();
+  if(navigator.share){ try{ await navigator.share({title:'Menu\'s Certificate 🏆', text}); status.textContent='Shared! 💌'; return; }catch(e){ if(e && e.name==='AbortError'){ status.textContent='Sharing cancelled — nothing sent. 💗'; return; } } }
+  try{ await navigator.clipboard.writeText(text); status.textContent='Certificate copied! 📋 Paste it anywhere to share. 💗'; }
+  catch(e){ status.textContent='Screenshot your certificate to share it 📸🏆'; }
+});
+$('#certPrintBtn').addEventListener('click', ()=>window.print());
+
+/* ---------- navigation: surprise corner / certificate / morning ---------- */
+$('#toSurpriseBtn').addEventListener('click', ()=>showScreen('s-surprise'));
+$('#surpriseBackBtn').addEventListener('click', ()=>showScreen('s-final'));
+$('#toCertBtn').addEventListener('click', ()=>{ initCert(); showScreen('s-certificate'); });
+$('#certBackBtn').addEventListener('click', ()=>showScreen('s-surprise'));
+$('#toMorningBtn').addEventListener('click', ()=>{ showScreen('s-morning'); playMorning(); });
+
+/* ---------- GOOD MORNING, MANIKA sunrise ---------- */
+(function buildSkyDecor(){
+  const stars=$('#gmStars');
+  for(let i=0;i<26;i++){ const s=document.createElement('span'); s.className='star';
+    s.style.left=(Math.random()*96)+'%'; s.style.top=(Math.random()*55)+'%';
+    s.style.animationDelay=(Math.random()*2)+'s'; stars.appendChild(s); }
+  const hearts=$('#gmHearts');
+  for(let i=0;i<6;i++){ const h=document.createElement('span'); h.className='sky-heart'; h.textContent='💗';
+    h.style.left=(12+Math.random()*72)+'%'; h.style.animationDelay=(i*1.1)+'s'; hearts.appendChild(h); }
+})();
+function playMorning(){
+  const sky=$('#sky');
+  sky.classList.remove('playing','skip'); void sky.offsetWidth; // restart cleanly on replay
+  requestAnimationFrame(()=>requestAnimationFrame(()=>sky.classList.add('playing')));
+}
+$('#gmSkipBtn').addEventListener('click', ()=>{ $('#sky').classList.add('playing','skip'); });
+$('#gmReplayBtn').addEventListener('click', playMorning);
+$('#gmStartBtn').addEventListener('click', ()=>showScreen('s-surprise'));
+
+/* ---------- easter eggs (private list in the dev report) ---------- */
+function eggToast(text){ showToast(text, 6000, true); }
+let welcomeEggTaps=0;
+$('#welcomeEmoji').addEventListener('click', e=>{
+  welcomeEggTaps++;
+  if(welcomeEggTaps>=5){ welcomeEggTaps=0;
+    eggToast('Psst… Visura loves you more than he admits. ❤️');
+    const r=e.currentTarget.getBoundingClientRect(); burstHearts(r.left+r.width/2, r.top+r.height/2, 14); }
+});
+songTitle.addEventListener('click', ()=>eggToast('He chose this song because he wanted it to be part of your little world. 🎶'));
+function secretHeartTap(e){ eggToast('Tiny heart, huge message: Visura loves Menu. ❤️');
+  if(e && e.currentTarget){ const r=e.currentTarget.getBoundingClientRect(); burstHearts(r.left+r.width/2, r.top+r.height/2, 10); } }
+$('#secretHeart').addEventListener('click', secretHeartTap);
+$('#secretHeart').addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); secretHeartTap(e); } });
+function sparkleTap(e){ eggToast('YOU FOUND A SECRET! VISURA OWES YOU A HUG ❤️');
+  if(e && e.currentTarget){ const r=e.currentTarget.getBoundingClientRect(); burstHearts(r.left+r.width/2, r.top+r.height/2, 12); } }
+$('#hiddenSparkle').addEventListener('click', sparkleTap);
+$('#hiddenSparkle').addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); sparkleTap(e); } });
+
 /* init */
 resetQuiz(); resetKQuiz(); resetLetter();
 </script>
