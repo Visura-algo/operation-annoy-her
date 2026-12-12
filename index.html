@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- perf: fonts load non-blocking (no render-block), swap in when ready; system-font fallback paints first -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&family=Dancing+Script:wght@700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&family=Dancing+Script:wght@700&family=Playfair+Display:wght@600;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&family=Dancing+Script:wght@700&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{ /* 7.0 identity: warm dawn rose + cream */
   --pink:#ff5c8a; --pink2:#ff9ec0; --deep:#d81b60; --soft:#ffe9f0; --bg:#ffe3ef;
@@ -127,11 +127,8 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
 .sky.skip *{transition:none!important; animation:none!important}
 .sky.skip .sky-dawnlayer{opacity:1} .sky.skip .sun{transform:none} .sky.skip .stars{opacity:0}
 .sky.skip .gm-title,.sky.skip .gm-msg p,.sky.skip .gm-btns{opacity:1; transform:none}
-@media print{ #toggles,#musicPlayer,#bgHearts,#fxCanvas,.screen{display:none!important} #s-certificate{display:flex!important; position:static; min-height:auto; padding:10px} .no-print{display:none!important} }
 .text-answer{width:100%; min-height:96px; padding:14px 16px; border-radius:18px; border:3px solid #ffd0e2; background:#fff; color:var(--ink); font-family:inherit; font-size:17px; font-weight:700; resize:vertical; margin-top:18px}
 .text-answer:focus{border-color:var(--pink); outline:none}
-.kq-art{font-size:54px; display:block; margin:4px 0 8px; animation:bob 2.4s ease-in-out infinite}
-.kq-art.black{background:#22141c; border-radius:18px; padding:10px 0}
 .summary-list{text-align:left; display:flex; flex-direction:column; gap:10px; margin-top:18px; width:100%}
 .summary-item{background:#fff; border:2px solid #ffe3ef; border-radius:16px; padding:12px 14px}
 .summary-q{font-size:13px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.4px}
@@ -141,7 +138,7 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
 #shareModal[hidden]{display:none}
 .share-box{background:var(--card); border-radius:var(--radius); border:3px solid #fff; box-shadow:var(--shadow); padding:26px 20px; max-width:440px; width:100%; text-align:center; animation:screenIn .35s ease both}
 /* floating music player */
-#musicPlayer{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(10px + env(safe-area-inset-bottom)); z-index:70;
+#musicPlayer{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(102px + env(safe-area-inset-bottom)); z-index:70;
   display:flex; align-items:center; gap:10px; background:rgba(255,248,251,.96); border:2px solid #fff; border-radius:999px;
   box-shadow:0 12px 28px rgba(232,62,122,.28); padding:8px 14px 8px 8px; max-width:calc(100vw - 16px); width:min(460px,calc(100vw - 16px))}
 #playSongBtn{flex:0 0 auto; width:48px; height:48px; border-radius:50%; border:none; background:linear-gradient(135deg,var(--yes),var(--deep)); color:#fff; font-size:20px; box-shadow:0 8px 18px rgba(232,62,122,.35)}
@@ -246,6 +243,74 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
   *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
   .bg-heart,.scan-line{display:none}
 }
+/* ============ 8.0 MIDNIGHT ROSE-GOLD REDESIGN (overrides) ============ */
+body{background:
+  radial-gradient(circle at 18% 8%, rgba(255,183,120,.20) 0 130px, transparent 131px),
+  radial-gradient(circle at 85% 90%, rgba(216,27,96,.28) 0 190px, transparent 191px),
+  linear-gradient(165deg,#0d0a24 0%, #211335 52%, #381a3d 100%); color:#f7ead9}
+h1,h2,h3,.display{font-family:'Playfair Display',Georgia,'Times New Roman',serif}
+.title{color:#f3c892; letter-spacing:.5px; text-shadow:0 2px 24px rgba(243,200,146,.35)}
+.subtitle{color:#d9c2d4}
+.script{color:#f0a6bd}
+.card,.panel{background:linear-gradient(160deg,rgba(255,240,225,.10),rgba(255,205,200,.05)); border:1px solid rgba(243,200,146,.35);
+  box-shadow:0 24px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.12); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px)}
+.card::before,.panel::before{content:""; position:absolute; inset:9px; border:1px solid rgba(243,200,146,.18); border-radius:20px; pointer-events:none}
+.btn-primary{background:linear-gradient(135deg,#e8a87c,#d81b60); box-shadow:0 14px 30px rgba(216,27,96,.45); color:#fff8ee}
+.btn-yes{background:linear-gradient(135deg,#e8a87c,#d81b60); color:#fff8ee}
+.btn-no{background:rgba(255,240,225,.08); color:#f7ead9; border:2px solid rgba(243,200,146,.5)}
+.btn-small{background:rgba(243,200,146,.14); color:#f7d9b8}
+.option-btn{background:rgba(255,240,225,.06); border-color:rgba(243,200,146,.30); color:#f7ead9}
+.option-btn.selected{background:linear-gradient(135deg,#e8a87c,#d81b60); color:#fff8ee; border-color:transparent}
+.text-answer{background:rgba(255,240,225,.07); border-color:rgba(243,200,146,.35); color:#f7ead9}
+.text-answer::placeholder{color:#bfa3b8}
+.progress{background:rgba(255,240,225,.12); border-color:rgba(243,200,146,.25)}
+.progress-bar{background:linear-gradient(90deg,#e8a87c,#d81b60)}
+.progress-label{color:#d9c2d4}
+.meter{background:rgba(255,240,225,.12)}
+.check-item{background:rgba(255,240,225,.06); border-color:rgba(243,200,146,.22); color:#f7ead9}
+.check-item.done{background:rgba(216,27,96,.18)}
+.summary-item{background:rgba(255,240,225,.06); border-color:rgba(243,200,146,.22)}
+.summary-q{color:#cfa9c3} .summary-a{color:#fff3e2}
+.toggle-btn{background:rgba(33,19,53,.85); color:#f3c892; border-color:rgba(243,200,146,.4)}
+.toggle-btn[aria-pressed="true"]{background:linear-gradient(135deg,#e8a87c,#d81b60); color:#fff8ee}
+#musicPlayer{background:rgba(24,14,40,.92); border-color:rgba(243,200,146,.35); bottom:calc(72px + env(safe-area-inset-bottom))}
+#songTitle{color:#f3c892} #songPrompt{color:#cfa9c3}
+#toast{background:rgba(24,14,40,.96); border-color:rgba(243,200,146,.4)} #toastMsg{color:#f7ead9}
+#toast.secret{background:rgba(52,34,16,.97)}
+#toastClose{background:rgba(243,200,146,.18); color:#f3c892}
+.scan-box{background:rgba(255,240,225,.06); border-color:rgba(243,200,146,.45)}
+.check-icon{background:rgba(243,200,146,.15); color:#f7ead9}
+#loadingScreen{background:linear-gradient(160deg,#0d0a24,#381a3d)}
+.footer-note{color:#a98aa8}
+.hint{color:#cfa9c3}
+.quiz-feedback{color:#f3c892} .tease{color:#f3c892}
+#quizCard .q-text{color:#fff3e2}
+.screen{padding-bottom:170px}
+/* bottom navigation */
+#bottomNav{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(8px + env(safe-area-inset-bottom)); z-index:72;
+  display:flex; gap:2px; background:rgba(24,14,40,.94); border:1px solid rgba(243,200,146,.35); border-radius:24px;
+  padding:8px 10px; width:min(560px,calc(100vw - 16px)); box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.nav-btn{flex:1; min-height:52px; border:none; background:none; color:#cfa9c3; border-radius:16px; font-size:10.5px; font-weight:800;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:4px 2px; line-height:1.15}
+.nav-btn .nav-ico{font-size:19px}
+.nav-btn.active{background:linear-gradient(135deg,rgba(232,168,124,.28),rgba(216,27,96,.28)); color:#f7ead9}
+@media (max-width:380px){ .nav-btn{font-size:9.5px} .nav-btn .nav-ico{font-size:17px} }
+/* generator + capsule */
+.gen-result{margin-top:18px; background:linear-gradient(160deg,rgba(255,240,225,.10),rgba(255,205,200,.05)); border:2px solid rgba(243,200,146,.4); border-radius:22px; padding:22px 18px; animation:screenIn .45s ease both}
+.gen-cat{display:inline-block; font-size:12px; font-weight:900; letter-spacing:1px; text-transform:uppercase; color:#1c102e; background:linear-gradient(135deg,#e8a87c,#f3c892); border-radius:999px; padding:5px 12px}
+.gen-act{font-family:'Playfair Display',serif; font-size:clamp(20px,5.8vw,26px); font-weight:700; color:#fff3e2; margin-top:12px}
+.gen-why{color:#d9c2d4; font-weight:700; margin-top:8px}
+.fav-item{display:flex; gap:10px; align-items:center; text-align:left; background:rgba(255,240,225,.06); border:1px solid rgba(243,200,146,.25); border-radius:16px; padding:12px 14px; margin-top:10px; width:100%; color:#f7ead9; font-weight:700}
+.capsule-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; width:100%; margin-top:18px}
+.capsule-env{min-height:128px; border-radius:20px; border:2px solid rgba(243,200,146,.45); cursor:pointer; color:#f7ead9;
+  background:linear-gradient(160deg,#5b2a52,#381a3d); padding:16px 12px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+  font-family:'Playfair Display',serif; font-weight:700; font-size:14px; text-align:center; transition:transform .35s ease}
+.capsule-env .env-ico{font-size:34px; transition:transform .4s ease}
+.capsule-env.opened{border-color:#f3c892; background:linear-gradient(160deg,#7a3a5e,#4a2247)}
+.capsule-env.opened .env-ico{transform:rotate(-8deg) scale(1.15)}
+.capsule-msg{margin-top:16px; background:#fff9f0; color:#711c40; border-radius:20px; padding:22px 18px; text-align:left; width:100%; animation:screenIn .5s ease both}
+.capsule-msg p{font-family:'Dancing Script',cursive; font-size:clamp(20px,5.8vw,25px); line-height:1.45}
+@media print{ #bottomNav{display:none!important} #toggles,#musicPlayer,#bgHearts,#fxCanvas,.screen{display:none!important} #s-certificate{display:flex!important; position:static; min-height:auto; padding:10px} .no-print{display:none!important} }
 </style>
 </head>
 <body>
@@ -271,6 +336,16 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
     <input id="volSlider" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Volume">
   </div>
 </div>
+
+<!-- 8.0 bottom navigation -->
+<nav id="bottomNav" aria-label="Main navigation">
+  <button class="nav-btn active" type="button" data-nav="home"><span class="nav-ico" aria-hidden="true">🏠</span>Home</button>
+  <button class="nav-btn" type="button" data-nav="questions"><span class="nav-ico" aria-hidden="true">💬</span>Our Little Questions</button>
+  <button class="nav-btn" type="button" data-nav="story"><span class="nav-ico" aria-hidden="true">📖</span>Choose Our Story</button>
+  <button class="nav-btn" type="button" data-nav="letter"><span class="nav-ico" aria-hidden="true">💌</span>A Letter for You</button>
+  <button class="nav-btn" type="button" data-nav="generator"><span class="nav-ico" aria-hidden="true">✨</span>The Little Us Generator</button>
+  <button class="nav-btn" type="button" data-nav="surprises"><span class="nav-ico" aria-hidden="true">🎁</span>Little Surprises</button>
+</nav>
 
 <!-- cute toast: occasional boyfriend notifications + easter-egg secrets -->
 <div id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastClose" type="button" aria-label="Dismiss">×</button></div>
@@ -311,13 +386,12 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
   <div class="card">
     <span class="sparkle" style="top:12px;left:14px">✨</span><span class="sparkle" style="top:16px;right:16px;animation-delay:.6s">⭐</span>
     <span class="big-emoji" id="welcomeEmoji" aria-hidden="true" title="psst…">💌</span>
-    <h1 class="title" id="welcomeTitle">HEY MENU!! 💗</h1>
-    <p class="subtitle">This little website was made <strong>especially for you</strong>.</p>
-    <p style="font-weight:700;color:var(--muted);margin-top:10px">Your boyfriend has spent an unreasonable amount of time creating this. Please appreciate his efforts. 😂</p>
+    <h1 class="title" id="welcomeTitle">HEY MENU. ❤️</h1>
+    <p class="subtitle" style="font-family:'Playfair Display',serif;font-size:clamp(19px,5.5vw,24px)">I made a little world for you.</p>
+    <p style="font-weight:700;color:var(--muted);margin-top:6px">Your boyfriend has spent an unreasonable amount of time creating this. Please appreciate his efforts. 😂</p>
     <p class="script" style="margin-top:10px">no take-backs. open it. 👉👈</p>
-    <button class="btn btn-primary" id="welcomeMorningBtn" type="button" style="background:linear-gradient(135deg,#ffb26b,#ff8fb8);box-shadow:0 12px 26px rgba(255,150,90,.45)">☀️ GOOD MORNING, MANIKA ❤️</button>
-    <p class="hint" style="margin-top:8px">👆 psst — tap this first, sleepyhead</p>
-    <button class="btn btn-primary" id="openBtn" type="button">OPEN YOUR SURPRISE 💌</button>
+    <button class="btn btn-primary" id="welcomeMorningBtn" type="button" style="background:linear-gradient(135deg,#ffb26b,#ff8fb8);box-shadow:0 12px 26px rgba(255,150,90,.45)">GOOD MORNING, MANIKA ☀️</button>
+    <button class="btn btn-primary" id="openBtn" type="button">ENTER OUR LITTLE WORLD ❤️</button>
     <p class="hint">⚠️ Warning: may contain extreme cuteness &amp; mild annoyance</p>
   </div>
   <p class="footer-note">OPERATION ANNOY HER 💗 • a very serious mission</p>
@@ -381,6 +455,7 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
     <div class="options" id="quizOptions"></div>
     <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
     <button class="btn btn-primary" id="quizNextBtn" type="button" hidden>NEXT ➡️</button>
+    <button class="btn btn-small" id="quizBackBtn" type="button" hidden style="margin-top:12px">← Back</button>
   </div>
 </section>
 
@@ -394,38 +469,8 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
     <p class="script" style="margin-top:10px" id="examVerdict">official verdict: she passed. obviously. 😌</p>
     <button class="btn btn-primary" id="sendAnswersBtn" type="button">SEND MY ANSWERS TO VISURA 💌</button>
     <button class="btn btn-small" id="viewAnswersBtn" type="button" style="margin-top:12px">View my answers 👀</button><br>
-    <button class="btn btn-small" id="toKQuizBtn" type="button" style="margin-top:12px">HOW WELL DO YOU KNOW VISURA? 💗</button><br>
+    <button class="btn btn-small" id="examStoryBtn" type="button" style="margin-top:12px">CHOOSE OUR STORY 📖</button><br>
     <button class="btn btn-small" id="toLetterBtn" type="button" style="margin-top:12px">OPEN YOUR LETTER 💌</button>
-  </div>
-</section>
-
-<!-- HOW WELL DO YOU KNOW VISURA? -->
-<section class="screen" id="s-kquiz" aria-labelledby="kqTitle">
-  <div class="progress-wrap">
-    <div class="progress-label" id="kqProgressLabel">Question 1 of 5</div>
-    <div class="progress" role="progressbar" aria-label="Visura quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="kqProgress"><div class="progress-bar" id="kqBar"></div></div>
-  </div>
-  <div class="card">
-    <h2 class="title" id="kqTitle" style="font-size:clamp(26px,7.5vw,40px)">HOW WELL DO YOU KNOW VISURA? 💗</h2>
-    <p class="subtitle">Let's see how much you actually know about your favourite human. 😂</p>
-    <span class="kq-art" id="kqArt" aria-hidden="true">🖤</span>
-    <h3 id="kqQuestion" style="font-size:clamp(21px,6vw,27px)">What's Visura's favourite colour?</h3>
-    <div class="options" id="kqOptions"></div>
-    <p class="quiz-feedback" id="kqFeedback" aria-live="polite"></p>
-    <button class="btn btn-primary" id="kqNextBtn" type="button" hidden>NEXT ➡️</button>
-  </div>
-</section>
-
-<!-- KNOW-VISURA RESULTS + REVIEW -->
-<section class="screen" id="s-kquiz-done" aria-labelledby="kqDoneTitle">
-  <div class="card">
-    <span class="big-emoji" aria-hidden="true">🔍</span>
-    <h2 class="title" id="kqDoneTitle" style="font-size:clamp(28px,8vw,42px)">YOU KNOW VISURA 5/5!</h2>
-    <p class="subtitle" id="kqVerdict">Official results, Menu. No appeals. 😌</p>
-    <div class="summary-list" id="kqReview"></div>
-    <button class="btn btn-primary" id="kqSendBtn" type="button">SEND MY ANSWERS TO VISURA 💌</button>
-    <button class="btn btn-small" id="kqViewBtn" type="button" style="margin-top:12px">View all my answers 👀</button><br>
-    <button class="btn btn-small" id="kqToLetterBtn" type="button" style="margin-top:12px">OPEN YOUR LETTER 💌</button>
   </div>
 </section>
 
@@ -515,6 +560,8 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
   <div class="panel">
     <button class="btn btn-primary" id="toCertBtn" type="button" style="margin-top:0">🏆 MY OFFICIAL CERTIFICATE</button><br>
     <button class="btn btn-small" id="toStoryBtn" type="button" style="margin-top:12px">📖 A tiny choose-your-own-story…</button><br>
+    <button class="btn btn-small" id="toGeneratorBtn" type="button" style="margin-top:12px">✨ The Little Us Generator</button><br>
+    <button class="btn btn-small" id="toCapsuleBtn" type="button" style="margin-top:12px">🤫 something I wanted you to keep…</button><br>
     <button class="btn btn-small" id="toMorningBtn" type="button" style="margin-top:12px">psst… there's a sunrise in here ☀️</button><br>
     <button class="btn btn-small" id="surpriseBackBtn" type="button" style="margin-top:12px">← Back to the finale</button>
   </div>
@@ -574,12 +621,50 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
 <section class="screen" id="s-story" aria-labelledby="storyTitle">
   <div class="card">
     <span class="big-emoji" aria-hidden="true">📖</span>
-    <h2 class="title" id="storyTitle" style="font-size:clamp(28px,8vw,42px)">THE GREAT POTATO MYSTERY 🥔</h2>
+    <h2 class="title" id="storyTitle" style="font-size:clamp(28px,8vw,42px)">A FREE AFTERNOON, TOGETHER 🌤️</h2>
     <p class="subtitle" style="margin-top:8px">A tiny story where Menu makes every decision. No pressure. 😌</p>
     <p id="storyText" aria-live="polite" style="font-weight:800;font-size:clamp(16px,4.8vw,19px);margin-top:18px;min-height:96px"></p>
     <div class="options" id="storyChoices"></div>
     <button class="btn btn-small" id="storyRestartBtn" type="button" hidden style="margin-top:14px">↺ Read it again</button><br>
     <button class="btn btn-small" id="storyBackBtn" type="button" style="margin-top:12px">← Back to surprises</button>
+  </div>
+</section>
+
+<!-- THE LITTLE US GENERATOR -->
+<section class="screen" id="s-generator" aria-labelledby="genTitle">
+  <div class="card">
+    <span class="big-emoji" aria-hidden="true">✨</span>
+    <h2 class="title" id="genTitle" style="font-size:clamp(28px,8vw,42px)">A LITTLE SOMETHING FOR US. ❤️</h2>
+    <p class="subtitle">Because sometimes the smallest things become the best memories.</p>
+    <button class="btn btn-primary" id="genBtn" type="button">GENERATE OUR NEXT LITTLE MOMENT ✨</button>
+    <div class="gen-result" id="genResult" hidden>
+      <span class="gen-cat" id="genCat">Texting moments</span>
+      <ol class="gen-act" id="genAct" style="list-style:none;padding:0;margin:12px 0 0"></ol>
+      <p class="gen-why" id="genWhy"></p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+        <button class="btn btn-small" id="genAgainBtn" type="button">↺ Another one</button>
+        <button class="btn btn-small" id="genFavBtn" type="button">🤍 Save to favourites</button>
+      </div>
+    </div>
+    <h3 class="display" style="font-size:20px;color:#f3c892;margin-top:26px">Our favourites 💗</h3>
+    <div id="genFavs"><p class="hint">Nothing saved yet — tap “Save to favourites” on a moment you love.</p></div>
+  </div>
+</section>
+
+<!-- THE LITTLE TIME CAPSULE -->
+<section class="screen" id="s-capsule" aria-labelledby="capsuleTitle">
+  <div class="panel" style="margin-top:0">
+    <span class="big-emoji" aria-hidden="true">🤫</span>
+    <h2 class="title" id="capsuleTitle" style="font-size:clamp(26px,7.5vw,40px)">SOMETHING I WANTED YOU TO KEEP.</h2>
+    <p class="subtitle">Four little envelopes. For four kinds of days. Open whichever you need. 💌</p>
+    <div class="capsule-grid" id="capsuleGrid">
+      <button class="capsule-env" type="button" data-capsule="0"><span class="env-ico">💌</span>OPEN WHEN YOU MISS ME</button>
+      <button class="capsule-env" type="button" data-capsule="1"><span class="env-ico">💌</span>OPEN WHEN YOU NEED A SMILE</button>
+      <button class="capsule-env" type="button" data-capsule="2"><span class="env-ico">💌</span>OPEN WHEN YOU'VE HAD A BAD DAY</button>
+      <button class="capsule-env" type="button" data-capsule="3"><span class="env-ico">💌</span>OPEN WHEN YOU WANT TO REMEMBER HOW SPECIAL YOU ARE</button>
+    </div>
+    <div class="capsule-msg" id="capsuleMsg" hidden><p id="capsuleText"></p></div>
+    <button class="btn btn-small" id="capsuleBackBtn" type="button" style="margin-top:18px">← Back to surprises</button>
   </div>
 </section>
 </main>
@@ -608,6 +693,14 @@ const PERSONAL = {
     "Thank you for tolerating my nonsense at a professional level. 🏅",
     "Whatever my favourite memories with you are, they're my favourites because you're in them. That's the whole secret. 💭",
     "P.S. — YOU ARE SO LOVED, MENU. Case closed. No appeals. 💌❤️"
+  ],
+  // 🤫 THE LITTLE TIME CAPSULE — edit these four messages freely, Visura.
+  // Order: [miss me, need a smile, bad day, remember how special you are]
+  capsuleMessages: [
+    "Hey, you. It's me — in envelope form, because some feelings deserve stationery. Missing me? I miss you too, probably at the exact same time. Until we talk or meet again, consider this a hug that fits in your pocket. 💗",
+    "Emergency smile delivery, as ordered. Warning: side effects include grinning at your phone for no reason and your boyfriend feeling very smug about it. You're welcome. 😂❤️",
+    "Bad days happen, and you don't have to be strong inside them. Drink some water, breathe a bit, rest when you can. I'm proud of you for getting through today — all of it counts, even the hard parts. 🫂",
+    "Just a reminder, in writing, so future-you can re-read it: you are special. Not in a generic way — in a you-shaped way. Visura thought so yesterday, thinks so today, and wrote it down so there's no expiry date. ❤️"
   ]
 };
 const HER = PERSONAL.herName, HIM = PERSONAL.hisName;
@@ -620,6 +713,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const SCREENS = $$('.screen'); // cached once — was re-queried on every transition
 function showScreen(id){
   SCREENS.forEach(s => s.classList.toggle('active', s.id === id));
+  const navKey = NAV_MAP[id];
+  $$('.nav-btn').forEach(b=>b.classList.toggle('active', b.dataset.nav===navKey));
   window.scrollTo({top:0, behavior: reducedMotion ? 'auto' : 'smooth'});
 }
 
@@ -880,72 +975,135 @@ $('#toQuizBtn').addEventListener('click', ()=>{ resetQuiz(); showScreen('s-quiz'
 /* ---------- screen 4: quiz ---------- */
 /* Menu, this is THE quiz. Answer honestly — Visura is reading (only if you send it 💌).
    Feedback is playful and never pretends we know your real answers. */
-const QUIZ=[ // 7.0 fresh set — opinion/blame questions for Menu, no invented facts asserted
-  {q:"Who is more likely to fall asleep mid-movie?", emoji:"😴", options:[
-    {t:HIM, fb:"Caught. The remote is now his pillow. 🛋️😴"},
-    {t:HER, fb:""+HER+"? The system is filing this under 'suspicious but adorable'. 😏"},
-    {t:"Both of us 😂", fb:"A two-person nap championship. Nobody wins, everybody sleeps. 🏆💤"}]},
-  {q:"Who steals the last bite?", emoji:"🍔", options:[
-    {t:HIM, fb:"Evidence Exhibit A: this entire relationship. 🍟"},
-    {t:HER, fb:"The bite-stealing detective strikes again. 🕵️🍰"},
-    {t:"Whoever is faster.", fb:"The law of the jungle (and dinner). ⚖️😂"}]},
-  {q:"Who hogs the blanket?", emoji:"🛌", options:[
-    {t:HIM, fb:"Guilty. The blanket has left the chat. 🥶"},
-    {t:HER, fb:""+HER+" + blanket = international incident. 🛌😂"},
-    {t:"We take turns stealing it back.", fb:"A perfectly balanced blanket economy. 💗"}]},
-  {q:"Who says 'I'm fine' when they are clearly not fine?", emoji:"🙄", options:[
-    {t:HIM, fb:"Translation: 'I am NOT fine.' The detector knows. 📟"},
-    {t:HER, fb:"Filed under: dramatic pause, loading feelings… 😌"},
-    {t:"Both of us 💅", fb:"Vocabulary champions of the word 'fine'. 🏅"}]},
-  {q:"Who is the better driver?", emoji:"🚗", options:[
-    {t:HIM, fb:""+HIM+" accepts this award with enormous humility. 🏆"},
-    {t:HER, fb:"Noted by the Ministry of "+HER+" Driving. 🚗💨"},
-    {t:"I drive, he screams 😂", fb:"A flawless team dynamic. 💗"}]},
-  {q:"What is your favourite memory together?", emoji:"💭", type:"text",
-     placeholder:"Type your favourite memory together… (only you two know it 💭)",
-     fb:"Locked in her heart (and her answers). 💗 You can leave it blank and just continue."},
-  {q:"What would you like us to do together next?", emoji:"✨", type:"text",
-     placeholder:"A date idea? A plan? A dream? Type anything… ✨",
-     fb:"Idea received, universe notified. 🌌 "+HIM+" has read this (if you send it!) and is smiling."}
-];
-/* HOW WELL DO YOU KNOW VISURA? — separate factual quiz. Correct answers are fixed facts (edit in PERSONAL-style block below if ever needed). */
-const KNOW_QUIZ=[ // 7.0 fresh wording — the five verified facts and correct answers are unchanged
-  {q:"What colour does "+HIM+" believe matches absolutely everything?", art:"🖤", artClass:"black", correct:"Black", options:["White","Black","Red","Pastel Pink"]},
-  {q:HIM+" wins the lottery tomorrow. First extremely sensible purchase?", art:"🏎️", correct:"Koenigsegg", options:["A bigger house","Koenigsegg","A lifetime supply of snacks","A tiny private island"]},
-  {q:"Two wheels. One dream. Zero chill. Which dream bike?", art:"🏍️", correct:"Kawasaki Ninja H2R", options:["Scooter 🛴","Kawasaki Ninja H2R","Bicycle 🚲","A horse 🐴"]},
-  {q:"Science has confirmed "+HIM+"'s favourite food. It is:", art:"🍽️❤️", correct:HER+" ❤️", options:["Pizza 🍕","Biryani 🍛",HER+" ❤️","Chocolate 🍫"]},
-  {q:"What is "+HIM+"'s favourite hobby (a.k.a. his entire personality)?", art:"😂", correct:"Irritating "+HER+" 😂", options:["Gaming 🎮","Reading 📚","Irritating "+HER+" 😂","Sleeping 😴"]}
+/* 8.0 — THE LITTLE THINGS ABOUT US: 3 sections x 8 questions. Opinion prompts for Menu;
+   nothing here asserts facts about them or invents shared experiences. */
+const QUIZ_SECTIONS = { A:"Our Everyday Connection", B:"Little Relationship Moments", C:"Imagine Us" };
+const QUIZ=[
+ /* A — Our Everyday Connection */
+ {sec:"A", q:"Who usually sends the first message?", emoji:"💬", options:[
+   {t:HIM, fb:"Early-bird boyfriend energy. ☀️💬"},
+   {t:HER, fb:""+HER+" starts the day — noted and appreciated. 💗"},
+   {t:"Whoever wakes up first ☀️", fb:"The sun decides your schedule. Fair enough. 😌"}]},
+ {sec:"A", q:"Who takes longer to reply sometimes?", emoji:"⏳", options:[
+   {t:HIM, fb:""+HIM+" has been informed. He is… replying eventually. 😂"},
+   {t:HER, fb:"Worth the wait, every single time. 💌"},
+   {t:"Depends on the meme 📱", fb:"Priorities. Correct priorities. 😂"}]},
+ {sec:"A", q:"Who sends the most random messages?", emoji:"🎲", options:[
+   {t:HIM, fb:"Randomness is his love language. 💬✨"},
+   {t:HER, fb:"The random-message champion herself. 🏆"},
+   {t:"Both — beautiful chaos ☄️", fb:"Two chaos gremlins, one chat. Perfect. 💗"}]},
+ {sec:"A", q:"Who restarts the conversation when both go quiet?", emoji:"🔁", options:[
+   {t:HIM, fb:"Chat-saving hero behavior. 🦸"},
+   {t:HER, fb:""+HER+" never lets a good conversation die. 💬"},
+   {t:"The awkward silence does 😂", fb:"Silence lasted 0.4 seconds. Record broken. 😂"}]},
+ {sec:"A", q:"Who sends more funny reels?", emoji:"🎬", options:[
+   {t:HIM, fb:"His explore page is 90% 'Menu will laugh at this'. 📱"},
+   {t:HER, fb:""+HER+"'s reel game is elite. 🏅"},
+   {t:"Both — our explore pages are identical", fb:"Same brain cell, same algorithm. 🔗"}]},
+ {sec:"A", q:"Who gets more excited about meeting?", emoji:"🥹", options:[
+   {t:HIM, fb:"He starts planning minutes after the last goodbye. 🗓️💗"},
+   {t:HER, fb:"Pure excitement detected. 🥹💗"},
+   {t:"BOTH!! 🥹💗", fb:"Mutual excitement: the correct answer. Always. 💗"}]},
+ {sec:"A", q:"Who says 'I miss you' first?", emoji:"🌙", options:[
+   {t:HIM, fb:"He wishes he could un-send how obvious that is. 🌙"},
+   {t:HER, fb:""+HER+" says it first and the whole day gets softer. 🥹"},
+   {t:"Whoever is awake 😴💗", fb:"Sleep schedule decides. Adorable. 💗"}]},
+ {sec:"A", q:"Who turns normal conversations into something funny?", emoji:"✨", options:[
+   {t:HIM, fb:"Everything becomes a bit because of him. 😂"},
+   {t:HER, fb:""+HER+" could make a grocery list funny. 🛒😂"},
+   {t:"Us. Together. ✨", fb:"Tag team chaos. Nobody stands a chance. 💗"}]},
+ /* B — Little Relationship Moments */
+ {sec:"B", q:"What's your favourite way to spend time together?", emoji:"💗", options:[
+   {t:"Long phone or video calls 📞", fb:"Hours fly by. The best kind of flying. 💗"},
+   {t:"Meeting in person 🌿", fb:"Nothing beats real life, face to face. 💗"},
+   {t:"Texting all day 💬", fb:"Little messages, all day long. Perfect rhythm. 💬"},
+   {t:"A mix of everything", fb:"The full collection. Correct answer. ✨"}]},
+ {sec:"B", q:"What makes a conversation with Visura special?", emoji:"🌙", options:[
+   {t:"Laughing at absolutely nothing 😂", fb:"The best conversations make no sense at all. 😂"},
+   {t:"Deep talks late at night 🌙", fb:"2 a.m. honesty hits different. 🌙"},
+   {t:"Our inside jokes 🤫", fb:"A language only you two speak. 🤫💗"},
+   {t:"Just talking normally", fb:"Ordinary talks, extraordinary person. 💗"}]},
+ {sec:"B", q:"What little things remind you of Visura?", emoji:"💭", type:"text",
+   placeholder:"A song? A place? Something small? Type whatever comes to mind… 💭",
+   fb:"Locked in her heart (and her answers). 💗 Blank is fine too — press SAVE & NEXT."},
+ {sec:"B", q:"What's your favourite type of date?", emoji:"🌿", options:[
+   {t:"A simple walk somewhere nice 🌿", fb:"Fresh air + good company. Elite choice. 🌿"},
+   {t:"Watching a movie together 🎬", fb:"Snacks, a screen, and zero spoilers. 🍿"},
+   {t:"A snack run 🍟", fb:"Affordable. Delicious. Unbeatable. 😂"},
+   {t:"Talking for hours ☕", fb:"The date that never really ends. 💗"}]},
+ {sec:"B", q:"Long calls or meeting in person — which wins?", emoji:"📞💗", options:[
+   {t:"Long calls 📞", fb:"Voice + laughter from afar. Still magic. 📞"},
+   {t:"Meeting in person 💗", fb:"Real-life beats screen-life. Every time. 💗"},
+   {t:"Both — always both", fb:"Best of both worlds. Correct. ✨"}]},
+ {sec:"B", q:"What things make you smile most?", emoji:"😊", options:[
+   {t:"His random messages 💬", fb:"Out of nowhere, straight to smiling. 💌"},
+   {t:"His jokes 😂", fb:"Even the bad ones. Especially the bad ones. 😂"},
+   {t:"Calls and texts out of nowhere 💌", fb:"The pattern is clear: it's him. 💗"},
+   {t:"All of it", fb:"Everything he does. Case closed. 😌💗"}]},
+ {sec:"B", q:"What would you like to do together next?", emoji:"✨", type:"text",
+   placeholder:"A plan, a hope, a tiny dream — type anything… ✨",
+   fb:"Idea received, universe notified. 🌌 "+HIM+" has read this (if you send it!) and is smiling."},
+ {sec:"B", q:"Share a favourite memory together (your words only).", emoji:"📸", type:"text",
+   placeholder:"Only you two were really there — tell it your way… 📸",
+   fb:"Saved exactly as she told it. Some stories only need her voice. 💗 Press SAVE & NEXT."},
+ /* C — Imagine Us */
+ {sec:"C", q:"You both have a free afternoon. What should you do?", emoji:"🌤️", options:[
+   {t:"A walk somewhere public 🌿", fb:"Sunshine + conversation. A classic for a reason. 🌤️"},
+   {t:"Watch a movie 🎬", fb:"Blanket optional. Snacks mandatory. 🍿"},
+   {t:"A long call 📞", fb:"Free afternoon, zero plans, maximum talking. 💗"},
+   {t:"Grab a snack first, decide later 🍟", fb:"Strategically correct. Always feed the plan. 😂"}]},
+ {sec:"C", q:"Visura sends a random funny message. You:", emoji:"😂", options:[
+   {t:"Reply instantly 😂", fb:"Instant reply speedrun. 🏎️💨"},
+   {t:"Save it to re-read later 💌", fb:"An archived smile. Smart. 💗"},
+   {t:"Send an even funnier one back", fb:"The arms race continues. Nobody wins, both laugh. 😂"}]},
+ {sec:"C", q:"You're planning your next date. First move?", emoji:"🗓️", options:[
+   {t:"Pick something simple and fun 🌿", fb:"Simple plans make the best days. 💗"},
+   {t:"Let Visura surprise you 🎁", fb:"Brave. He loves a surprise mission. 😌"},
+   {t:"Plan it together, detail by detail", fb:"Teamwork makes the date work. 🤝"}]},
+ {sec:"C", q:"You cannot agree on a movie. Solution?", emoji:"🎬", options:[
+   {t:"Rock-paper-scissors decides ✊", fb:"Ancient law. No appeals. 😂"},
+   {t:"Take turns picking", fb:"Fair, dramatic, and nobody stays mad. 🎬"},
+   {t:"Watch the trailers and vote", fb:"Democracy, but make it cinema. 🍿"}]},
+ {sec:"C", q:"One of you has had a difficult day. First thing?", emoji:"🫂", options:[
+   {t:"A long call 📞", fb:"Talk until the day feels lighter. 🫂"},
+   {t:"Funny reels until smiling happens 😂", fb:"Prescription: maximum silliness. 😂"},
+   {t:"Just checking in by text 💌", fb:"'Hey. I'm here.' — small message, huge thing. 💗"}]},
+ {sec:"C", q:"A conversation suddenly lasts much longer than expected. You:", emoji:"🌙", options:[
+   {t:"Keep going, it's that good 💬", fb:"The best conversations ignore the clock. 🌙"},
+   {t:"Turn it into a voice call 📞", fb:"Level up: voices unlocked. 🎙️"},
+   {t:"Screenshot the funniest part 📸", fb:"Archiving happiness for later. 💗"}]},
+ {sec:"C", q:"You're choosing a small surprise for Visura. You pick:", emoji:"🎁", options:[
+   {t:"Something handmade-ish 💌", fb:"Effort beats price, every time. 💗"},
+   {t:"His favourite snack 🍫", fb:"Edible surprises: undefeated. 😋"},
+   {t:"A message that makes him laugh 😂", fb:"The surprise is the smile. Guaranteed. 😌"}]},
+ {sec:"C", q:"You have a whole day together with no major plans. Ideal?", emoji:"☀️", options:[
+   {t:"No plan is the plan 🌿", fb:"The best days are often the unplanned ones. ☀️"},
+   {t:"Slow morning, then out and about", fb:"Relaxed start, adventure finish. 💗"},
+   {t:"Calls/texts all day, meet later", fb:"A day-long conversation with a plot twist. 💌"}]}
 ];
 /* answers live ONLY in this session, keyed by question — nothing leaves the phone without her OK */
-const ANSWERS = {};      // relationship quiz { [idx]: { q, a } }
-const KNOW_ANSWERS = {}; // know-Visura quiz    { [idx]: { q, a, correct } }
+const ANSWERS = {}; // { [idx]: { q, a } }
+const storyPicks = []; // her choices in Choose Our Story, for the summary
 function saveAnswer(idx, ans){ ANSWERS[idx] = { q: QUIZ[idx].q, a: (ans||"").trim() }; }
-function knowScore(){ return KNOW_QUIZ.reduce((n,item,i)=> n + (KNOW_ANSWERS[i] && KNOW_ANSWERS[i].a===item.correct ? 1 : 0), 0); }
 function buildSummaryText(){
   const lines=["💗 OPERATION ANNOY HER — "+HER.toUpperCase()+"'S ANSWERS 💗","From: "+HER+"  •  For: "+HIM,"",
-    "—— 💕 RELATIONSHIP QUIZ ——"];
+    "—— 💕 THE LITTLE THINGS ABOUT US ❤️ ——"];
+  let lastSec='';
   QUIZ.forEach((item,i)=>{
+    if(item.sec!==lastSec){ lastSec=item.sec; lines.push("· Section "+item.sec+": "+QUIZ_SECTIONS[item.sec]+" ·",""); }
     const rec=ANSWERS[i];
     lines.push((i+1)+". "+item.q);
     lines.push("→ "+(rec && rec.a ? rec.a : "(left blank 💌)"));
     lines.push("");
   });
-  lines.push("Relationship quiz: "+Object.keys(ANSWERS).length+"/"+QUIZ.length+" answered • Love score: 100% 💗","",
-    "—— 🔍 HOW WELL DOES "+HER.toUpperCase()+" KNOW "+HIM.toUpperCase()+"? ——");
-  if(Object.keys(KNOW_ANSWERS).length===0){
-    lines.push("(not taken yet 💌)","");
-  } else {
-    KNOW_QUIZ.forEach((item,i)=>{
-      const rec=KNOW_ANSWERS[i];
-      lines.push((i+1)+". "+item.q);
-      lines.push("→ "+HER+" said: "+(rec ? rec.a : "(not answered)"));
-      lines.push("✓ Correct answer: "+item.correct+(rec && rec.a===item.correct ? " — she got it! 😭❤️" : ""));
-      lines.push("");
-    });
+  lines.push("The Little Things About Us: "+Object.keys(ANSWERS).length+"/"+QUIZ.length+" answered • Love score: 100% 💗","");
+  if(storyPicks.length){
+    lines.push("—— 📖 CHOOSE OUR STORY — "+HER.toUpperCase()+"'S PATHS ——");
+    storyPicks.forEach((p,i)=>lines.push((i+1)+". "+p));
+    lines.push("");
   }
-  lines.push(HIM+" quiz score: "+knowScore()+"/"+KNOW_QUIZ.length+" 🏆","");
   lines.push("Completion message: "+HER+" officially survived Operation Annoy Her! 😂❤️");
-  lines.push(HER+" knows "+HIM+" inside out — sent with love, straight from her phone. No secrets: she pressed the button herself. 💌");
+  lines.push("Sent with love, straight from her phone. No secrets: she pressed the button herself. 💌");
   return lines.join("\n");
 }
 function summaryItem(qText, aText){
@@ -956,16 +1114,17 @@ function summaryItem(qText, aText){
 }
 function renderSummary(){
   const list=$('#summaryList'); list.innerHTML='';
-  QUIZ.forEach((item,i)=>{ const rec=ANSWERS[i]; list.appendChild(summaryItem((i+1)+'. '+item.q, rec && rec.a ? rec.a : '(left blank 💌)')); });
-  const taken = Object.keys(KNOW_ANSWERS).length>0;
-  list.appendChild(summaryItem('🔍 How well does '+HER+' know '+HIM+'?', taken ? ('Score: '+knowScore()+'/'+KNOW_QUIZ.length+' 🏆') : '(not taken yet 💌)'));
-  if(taken) KNOW_QUIZ.forEach((item,i)=>{ const rec=KNOW_ANSWERS[i];
-    list.appendChild(summaryItem((i+1)+'. '+item.q, (rec?rec.a:'(not answered)')+'  ✓ '+item.correct)); });
-  $('#summaryMeta').textContent='By '+HER+', for '+HIM+' — both quizzes. Answers stay on this phone until you press SEND. 💗';
+  let lastSec='';
+  QUIZ.forEach((item,i)=>{
+    if(item.sec!==lastSec){ lastSec=item.sec; list.appendChild(summaryItem('Section '+item.sec+' — '+QUIZ_SECTIONS[item.sec], '')); }
+    const rec=ANSWERS[i]; list.appendChild(summaryItem((i+1)+'. '+item.q, rec && rec.a ? rec.a : '(left blank 💌)'));
+  });
+  if(storyPicks.length) storyPicks.forEach((p,i)=>list.appendChild(summaryItem('📖 Story choice '+(i+1), p)));
+  $('#summaryMeta').textContent='By '+HER+', for '+HIM+' — The Little Things About Us'+(storyPicks.length?' + her story paths':'')+'. Answers stay on this phone until you press SEND. 💗';
 }
 let summaryReturn='s-quiz-done';
 function openSummary(from){
-  summaryReturn = ['s-final','s-kquiz-done','s-quiz-done'].includes(from) ? from : 's-quiz-done';
+  summaryReturn = ['s-final','s-quiz-done'].includes(from) ? from : 's-quiz-done';
   renderSummary(); showScreen('s-summary');
 }
 async function copySummary(statusEl){
@@ -991,16 +1150,18 @@ async function doNativeOrWhatsAppShare(){
   status.textContent='Opening WhatsApp… pick '+HIM+' and press send 💬💗';
 }
 let qi=0;
-function resetQuiz(){ qi=0; Object.keys(ANSWERS).forEach(k=>delete ANSWERS[k]); renderQuestion(); }
+function resetQuiz(){ qi=0; examDone=false; Object.keys(ANSWERS).forEach(k=>delete ANSWERS[k]); renderQuestion(); }
 function quizProgress(pct){
   $('#quizBar').style.width=pct+'%'; $('#quizProgress').setAttribute('aria-valuenow', pct);
 }
+let examDone=false;
 function renderQuestion(){
   const item=QUIZ[qi], wrap=$('#quizOptions');
-  $('#quizProgressLabel').textContent='Question '+(qi+1)+' of '+QUIZ.length+' — for '+HER+' 💗';
+  $('#quizProgressLabel').textContent='Section '+item.sec+' · '+QUIZ_SECTIONS[item.sec]+' — '+(qi+1)+' of '+QUIZ.length;
   quizProgress(Math.round(qi/QUIZ.length*100));
   $('#quizEmoji').textContent=item.emoji; $('#quizTitle').textContent=item.q;
   $('#quizFeedback').textContent=''; $('#quizNextBtn').hidden=true; $('#quizNextBtn').onclick=null;
+  $('#quizBackBtn').hidden = qi===0;
   wrap.innerHTML='';
   if(item.type==='text'){
     const ta=document.createElement('textarea'); ta.className='text-answer'; ta.id='textAnswer';
@@ -1032,25 +1193,37 @@ function renderQuestion(){
     });
     wrap.appendChild(b);
   });
+  /* coming back to an answered question: restore her saved choice + reaction, still editable */
+  const saved=ANSWERS[qi];
+  if(saved){
+    item.options.forEach((opt,i)=>{
+      if(opt.t===saved.a){
+        const btns=wrap.children;
+        if(btns[i]) btns[i].classList.add('selected');
+        $('#quizFeedback').textContent=opt.fb;
+        quizProgress(Math.round((qi+1)/QUIZ.length*100));
+        $('#quizNextBtn').hidden=false; $('#quizNextBtn').onclick=advanceQuiz;
+        $('#quizNextBtn').textContent = qi===QUIZ.length-1 ? 'SEE RESULTS 🏆' : 'NEXT ➡️';
+      }
+    });
+  }
 }
+$('#quizBackBtn').addEventListener('click', ()=>{ if(qi>0){ qi--; renderQuestion(); } });
 function advanceQuiz(){
   if(qi<QUIZ.length-1){ qi++; renderQuestion(); }
   else{
     const answered=Object.keys(ANSWERS).length;
     const score=Math.round(answered/QUIZ.length*100) || 100;
-    $('#examScore').textContent='Love percentage: '+score+'% 💗 • Questions answered: '+answered+'/'+QUIZ.length;
-    const q1=ANSWERS[0] && ANSWERS[0].a;
-    $('#examVerdict').textContent = q1===HIM
-      ? "official verdict: "+HER+" has spoken — "+HIM+" falls asleep mid-movie. case closed. 😴"
-      : q1===HER ? "official verdict: "+HER+" claims SHE falls asleep first. "+HIM+" respectfully says 'same'. 😂"
-      : "official verdict: both fall asleep mid-movie, both loved. balanced. ⚖️💗";
+    $('#examScore').textContent='The Little Things About Us: '+answered+'/'+QUIZ.length+' answered 💗 • Love score: '+score+'%';
+    $('#examVerdict').textContent = "official verdict: every little answer is a tiny love letter. "+HIM+" plans to read them all, twice. 💌";
+    examDone=true;
     jingle(); launchConfetti(80); renderSummary(); showScreen('s-quiz-done');
   }
 }
 /* next-button behaviour is assigned per-question in renderQuestion() (single handler, no double-fire) */
 /* summary + sharing buttons (all screens) */
-['#sendAnswersBtn','#sendAnswersBtn2','#finalSendBtn','#kqSendBtn'].forEach(id=>{ const el=$(id); if(el) el.addEventListener('click', openShareDialog); });
-[['#viewAnswersBtn','s-quiz-done'],['#finalViewBtn','s-final'],['#kqViewBtn','s-kquiz-done']].forEach(([id,ret])=>{ const el=$(id); if(el) el.addEventListener('click', ()=>openSummary(ret)); });
+['#sendAnswersBtn','#sendAnswersBtn2','#finalSendBtn'].forEach(id=>{ const el=$(id); if(el) el.addEventListener('click', openShareDialog); });
+[['#viewAnswersBtn','s-quiz-done'],['#finalViewBtn','s-final']].forEach(([id,ret])=>{ const el=$(id); if(el) el.addEventListener('click', ()=>openSummary(ret)); });
 $('#copyAnswersBtn').addEventListener('click', ()=>copySummary($('#summaryStatus')));
 $('#summaryBackBtn').addEventListener('click', ()=>showScreen(summaryReturn));
 $('#shareCancelBtn').addEventListener('click', closeShareDialog);
@@ -1101,58 +1274,6 @@ $('#letterSkipBtn').addEventListener('click', ()=>{
   while(letterIdx<LETTER.length) revealLine();
 });
 $('#toLetterBtn').addEventListener('click', ()=>{ resetLetter(); showScreen('s-letter'); });
-$('#kqToLetterBtn').addEventListener('click', ()=>{ resetLetter(); showScreen('s-letter'); });
-
-/* ---------- HOW WELL DO YOU KNOW VISURA? ---------- */
-let kqi=0, kqShuffled=[];
-function shuffledOptions(item){
-  const arr=item.options.slice(); // Fisher-Yates, correct answer lands anywhere
-  for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=arr[i]; arr[i]=arr[j]; arr[j]=t; }
-  return arr;
-}
-function resetKQuiz(){
-  kqi=0; Object.keys(KNOW_ANSWERS).forEach(k=>delete KNOW_ANSWERS[k]);
-  kqShuffled=KNOW_QUIZ.map(shuffledOptions); renderKQuestion();
-}
-function kqProgress(pct){ $('#kqBar').style.width=pct+'%'; $('#kqProgress').setAttribute('aria-valuenow', pct); }
-function renderKQuestion(){
-  const item=KNOW_QUIZ[kqi], wrap=$('#kqOptions');
-  $('#kqProgressLabel').textContent='Question '+(kqi+1)+' of '+KNOW_QUIZ.length+' — for '+HER+' 💗';
-  kqProgress(Math.round(kqi/KNOW_QUIZ.length*100));
-  const art=$('#kqArt'); art.textContent=item.art; art.classList.toggle('black', !!item.artClass);
-  $('#kqQuestion').textContent=item.q;
-  $('#kqFeedback').textContent=''; $('#kqNextBtn').hidden=true; $('#kqNextBtn').onclick=null;
-  wrap.innerHTML='';
-  kqShuffled[kqi].forEach((opt,i)=>{
-    const b=document.createElement('button'); b.type='button'; b.className='option-btn'; b.textContent=(i+1)+'. '+opt;
-    b.addEventListener('click', ()=>{
-      $$('#kqOptions .option-btn').forEach(x=>x.disabled=true);
-      b.classList.add('selected'); pop();
-      KNOW_ANSWERS[kqi]={ q:item.q, a:opt, correct:item.correct };
-      const right = opt===item.correct;
-      $('#kqFeedback').textContent = right ? "HOW DO YOU KNOW HIM SO WELL? 😭❤️"
-        : HER.toUpperCase()+"!! YOU NEED TO STUDY YOUR BOYFRIEND MORE 😂";
-      if(right) tone(1047,0,.18,'triangle',.12);
-      kqProgress(Math.round((kqi+1)/KNOW_QUIZ.length*100));
-      $('#kqNextBtn').hidden=false; $('#kqNextBtn').onclick=advanceKQuiz;
-      $('#kqNextBtn').textContent = kqi===KNOW_QUIZ.length-1 ? 'SEE RESULTS 🔍' : 'NEXT ➡️';
-    });
-    wrap.appendChild(b);
-  });
-}
-function advanceKQuiz(){
-  if(kqi<KNOW_QUIZ.length-1){ kqi++; renderKQuestion(); return; }
-  const score=knowScore();
-  $('#kqDoneTitle').textContent='YOU KNOW '+HIM.toUpperCase()+' '+score+'/'+KNOW_QUIZ.length+'!';
-  $('#kqVerdict').textContent = score===5 ? "Perfect score, "+HER+". "+HIM+" is officially known by heart. 😭❤️"
-    : score>=3 ? "Strong detective work, "+HER+". "+HIM+" is blushing. 🥹"
-    : "Official homework assigned: study your boyfriend, "+HER+"! 😂💗";
-  const rev=$('#kqReview'); rev.innerHTML='';
-  KNOW_QUIZ.forEach((item,i)=>{ const rec=KNOW_ANSWERS[i];
-    rev.appendChild(summaryItem((i+1)+'. '+item.q, (rec?rec.a:'(no answer)')+'  ✓ '+item.correct)); });
-  jingle(); launchConfetti(60); showScreen('s-kquiz-done');
-}
-$('#toKQuizBtn').addEventListener('click', ()=>{ resetKQuiz(); showScreen('s-kquiz'); });
 
 /* ---------- screen 6: final ---------- */
 function goFinal(){
@@ -1168,7 +1289,7 @@ function restartAll(){
   noAttempts=0; noStopped=false; tease.textContent='';
   noBtn.classList.add('initial'); noBtn.style.left=''; noBtn.style.top=''; noBtn.style.transform='';
   noBtn.textContent='NO 🙄'; yesBtn.style.transform='';
-  verifying=false; resetQuiz(); resetKQuiz(); resetLetter();
+  verifying=false; resetQuiz(); resetLetter(); storyPicks.length=0;
   showScreen('s-welcome');
 }
 /* ================= 6.0 CUTE ANNOYANCE ================= */
@@ -1324,15 +1445,17 @@ $('#hiddenSparkle').addEventListener('click', sparkleTap);
 $('#hiddenSparkle').addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); sparkleTap(e); } });
 
 /* ---------- choose-your-own-story: THE GREAT POTATO MYSTERY (100% fictional, zero memories invented) ---------- */
-const STORY={
-  start:{text:"One mysterious morning, a tiny potato rolls up to Menu and whispers: “Visura has hidden something somewhere in the kitchen of his heart.” Wait — potatoes can't whisper. Anyway: where do you look first?", choices:[["Follow the potato 🥔","potato"],["Ask the fridge 🧊","fridge"],["Demand a snack first 🍪","snack"]]},
-  potato:{text:"The potato leads you along a trail of crumbs… and tiny hearts. Suspicious. Very suspicious.", choices:[["Follow the crumbs 🍞","crumbs"],["Interview the potato 🕵️","interrogation"]]},
-  fridge:{text:"The fridge opens with a dramatic hum. Inside: confidence, cool air, and one (1) mysterious note.", choices:[["Read the note 📝","note"],["Eat something first 🧀","snack"]]},
-  snack:{text:"Excellent loyal-to-yourself energy. You eat. The potato respects this deeply.", choices:[["Now follow the potato 🥔","potato"]]},
-  crumbs:{text:"The crumbs spell: “SHE FOUND IT.” And beneath them, something glitters…", choices:[["Lift the final crumb ✨","ending"]]},
-  interrogation:{text:"The potato cracks instantly: “Okay okay! The treasure is… a hug voucher. Unlimited. Forever redeemable. Signed, V.”", choices:[["Claim the voucher 💌","ending"]]},
-  note:{text:"The note says, in extremely serious handwriting: “Menu found this. Visura loves her. Pass it on. ❤️”", choices:[["Pass it on 💌","ending"]]},
-  ending:{text:"🏆 THE END (of this tiny story): Menu solved the case, the potato remains a trusted companion, and the hug voucher never expires. Case closed — annoyingly cute, as always. ❤️", choices:[]}
+const STORY={ // fictional & age-appropriate: planning time together, texting, calls, a simple outing — nothing assumed
+  start:{text:"It's a quiet afternoon. Menu has free time, Visura has free time, and the group chat between their phones is suspiciously silent. Who makes the first move?", choices:[["Text Visura first 💬","text"],["Wait for him to text first 👀","wait"],["Send a funny reel instead 🎬","reel"]]},
+  text:{text:"Visura replies in record time (suspiciously fast — he was probably just staring at his phone too). \"Plans today?\" he asks. You reply:", choices:[["\"Walk somewhere?\" 🌿","walk"],["\"Movie?\" 🎬","movie"],["\"Call?\" 📞","call"]]},
+  wait:{text:"Three dots appear… disappear… appear again. The suspense is illegal. Finally: \"hey. free today?\" You:", choices:[["\"Very free. You?\" 😌","walk"],["\"Call me?\" 📞","call"],["Send a meme as your answer 😂","reel"]]},
+  reel:{text:"The reel lands perfectly. Visura replies with twelve crying-laughing emojis and one (1) voice note. The conversation is officially unstoppable now.", choices:[["Suggest meeting up 🌿","walk"],["Keep texting for hours 💬","call"],["Movie plan 🎬","movie"]]},
+  walk:{text:"A simple plan: a walk somewhere public, a snack on the way. The weather is perfect. As you set off, you:", choices:[["Take photos along the way 📸","endingWalk"],["Race to the snack spot 🏃‍♀️","endingWalk"],["Just talk the whole way 💬","endingWalk"]]},
+  movie:{text:"Choosing a movie. This is the hardest decision of the entire story. Visura narrowly escapes a terrible suggestion (yours? his? history will judge).", choices:[["Watch the trailers and vote 🍿","endingMovie"],["Let Menu pick 🎬","endingMovie"],["Rewatch a favourite instead 💗","endingMovie"]]},
+  call:{text:"The call starts normally. Then somehow it's an hour later. Neither of you knows how. Time simply gave up around you two.", choices:[["Keep talking 🌙","endingCall"],["Make a tiny plan to meet soon 💌","endingCall"]]},
+  endingWalk:{text:"🏆 THE END: The walk was simple, the snack was elite, and the photos came out cute. Small day, big memory. That's how the best ones work. ❤️", choices:[]},
+  endingMovie:{text:"🏆 THE END: The movie was great. The commentary during it was greater. 10/10 would get distracted together again. ❤️", choices:[]},
+  endingCall:{text:"🏆 THE END: Some conversations just refuse to end — because neither person wants them to. That's not a bug. That's the whole point. ❤️", choices:[]}
 };
 function renderStory(nodeId){
   const node=STORY[nodeId], wrap=$('#storyChoices');
@@ -1341,18 +1464,99 @@ function renderStory(nodeId){
   wrap.innerHTML='';
   node.choices.forEach(([label,to])=>{
     const b=document.createElement('button'); b.type='button'; b.className='option-btn'; b.textContent=label;
-    b.addEventListener('click', ()=>{ pop(); renderStory(to); });
+    b.addEventListener('click', ()=>{ pop(); storyPicks.push(label); renderStory(to); });
     wrap.appendChild(b);
   });
   $('#storyRestartBtn').hidden = node.choices.length>0;
   if(!node.choices.length){ jingle(); const r=$('#storyTitle').getBoundingClientRect(); requestAnimationFrame(()=>burstHearts(r.left+r.width/2, r.top+60, 14)); }
 }
-$('#toStoryBtn').addEventListener('click', ()=>{ renderStory('start'); showScreen('s-story'); });
-$('#storyRestartBtn').addEventListener('click', ()=>renderStory('start'));
+$('#toStoryBtn').addEventListener('click', ()=>{ storyPicks.length=0; renderStory('start'); showScreen('s-story'); });
+$('#storyRestartBtn').addEventListener('click', ()=>{ storyPicks.length=0; renderStory('start'); });
+$('#examStoryBtn').addEventListener('click', ()=>{ storyPicks.length=0; renderStory('start'); showScreen('s-story'); });
 $('#storyBackBtn').addEventListener('click', ()=>showScreen('s-surprise'));
 
+/* ---------- THE LITTLE US GENERATOR ---------- */
+const GENERATOR=[
+ {cat:"Texting moments", act:"Send each other a random question 💬", why:"One curious question can turn an ordinary text into a whole adventure."},
+ {cat:"Texting moments", act:"Exchange three things that made you smile today ✨", why:"Small smiles, collected on purpose, hit different."},
+ {cat:"Texting moments", act:"Send a voice note instead of typing 🎙️", why:"Hearing each other's actual voices > a thousand dots."},
+ {cat:"Texting moments", act:"Share a funny reel and explain why it reminded you of them 🎬", why:"The explanation is always the best part."},
+ {cat:"Texting moments", act:"Describe your current mood using only three emojis 😌🌙✨", why:"Three emojis. Zero overthinking. Maximum accuracy."},
+ {cat:"Call moments", act:"Have a short call with no planned topic 📞", why:"Somehow the no-topic calls become the longest ones."},
+ {cat:"Call moments", act:"Play a quick guessing game on the call 🎲", why:"Loser owes the winner a compliment. Rules are rules."},
+ {cat:"Call moments", act:"Ask each other an unexpected question ❓", why:"Surprise questions = surprise answers = new things learned."},
+ {cat:"Call moments", act:"Tell each other one thing you appreciated today 💗", why:"Small appreciations, said out loud, stay remembered."},
+ {cat:"Call moments", act:"Choose a song to listen to together 🎶", why:"Same song, two phones, one shared moment."},
+ {cat:"Next-meeting ideas", act:"Plan a simple walk somewhere suitable and public 🌿", why:"Fresh air and good company — the original plan."},
+ {cat:"Next-meeting ideas", act:"Get an affordable snack together 🍟", why:"Elite taste, tiny budget, zero regrets."},
+ {cat:"Next-meeting ideas", act:"Take a few photos together 📸", why:"Future-you is already grateful."},
+ {cat:"Next-meeting ideas", act:"Visit a suitable public place you both like 🌤️", why:"Familiar places, brand-new moments."},
+ {cat:"Next-meeting ideas", act:"Watch a movie together when practical 🎬", why:"Commentary is mandatory. Silence during good scenes is tradition."},
+ {cat:"Cute challenges", act:"Who can make the other laugh first? 😂", why:"The stakes: bragging rights. Forever."},
+ {cat:"Cute challenges", act:"Describe each other using five words ✍️", why:"Five words is harder than it sounds. That's the fun."},
+ {cat:"Cute challenges", act:"Guess each other's favourite things 🎯", why:"How well do you really know each other? Prove it."},
+ {cat:"Cute challenges", act:"Send the funniest possible goodnight message 🌙", why:"End the day with a laugh — undefeated strategy."},
+ {cat:"Cute challenges", act:"Make a tiny plan for the next time you meet 🗓️", why:"Something small to look forward to beats nothing at all."}
+];
+let genCurrent=-1; const genFavs=new Set();
+function renderGenFavs(){
+  const box=$('#genFavs');
+  if(!genFavs.size){ box.innerHTML='<p class="hint">Nothing saved yet — tap “Save to favourites” on a moment you love.</p>'; return; }
+  box.innerHTML='';
+  genFavs.forEach(i=>{ const it=GENERATOR[i]; const b=document.createElement('button'); b.type='button'; b.className='fav-item';
+    b.innerHTML='<span style="font-size:18px">💗</span><span><strong>'+it.cat+'</strong> — '+it.act+'</span>';
+    b.addEventListener('click', ()=>showGen(i)); box.appendChild(b); });
+}
+function showGen(i){
+  genCurrent=i; const it=GENERATOR[i];
+  $('#genCat').textContent=it.cat; $('#genAct').textContent=it.act; $('#genWhy').textContent=it.why;
+  const res=$('#genResult'); res.hidden=false;
+  res.style.animation='none'; void res.offsetWidth; res.style.animation='';
+  $('#genFavBtn').textContent = genFavs.has(i) ? '💗 Saved!' : '🤍 Save to favourites';
+}
+function generateMoment(){
+  let i; do{ i=Math.floor(Math.random()*GENERATOR.length); } while(i===genCurrent && GENERATOR.length>1);
+  showGen(i); pop();
+}
+$('#genBtn').addEventListener('click', generateMoment);
+$('#genAgainBtn').addEventListener('click', generateMoment);
+$('#genFavBtn').addEventListener('click', ()=>{
+  if(genCurrent<0) return;
+  if(genFavs.has(genCurrent)) genFavs.delete(genCurrent); else genFavs.add(genCurrent);
+  $('#genFavBtn').textContent = genFavs.has(genCurrent) ? '💗 Saved!' : '🤍 Save to favourites';
+  renderGenFavs(); pop();
+});
+$('#toGeneratorBtn').addEventListener('click', ()=>showScreen('s-generator'));
+
+/* ---------- THE LITTLE TIME CAPSULE ---------- */
+$$('.capsule-env').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const idx=parseInt(btn.dataset.capsule,10);
+    $$('.capsule-env').forEach(b=>b.classList.remove('opened'));
+    btn.classList.add('opened');
+    const msg=$('#capsuleMsg'); $('#capsuleText').textContent=PERSONAL.capsuleMessages[idx];
+    msg.hidden=false; msg.style.animation='none'; void msg.offsetWidth; msg.style.animation='';
+    pop(); const r=btn.getBoundingClientRect(); burstHearts(r.left+r.width/2, r.top+r.height/2, 10);
+    msg.scrollIntoView({behavior: reducedMotion?'auto':'smooth', block:'nearest'});
+  });
+});
+$('#capsuleBackBtn').addEventListener('click', ()=>showScreen('s-surprise'));
+$('#toCapsuleBtn').addEventListener('click', ()=>showScreen('s-capsule'));
+
+/* ---------- bottom navigation ---------- */
+const NAV_MAP={'s-welcome':'home','s-quiz':'questions','s-quiz-done':'questions','s-summary':'questions','s-story':'story','s-letter':'letter','s-generator':'generator','s-surprise':'surprises','s-certificate':'surprises','s-capsule':'surprises','s-question':'questions','s-correct':'questions','s-verify':'questions','s-final':'surprises'};
+function navGo(key){
+  if(key==='home') showScreen('s-welcome');
+  else if(key==='questions') showScreen(examDone ? 's-quiz-done' : 's-quiz');
+  else if(key==='story'){ if(!storyPicks.length) renderStory('start'); showScreen('s-story'); }
+  else if(key==='letter') showScreen('s-letter');
+  else if(key==='generator') showScreen('s-generator');
+  else if(key==='surprises') showScreen('s-surprise');
+}
+$$('.nav-btn').forEach(b=>b.addEventListener('click', ()=>navGo(b.dataset.nav)));
+
 /* init */
-resetQuiz(); resetKQuiz(); resetLetter(); renderStory('start');
+resetQuiz(); resetLetter(); storyPicks.length=0; renderStory('start'); 
 </script>
 </body>
 </html>
