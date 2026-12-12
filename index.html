@@ -46,7 +46,30 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
 
 /* screens */
 .screen{display:none; min-height:100dvh; position:relative; z-index:1; flex-direction:column; align-items:center; justify-content:center;
-  padding:84px 18px 36px; text-align:center; width:100%; max-width:640px; margin:0 auto}
+  padding:84px 18px 108px; text-align:center; width:100%; max-width:640px; margin:0 auto}
+.text-answer{width:100%; min-height:96px; padding:14px 16px; border-radius:18px; border:3px solid #ffd0e2; background:#fff; color:var(--ink); font-family:inherit; font-size:17px; font-weight:700; resize:vertical; margin-top:18px}
+.text-answer:focus{border-color:var(--pink); outline:none}
+.summary-list{text-align:left; display:flex; flex-direction:column; gap:10px; margin-top:18px; width:100%}
+.summary-item{background:#fff; border:2px solid #ffe3ef; border-radius:16px; padding:12px 14px}
+.summary-q{font-size:13px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.4px}
+.summary-a{font-weight:800; font-size:17px; margin-top:2px; overflow-wrap:anywhere}
+.btn-whatsapp{background:linear-gradient(135deg,#25d366,#128c7e); color:#fff; box-shadow:0 12px 26px rgba(18,140,126,.35); margin-top:14px; width:100%; max-width:340px}
+#shareModal{position:fixed; inset:0; z-index:80; background:rgba(107,33,68,.55); display:flex; align-items:center; justify-content:center; padding:18px}
+#shareModal[hidden]{display:none}
+.share-box{background:var(--card); border-radius:var(--radius); border:3px solid #fff; box-shadow:var(--shadow); padding:26px 20px; max-width:440px; width:100%; text-align:center; animation:screenIn .35s ease both}
+/* floating music player */
+#musicPlayer{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(10px + env(safe-area-inset-bottom)); z-index:70;
+  display:flex; align-items:center; gap:10px; background:rgba(255,248,251,.96); border:2px solid #fff; border-radius:999px;
+  box-shadow:0 12px 28px rgba(232,62,122,.28); padding:8px 14px 8px 8px; max-width:calc(100vw - 16px); width:min(460px,calc(100vw - 16px))}
+#playSongBtn{flex:0 0 auto; width:48px; height:48px; border-radius:50%; border:none; background:linear-gradient(135deg,var(--yes),var(--deep)); color:#fff; font-size:20px; box-shadow:0 8px 18px rgba(232,62,122,.35)}
+#playSongBtn:disabled{opacity:.5; box-shadow:none}
+#songInfo{flex:1 1 auto; min-width:0; text-align:left}
+#songTitle{font-weight:800; font-size:14px; color:var(--deep); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#songPrompt{font-size:12px; font-weight:700; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#volWrap{display:flex; align-items:center; gap:4px; flex:0 0 auto}
+#volSlider{width:74px; accent-color:var(--deep); height:48px; margin:0}
+@media (max-width:400px){ #volSlider{width:54px} #songPrompt{white-space:normal} }
+@media (prefers-reduced-motion: reduce){ .bg-heart{animation:none !important} }
 .screen.active{display:flex; animation:screenIn .55s cubic-bezier(.22,1,.36,1)}
 @keyframes screenIn{from{opacity:0; transform:translateY(22px) scale(.98)}to{opacity:1; transform:none}}
 .card{background:var(--card); border:3px solid #fff; border-radius:var(--radius); box-shadow:var(--shadow);
@@ -142,8 +165,35 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
 
 <div id="toggles">
   <button id="restartTop" class="toggle-btn" type="button" aria-label="Restart from the beginning">↺ Restart</button>
-  <button id="musicBtn" class="toggle-btn" type="button" aria-pressed="false">🎵 Music: OFF</button>
   <button id="sfxBtn" class="toggle-btn" type="button" aria-pressed="true">🔊 Sound: ON</button>
+</div>
+
+<!-- single background song: never recreated, keeps playing across screens -->
+<audio id="song" src="assets/music/sinhala-love-song.mp3" loop preload="auto" playsinline></audio>
+<div id="musicPlayer" role="region" aria-label="Music player">
+  <button id="playSongBtn" type="button" aria-label="Play our song">❤️</button>
+  <div id="songInfo">
+    <div id="songTitle">A little song for you, Menuji 🎶</div>
+    <div id="songPrompt">Tap play — a song Visura picked for you 💗</div>
+  </div>
+  <div id="volWrap">
+    <span aria-hidden="true">🔉</span>
+    <input id="volSlider" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Volume">
+  </div>
+</div>
+
+<!-- sharing confirmation: nothing is sent until Menuji confirms -->
+<div id="shareModal" hidden role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+  <div class="share-box">
+    <div style="font-size:40px" aria-hidden="true">💌</div>
+    <h2 id="shareTitle" class="display" style="font-size:26px;color:var(--deep)">Send my answers to Visura?</h2>
+    <p style="font-weight:700;color:var(--muted);margin-top:10px">This sends your quiz answers above to <strong>Visura</strong> through your chosen app (like WhatsApp). Nothing has been sent yet — you can cancel and nothing happens. 💗</p>
+    <button class="btn btn-primary" id="shareConfirmBtn" type="button">YES, SEND TO VISURA 💌</button>
+    <button class="btn btn-whatsapp" id="shareWhatsBtn" type="button">Send via WhatsApp 💬</button>
+    <button class="btn btn-small" id="shareCopyBtn" type="button" style="margin-top:12px">Copy my answers instead 📋</button>
+    <button class="btn btn-small" id="shareCancelBtn" type="button" style="margin-top:12px;background:#fff;border:2px solid #ffd0e2">Cancel</button>
+    <p class="hint" id="shareStatus" aria-live="polite"></p>
+  </div>
 </div>
 
 <main>
@@ -152,8 +202,9 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
   <div class="card">
     <span class="sparkle" style="top:12px;left:14px">✨</span><span class="sparkle" style="top:16px;right:16px;animation-delay:.6s">⭐</span>
     <span class="big-emoji" aria-hidden="true">💌</span>
-    <h1 class="title" id="welcomeTitle">HEY YOUUU!! 💗</h1>
-    <p class="subtitle">Someone has prepared something <strong>VERY important</strong> for you.</p>
+    <h1 class="title" id="welcomeTitle">HEY MENUJI!! 💗</h1>
+    <p class="subtitle">This little website was made <strong>especially for you</strong>.</p>
+    <p style="font-weight:700;color:var(--muted);margin-top:10px">Your boyfriend has spent an unreasonable amount of time creating this. Please appreciate his efforts. 😂</p>
     <p class="script" style="margin-top:10px">no take-backs. open it. 👉👈</p>
     <button class="btn btn-primary" id="openBtn" type="button">OPEN YOUR SURPRISE 💌</button>
     <p class="hint">⚠️ Warning: may contain extreme cuteness &amp; mild annoyance</p>
@@ -165,8 +216,8 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
 <section class="screen" id="s-question" aria-labelledby="qTitle">
   <div class="card">
     <span class="big-emoji" aria-hidden="true">🥺</span>
-    <h2 class="title" id="qTitle" style="font-size:clamp(32px,9vw,48px)">DO YOU LOVE ME? 🥺</h2>
-    <p class="subtitle">Choose wisely. One button is… shy.</p>
+    <h2 class="title" id="qTitle" style="font-size:clamp(32px,9vw,48px)">MENUJI, DO YOU LOVE ME? 🥺</h2>
+    <p class="subtitle">Choose wisely. One button is… shy. (It's the NO one. It's very shy.)</p>
     <div id="noArena">
       <button class="btn btn-yes" id="yesBtn" type="button">YES 💗</button>
       <button class="btn btn-no initial" id="noBtn" type="button">NO 🙄</button>
@@ -181,8 +232,8 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
   <div class="card">
     <div class="heart-rain" aria-hidden="true">💗💖💗</div>
     <h2 class="title" id="correctTitle">CORRECT ANSWER!! ❤️</h2>
-    <p class="subtitle">Your boyfriend is officially the luckiest person alive.</p>
-    <p class="script" style="margin-top:12px">see? even the NO button knew. 😌</p>
+    <p class="subtitle">Visura is officially the luckiest person alive.</p>
+    <p class="script" style="margin-top:12px">see, Menuji? even the NO button knew. 😌</p>
     <button class="btn btn-primary" id="toVerifyBtn" type="button">CONTINUE 💕</button>
   </div>
 </section>
@@ -196,12 +247,12 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
     <div class="check-list" id="checkList">
       <div class="check-item"><span class="check-icon">1</span> Checking girlfriend status…</div>
       <div class="check-item"><span class="check-icon">2</span> Checking cuteness…</div>
-      <div class="check-item"><span class="check-icon">3</span> Checking boyfriend tolerance…</div>
+      <div class="check-item"><span class="check-icon">3</span> Scanning Menuji's boyfriend tolerance…</div>
       <div class="check-item"><span class="check-icon">4</span> Calculating love percentage…</div>
     </div>
     <div id="verifySuccess" hidden>
       <h3 style="font-size:30px;color:var(--deep);margin-top:20px">VERIFICATION SUCCESSFUL ❤️</h3>
-      <p class="subtitle">100% certified girlfriend. Unfortunately, your boyfriend's annoying behaviour cannot be uninstalled.</p>
+      <p class="subtitle">100% certified girlfriend. Unfortunately, Visura's annoying behaviour cannot be uninstalled, Menuji. 😂</p>
       <button class="btn btn-primary" id="toQuizBtn" type="button">NEXT ➡️</button>
     </div>
   </div>
@@ -230,16 +281,33 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
     <p class="subtitle" id="examScore">Love percentage: 100% 💗</p>
     <p style="font-weight:800;margin-top:14px">Congratulations! You have successfully survived another day with your boyfriend.</p>
     <p class="script" style="margin-top:10px" id="examVerdict">official verdict: she passed. obviously. 😌</p>
-    <button class="btn btn-primary" id="toLetterBtn" type="button">OPEN YOUR LETTER 💌</button>
+    <button class="btn btn-primary" id="sendAnswersBtn" type="button">SEND MY ANSWERS TO VISURA 💌</button>
+    <button class="btn btn-small" id="viewAnswersBtn" type="button" style="margin-top:12px">View my answers 👀</button><br>
+    <button class="btn btn-small" id="toLetterBtn" type="button" style="margin-top:12px">OPEN YOUR LETTER 💌</button>
+  </div>
+</section>
+
+<!-- ANSWER SUMMARY (only leaves this device if Menuji confirms sharing) -->
+<section class="screen" id="s-summary" aria-labelledby="summaryTitle">
+  <div class="card">
+    <span class="big-emoji" aria-hidden="true">💌</span>
+    <h2 class="title" id="summaryTitle" style="font-size:clamp(28px,8vw,42px)">MENUJI'S ANSWERS 💗</h2>
+    <p class="subtitle" id="summaryMeta">For Visura — only if you choose to send them.</p>
+    <div class="summary-list" id="summaryList"></div>
+    <button class="btn btn-primary" id="sendAnswersBtn2" type="button">SEND MY ANSWERS TO VISURA 💌</button>
+    <button class="btn btn-small" id="copyAnswersBtn" type="button" style="margin-top:12px">Copy my answers 📋</button><br>
+    <button class="btn btn-small" id="summaryBackBtn" type="button" style="margin-top:12px">← Back</button>
+    <p class="hint" id="summaryStatus" aria-live="polite"></p>
   </div>
 </section>
 
 <!-- 5 LETTER -->
 <section class="screen" id="s-letter" aria-labelledby="letterTitle">
   <div class="card">
-    <h2 class="title" id="letterTitle" style="font-size:clamp(28px,8vw,42px)">A LITTLE MESSAGE FOR YOU 💌</h2>
+    <h2 class="title" id="letterTitle" style="font-size:clamp(28px,8vw,42px)">FOR MENUJI, WITH LOVE 💌</h2>
+    <p class="subtitle">Visura wrote this himself. Errors and all.</p>
     <button class="envelope" id="envelope" type="button" aria-label="Open the envelope">
-      <div class="env-back"></div><div class="env-letter">for you 💗<br>tap to open!</div>
+      <div class="env-back"></div><div class="env-letter">for Menuji 💗<br>tap to open!</div>
       <div class="env-flap"></div><div class="env-front"></div><div class="env-seal">💗</div>
     </button>
     <p class="hint" id="envHint">👆 tap the envelope, impatient human</p>
@@ -255,11 +323,12 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
   <div class="card">
     <span class="big-emoji" aria-hidden="true">🎀</span>
     <div class="heart-rain" aria-hidden="true">💗 💖 💗</div>
-    <h2 class="title" id="finalTitle">MISSION COMPLETED 💗</h2>
-    <p class="subtitle">You have officially survived <strong>Operation Annoy Her</strong>.</p>
-    <img alt="" id="finalArt" hidden style="max-width:100%;border-radius:18px;margin-top:16px">
+    <h2 class="title" id="finalTitle">YOU SURVIVED OPERATION ANNOY HER! 💗</h2>
+    <p class="subtitle">Thank you for being part of my life, Menuji. ❤️</p>
     <p style="font-weight:800;margin-top:16px;font-size:18px">Sorry for annoying you. Actually, no I'm not. 😂❤️</p>
     <p class="script" style="margin-top:10px">now go collect your prize: one (1) very annoying boyfriend 🏆</p>
+    <button class="btn btn-primary" id="finalSendBtn" type="button">SEND MY ANSWERS TO VISURA 💌</button>
+    <button class="btn btn-small" id="finalViewBtn" type="button" style="margin-top:12px">View my answers 👀</button><br>
     <button class="btn btn-primary" id="againBtn" type="button">PLAY AGAIN ↺ 💕</button>
     <button class="btn btn-small" id="confettiBtn" type="button" style="margin-top:12px">🎉 More confetti!</button>
   </div>
@@ -269,6 +338,28 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
 
 <script>
 "use strict";
+/* ============================================================
+   ✏️ EDIT ME, VISURA — everything personal lives here.
+   Change names, letter lines, or favourite-memory prompts.
+   (No specific memories are invented anywhere in this site.)
+   ============================================================ */
+const PERSONAL = {
+  herName: "Menuji",
+  hisName: "Visura",
+  songFile: "assets/music/sinhala-love-song.mp3",
+  initialVolume: 0.35,
+  // 💌 Love letter sections (6+). Edit freely — one reveal per NEXT tap.
+  letterSections: [
+    "Menuji, you're honestly one of my favourite people. 💗",
+    "Even though annoying you is one of my favourite hobbies… 😂",
+    "I hope you know how special you are to me. Like, properly special.",
+    "Every day with you is funnier, softer, and way more dramatic (the good kind). 🎬",
+    "Thank you for tolerating my nonsense at a professional level. 🏅",
+    "Whatever my favourite memories with you are, they're my favourites because you're in them. That's the whole secret. 💭",
+    "P.S. — YOU ARE SO LOVED, MENUJI. Case closed. No appeals. 💌❤️"
+  ]
+};
+const HER = PERSONAL.herName, HIM = PERSONAL.hisName;
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -281,7 +372,7 @@ function showScreen(id){
 }
 
 /* ---------- sound (WebAudio, no files, no autoplay) ---------- */
-let audioCtx = null, sfxOn = true, musicOn = false, musicTimer = null, musicStep = 0;
+let audioCtx = null, sfxOn = true;
 function ctx(){ if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); return audioCtx; }
 function tone(freq, t=0, dur=.18, type='sine', vol=.12){
   try{
@@ -293,19 +384,52 @@ function tone(freq, t=0, dur=.18, type='sine', vol=.12){
 }
 function pop(){ if(sfxOn){ tone(660,0,.12,'sine',.14); tone(990,.07,.14,'sine',.1);} }
 function jingle(){ if(!sfxOn) return; [523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.25,'triangle',.13)); }
-const MELODY=[523,659,784,659,587,659,523,440,523,659,784,880,784,659,587,523];
-function musicTick(){
-  if(!musicOn) return;
-  const f=MELODY[musicStep % MELODY.length]; musicStep++;
-  tone(f,0,.4,'triangle',.06); tone(f/2,0,.4,'sine',.035);
-  musicTimer=setTimeout(musicTick, 420);
+/* ---------- background song: ONE <audio> element, plays across all screens ---------- */
+const song = $('#song'), playBtn = $('#playSongBtn'), songTitle = $('#songTitle'), songPrompt = $('#songPrompt'), volSlider = $('#volSlider');
+song.volume = PERSONAL.initialVolume; volSlider.value = PERSONAL.initialVolume;
+let userPausedSong = false, songUnavailable = false;
+function songUI(){
+  if(songUnavailable){
+    playBtn.textContent='🎶'; playBtn.disabled=true; playBtn.setAttribute('aria-label','Song coming soon');
+    songTitle.textContent='A little song for you, '+HER+' 🎶';
+    songPrompt.textContent='Our song will play here soon 💗';
+  } else if(!song.paused){
+    playBtn.textContent='⏸'; playBtn.disabled=false; playBtn.setAttribute('aria-label','Pause song');
+    songTitle.textContent='Now Playing ❤️'; songPrompt.textContent='For '+HER+', with love — '+HIM+' 🎶';
+  } else {
+    playBtn.textContent='❤️'; playBtn.disabled=false; playBtn.setAttribute('aria-label','Play our song');
+    songTitle.textContent='A little song for you, '+HER+' 🎶';
+    songPrompt.textContent= userPausedSong ? 'Tap play to continue our song 💗' : 'Tap PLAY OUR SONG ❤️';
+  }
 }
-$('#musicBtn').addEventListener('click', e=>{
-  musicOn=!musicOn;
-  e.currentTarget.setAttribute('aria-pressed', musicOn);
-  e.currentTarget.textContent = musicOn ? '🎵 Music: ON' : '🎵 Music: OFF';
-  if(musicOn){ musicStep=0; musicTick(); } else { clearTimeout(musicTimer); }
+function tryPlaySong(){
+  if(songUnavailable || userPausedSong) { songUI(); return; }
+  const p = song.play();           // browsers block autoplay-with-sound: promise rejects, we handle it
+  if(p && p.catch) p.catch(()=>{ songUI(); });  // blocked -> prompt stays visible, first tap will start it
+  else songUI();
+}
+song.addEventListener('play', songUI);
+song.addEventListener('pause', songUI);
+song.addEventListener('error', ()=>{ songUnavailable=true; songUI(); }, true);
+/* the 404 error can fire before this script runs — re-check shortly after load */
+function markSongUnavailableIfBroken(){ if(song.error || song.networkState===3){ songUnavailable=true; songUI(); } }
+addEventListener('load', markSongUnavailableIfBroken);
+setTimeout(markSongUnavailableIfBroken, 2500);
+playBtn.addEventListener('click', ()=>{
+  if(songUnavailable) return;
+  if(song.paused){ userPausedSong=false; const p=song.play(); if(p&&p.catch)p.catch(()=>songUI()); }
+  else { userPausedSong=true; song.pause(); }
+  songUI();
 });
+playBtn.addEventListener('dblclick', e=>e.preventDefault());
+volSlider.addEventListener('input', ()=>{ song.volume=parseFloat(volSlider.value); });
+/* attempt autoplay on load; if blocked, start on her first interaction (unless she paused) */
+tryPlaySong();
+document.addEventListener('pointerdown', function firstTouch(e){
+  if(e.target.closest && e.target.closest('#playSongBtn')) return; // play button handles itself on click
+  if(!userPausedSong && song.paused && !songUnavailable) tryPlaySong();
+}, {capture:true});
+songUI();
 $('#sfxBtn').addEventListener('click', e=>{
   sfxOn=!sfxOn;
   e.currentTarget.setAttribute('aria-pressed', sfxOn);
@@ -318,15 +442,19 @@ document.addEventListener('click', e=>{ if(e.target.closest('button') && !e.targ
 /* ---------- floating background hearts ---------- */
 const bg = $('#bgHearts');
 function spawnBgHeart(){
-  if(reducedMotion) return;
+  if(reducedMotion || document.hidden || bg.childElementCount>=6) return; // perf: cap + pause off-screen
   const h=document.createElement('span'); h.className='bg-heart';
   h.textContent=['💗','💖','💕','✨','🌸'][Math.floor(Math.random()*5)];
   h.style.left=(Math.random()*96)+'vw'; h.style.setProperty('--s',(14+Math.random()*22)+'px');
-  h.style.fontSize='var(--s)'; h.style.animationDuration=(6+Math.random()*6)+'s';
+  h.style.fontSize='var(--s)'; h.style.animationDuration=(7+Math.random()*5)+'s';
   bg.appendChild(h); setTimeout(()=>h.remove(), 13000);
 }
-for(let i=0;i<7;i++) setTimeout(spawnBgHeart, i*700);
-setInterval(spawnBgHeart, 2600);
+for(let i=0;i<4;i++) setTimeout(spawnBgHeart, i*900);
+let bgHeartTimer=setInterval(spawnBgHeart, 5200); // perf: was 2600ms — half the DOM churn
+document.addEventListener('visibilitychange', ()=>{
+  if(document.hidden){ clearInterval(bgHeartTimer); bgHeartTimer=null; }
+  else if(!bgHeartTimer){ bgHeartTimer=setInterval(spawnBgHeart, 5200); spawnBgHeart(); }
+});
 
 /* ---------- heart burst + confetti (canvas) ---------- */
 function burstHearts(x=innerWidth/2, y=innerHeight/2, n=16){
@@ -408,8 +536,8 @@ function dodgeNo(clientX, clientY){
   }
 }
 noBtn.addEventListener('pointerenter', e=>{ if(e.pointerType==='mouse') dodgeNo(e.clientX,e.clientY); });
+/* pointerdown alone covers mouse AND touch (one listener, no duplicate touchstart dodge) */
 noBtn.addEventListener('pointerdown', e=>{ e.preventDefault(); dodgeNo(e.clientX,e.clientY); });
-noBtn.addEventListener('touchstart', e=>{ e.preventDefault(); const t=e.changedTouches[0]; dodgeNo(t.clientX,t.clientY); }, {passive:false});
 noBtn.addEventListener('click', ()=>{
   if(noStopped){
     tease.textContent="See? Even when you CAN click NO… the only correct answer is YES 😂💗 Now press YES!";
@@ -432,7 +560,7 @@ async function runVerification(){
   success.hidden=true; $('#scanLine').style.display='';
   items.forEach(it=>{ it.className='check-item'; it.querySelector('.check-icon').textContent=it.querySelector('.check-icon').textContent.replace('✓',''); });
   items.forEach((it,i)=>it.querySelector('.check-icon').textContent=String(i+1));
-  const labels=["Checking girlfriend status… 👀","Checking cuteness… 💅","Checking boyfriend tolerance… 😤","Calculating love percentage… 💗"];
+  const labels=["Checking "+HER+"'s girlfriend status… 👀","Checking "+HER+"'s cuteness… 💅","Scanning "+HER+"'s boyfriend tolerance… 😤","Calculating love percentage… 💗"];
   for(let i=0;i<items.length;i++){
     items[i].classList.add('active');
     items[i].querySelector('.check-icon').innerHTML='<span class="spinner"></span>';
@@ -452,74 +580,159 @@ async function runVerification(){
 $('#toQuizBtn').addEventListener('click', ()=>{ resetQuiz(); showScreen('s-quiz'); });
 
 /* ---------- screen 4: quiz ---------- */
+/* Menuji, this is THE quiz. Answer honestly — Visura is reading (only if you send it 💌).
+   Feedback is playful and never pretends we know your real answers. */
 const QUIZ=[
   {q:"Who is more annoying?", emoji:"🙄", options:[
-    {t:"Me", fb:"WRONG. It's him. It's always him. 😂"},
-    {t:"You", fb:"Correct! And he wears it proudly. 🏅"},
+    {t:HIM, fb:"Correct. "+HIM+" wears the crown proudly. 🏅"},
+    {t:HER, fb:"Hmm… the system is reviewing this claim. 😂"},
     {t:"Both of us 😂", fb:"Diplomatic AND accurate. Points! 💗"}]},
-  {q:"Who should apologize first?", emoji:"🕊️", options:[
-    {t:"Me", fb:"Hmm… technically correct, emotionally devastating. 😭"},
-    {t:"You", fb:"He agrees. (He wrote this quiz.) 😌"},
+  {q:"Who usually starts the arguments?", emoji:"🌪️", options:[
+    {t:HIM, fb:"Case closed. He's guilty. Exhibit A: this website. 📝"},
+    {t:HER, fb:""+HER+"? Starting arguments? The court accepts this testimony with suspicion. 😏"},
+    {t:"Both of us 😂", fb:"A perfectly balanced argument. As all things should be. ⚖️"}]},
+  {q:"Who says sorry first?", emoji:"🕊️", options:[
+    {t:HIM, fb:"He agrees. (He wrote this quiz, so this is basically a confession.) 😌"},
+    {t:HER, fb:"Noted. "+HIM+" has been informed and is taking notes. 📝"},
     {t:"Whoever wants peace.", fb:"A wise peacemaker. Nobel prize when? 🏆"}]},
-  {q:"How much do you love your boyfriend?", emoji:"💗", options:[
-    {t:"A little", fb:"LIAR. The detector says otherwise. 📟"},
-    {t:"A lot", fb:"Approved answer. ✅💕"},
-    {t:"More than he deserves.", fb:"Accurate. The system respects the honesty. 😭💗"}]},
-  {q:"What is your boyfriend's biggest talent?", emoji:"🎪", options:[
-    {t:"Being annoying.", fb:"True, but that's categorized under 'charm'. 😏"},
-    {t:"Asking unnecessary questions.", fb:"Guilty as charged. This quiz is evidence. 📝"},
-    {t:"Making you laugh.", fb:"Aww. That's… actually sweet. 🥹"},
-    {t:"All of the above.", fb:"CORRECT. Certified professional. 🏅💗"}]}
+  {q:"Who is more dramatic?", emoji:"🎭", options:[
+    {t:HIM, fb:"The dramatic king himself. 👑"},
+    {t:HER, fb:"The system respects the confidence. 💅"},
+    {t:"Both of us 💅", fb:"Two drama legends, one relationship. Iconic. ✨"}]},
+  {q:"Who is more likely to miss the other?", emoji:"🌙", options:[
+    {t:HIM, fb:""+HIM+" would miss you before you even leave the room. 🥹"},
+    {t:HER, fb:""+HER+" misses him too? The detector is melting. 💗"},
+    {t:"Both of us 🥺", fb:"Mutual missing: officially adorable. No notes. 💕"}]},
+  {q:"What is your favourite memory together?", emoji:"💭", type:"text",
+     placeholder:"Type your favourite memory together… (only you two know it 💭)",
+     fb:"Locked in her heart (and her answers). 💗 You can leave it blank and just continue."},
+  {q:"What would you like us to do together next?", emoji:"✨", type:"text",
+     placeholder:"A date idea? A plan? A dream? Type anything… ✨",
+     fb:"Idea received, universe notified. 🌌 "+HIM+" has read this (if you send it!) and is smiling."}
 ];
-let qi=0, loveScore=0;
-function resetQuiz(){ qi=0; loveScore=0; renderQuestion(); }
+/* answers live ONLY in this session, keyed by question — nothing leaves the phone without her OK */
+const ANSWERS = {};   // { [questionIndex]: { q, a } }
+function saveAnswer(idx, ans){ ANSWERS[idx] = { q: QUIZ[idx].q, a: (ans||"").trim() }; }
+function buildSummaryText(){
+  const lines=["💗 OPERATION ANNOY HER — "+HER.toUpperCase()+"'S ANSWERS 💗","From: "+HER+"  •  For: "+HIM,""];
+  QUIZ.forEach((item,i)=>{
+    const rec=ANSWERS[i];
+    lines.push((i+1)+". "+item.q);
+    lines.push("→ "+(rec && rec.a ? rec.a : "(left blank 💌)"));
+    lines.push("");
+  });
+  lines.push("Love score: 100% 💗");
+  lines.push("Completion message: "+HER+" officially survived Operation Annoy Her! 😂❤️");
+  lines.push("Sent with love, straight from her phone — no secrets, she pressed the button herself. 💌");
+  return lines.join("\n");
+}
+function renderSummary(){
+  const list=$('#summaryList'); list.innerHTML='';
+  QUIZ.forEach((item,i)=>{
+    const rec=ANSWERS[i], d=document.createElement('div'); d.className='summary-item';
+    const q=document.createElement('div'); q.className='summary-q'; q.textContent=(i+1)+'. '+item.q;
+    const a=document.createElement('div'); a.className='summary-a'; a.textContent=rec && rec.a ? rec.a : '(left blank 💌)';
+    d.append(q,a); list.appendChild(d);
+  });
+  $('#summaryMeta').textContent='By '+HER+', for '+HIM+' — answers stay on this phone until you press SEND. 💗';
+}
+let summaryReturn='s-quiz-done';
+function openSummary(from){
+  summaryReturn = from==='s-final' ? 's-final' : 's-quiz-done';
+  renderSummary(); showScreen('s-summary');
+}
+async function copySummary(statusEl){
+  const text=buildSummaryText();
+  try{ await navigator.clipboard.writeText(text); if(statusEl) statusEl.textContent='Copied! 📋 Paste it anywhere (e.g. WhatsApp) to send to '+HIM+'. 💗'; return true; }
+  catch(e){
+    const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    let ok=false; try{ ok=document.execCommand('copy'); }catch(_){}
+    ta.remove(); if(statusEl) statusEl.textContent= ok ? 'Copied! 📋 Now paste it to '+HIM+'. 💗' : 'Copy failed — screenshot your answers instead 📸💗';
+    return ok;
+  }
+}
+function openShareDialog(){ $('#shareStatus').textContent=''; $('#shareModal').hidden=false; }
+function closeShareDialog(){ $('#shareModal').hidden=true; }
+async function doNativeOrWhatsAppShare(){
+  const text=buildSummaryText(), status=$('#shareStatus');
+  if(navigator.share){
+    try{ await navigator.share({title:'Operation Annoy Her — '+HER+"'s answers 💗", text}); status.textContent='Shared! 💌 Thank you, '+HER+'!'; closeShareDialog(); return; }
+    catch(e){ if(e && e.name==='AbortError'){ status.textContent='Sharing cancelled — nothing was sent. 💗'; return; } }
+  }
+  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+  status.textContent='Opening WhatsApp… pick '+HIM+' and press send 💬💗';
+}
+let qi=0;
+function resetQuiz(){ qi=0; Object.keys(ANSWERS).forEach(k=>delete ANSWERS[k]); renderQuestion(); }
+function quizProgress(pct){
+  $('#quizBar').style.width=pct+'%'; $('#quizProgress').setAttribute('aria-valuenow', pct);
+}
 function renderQuestion(){
   const item=QUIZ[qi], wrap=$('#quizOptions');
-  $('#quizProgressLabel').textContent='Question '+(qi+1)+' of '+QUIZ.length;
-  const pct=Math.round((qi)/QUIZ.length*100);
-  $('#quizBar').style.width=pct+'%'; $('#quizProgress').setAttribute('aria-valuenow', pct);
+  $('#quizProgressLabel').textContent='Question '+(qi+1)+' of '+QUIZ.length+' — for '+HER+' 💗';
+  quizProgress(Math.round(qi/QUIZ.length*100));
   $('#quizEmoji').textContent=item.emoji; $('#quizTitle').textContent=item.q;
-  $('#quizFeedback').textContent=''; $('#quizNextBtn').hidden=true;
+  $('#quizFeedback').textContent=''; $('#quizNextBtn').hidden=true; $('#quizNextBtn').onclick=null;
   wrap.innerHTML='';
+  if(item.type==='text'){
+    const ta=document.createElement('textarea'); ta.className='text-answer'; ta.id='textAnswer';
+    ta.placeholder=item.placeholder; ta.rows=4; ta.maxLength=600;
+    ta.setAttribute('aria-label', item.q);
+    if(ANSWERS[qi]) ta.value=ANSWERS[qi].a;
+    wrap.appendChild(ta); ta.focus({preventScroll:true});
+    $('#quizNextBtn').hidden=false;
+    $('#quizNextBtn').textContent = qi===QUIZ.length-1 ? 'SEE RESULTS 🏆' : 'SAVE & NEXT ➡️';
+    $('#quizNextBtn').onclick=()=>{
+      saveAnswer(qi, ta.value);
+      $('#quizFeedback').textContent=item.fb; pop();
+      quizProgress(Math.round((qi+1)/QUIZ.length*100));
+      setTimeout(advanceQuiz, reducedMotion?150:650);
+    };
+    return;
+  }
   item.options.forEach((opt,i)=>{
     const b=document.createElement('button'); b.type='button'; b.className='option-btn'; b.textContent=(i+1)+'. '+opt.t;
     b.addEventListener('click', ()=>{
       $$('#quizOptions .option-btn').forEach(x=>x.disabled=true);
       b.classList.add('selected'); pop();
-      loveScore += (i===item.options.length-1 ? 35 : 25);
+      saveAnswer(qi, opt.t);
       $('#quizFeedback').textContent=opt.fb;
       tone(784,0,.15,'triangle',.1);
-      $('#quizBar').style.width=Math.round(((qi+1)/QUIZ.length)*100)+'%';
-      $('#quizProgress').setAttribute('aria-valuenow', Math.round(((qi+1)/QUIZ.length)*100));
-      $('#quizNextBtn').hidden=false;
+      quizProgress(Math.round((qi+1)/QUIZ.length*100));
+      $('#quizNextBtn').hidden=false; $('#quizNextBtn').onclick=advanceQuiz;
       $('#quizNextBtn').textContent = qi===QUIZ.length-1 ? 'SEE RESULTS 🏆' : 'NEXT ➡️';
     });
     wrap.appendChild(b);
   });
-  const card=$('#quizCard'); card.style.animation='none'; void card.offsetWidth; card.style.animation='';
 }
-$('#quizNextBtn').addEventListener('click', ()=>{
+function advanceQuiz(){
   if(qi<QUIZ.length-1){ qi++; renderQuestion(); }
   else{
-    const pct=Math.min(100, Math.round(loveScore/ (QUIZ.length*35) *100) || 100);
-    const shown = pct>=98 ? 100 : Math.max(87, pct);
-    $('#examScore').textContent='Love percentage: '+shown+'% 💗 • Annoyance survived: 100% 😂';
-    const verdicts=["official verdict: she passed. obviously. 😌","official verdict: suspiciously in love. noted. 📝","official verdict: boyfriend remains undefeated at being annoying. 🏆"];
-    $('#examVerdict').textContent=verdicts[Math.floor(Math.random()*verdicts.length)];
-    jingle(); launchConfetti(80); showScreen('s-quiz-done');
+    const answered=Object.keys(ANSWERS).length;
+    const score=Math.round(answered/QUIZ.length*100) || 100;
+    $('#examScore').textContent='Love percentage: '+score+'% 💗 • Questions answered: '+answered+'/'+QUIZ.length;
+    const q1=ANSWERS[0] && ANSWERS[0].a;
+    $('#examVerdict').textContent = q1===HIM
+      ? "official verdict: "+HER+" admits "+HIM+" is the annoying one. case closed. 😌"
+      : q1===HER ? "official verdict: "+HER+" claims she's the annoying one. "+HIM+" respectfully disagrees. 😂"
+      : "official verdict: both annoying, both loved. balanced. ⚖️💗";
+    jingle(); launchConfetti(80); renderSummary(); showScreen('s-quiz-done');
   }
-});
+}
+/* next-button behaviour is assigned per-question in renderQuestion() (single handler, no double-fire) */
+/* summary + sharing buttons (all screens) */
+['#sendAnswersBtn','#sendAnswersBtn2','#finalSendBtn'].forEach(id=>{ const el=$(id); if(el) el.addEventListener('click', openShareDialog); });
+['#viewAnswersBtn','#finalViewBtn'].forEach(id=>{ const el=$(id); if(el) el.addEventListener('click', ()=>openSummary(el.id==='finalViewBtn'?'s-final':'s-quiz-done')); });
+$('#copyAnswersBtn').addEventListener('click', ()=>copySummary($('#summaryStatus')));
+$('#summaryBackBtn').addEventListener('click', ()=>showScreen(summaryReturn));
+$('#shareCancelBtn').addEventListener('click', closeShareDialog);
+$('#shareConfirmBtn').addEventListener('click', doNativeOrWhatsAppShare);
+$('#shareWhatsBtn').addEventListener('click', ()=>{ window.open('https://wa.me/?text='+encodeURIComponent(buildSummaryText()),'_blank','noopener'); $('#shareStatus').textContent='Opening WhatsApp… pick '+HIM+' and press send 💬💗'; });
+$('#shareCopyBtn').addEventListener('click', ()=>copySummary($('#shareStatus')));
 
 /* ---------- screen 5: endless love letter ---------- */
-const LETTER=[
-  "You're honestly one of my favourite people. 💗",
-  "Even though annoying you is one of my favourite hobbies… 😂",
-  "I hope you know how special you are to me. Like, properly special.",
-  "Every day with you is funnier, softer and way more dramatic (good dramatic). 🎬",
-  "Thank you for tolerating my nonsense at a professional level. 🏅",
-  "Consider this letter officially endless. Unlike my patience when you steal my fries. 🍟",
-  "P.S. — YOU ARE SO LOVED. Case closed. No appeals. 💌❤️"
-];
+const LETTER = PERSONAL.letterSections; // ✏️ edit the lines in PERSONAL at the top of this script
 let letterOpened=false, letterIdx=0;
 function resetLetter(){
   letterOpened=false; letterIdx=0;
