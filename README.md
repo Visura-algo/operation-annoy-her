@@ -31,25 +31,23 @@ Live: https://visura-algo.github.io/operation-annoy-her/
 All names/text live in the `PERSONAL` constant at the top of the `<script>` in `index.html`
 (`herName`, `hisName`, `letterSections`, song file, initial volume).
 
-## 🎶 The song (one step for Visura)
-Drop the song you have permission to use at:
+## 🎶 The song
+One song since 7.0 — **Adariyee** (artist Cozzy, per the file's own metadata):
 
 ```
-assets/music/sobana.mp3     (Sobana — Ridma Weerawardena, default song)
-assets/music/adariyee.mp3   (Adariyee — Cozzy, per the file's own metadata)
+assets/music/adariyee.mp3
 ```
 
 Only use legally obtained files you have permission to use (don't download/extract them from YouTube).
-One persistent `<audio>` element plays whichever song Menu selects in the floating player —
-switching fades out/in on the same element, keeps her volume, never overlaps. Sobana is the
-default on every fresh load; the choice persists for the session only.
+One persistent `<audio>` element plays it across all screens (never restarts on navigation),
+with a floating player: play/pause + volume slider (starts at 35%).
 
-Until the file exists the player shows a graceful “Our song will play here soon 💗” state.
+If the file is missing the player shows a graceful “taking a nap 💤” state.
 The site attempts autoplay on load. Browsers that permit it play immediately; browsers that
 block sound-autoplay show a full-screen gate — “HEY MENU!! 💗 / Tap anywhere to enter ❤️” —
-and Sobana starts on that first tap (autoplay with sound is never guaranteed; browser policy decides).
-One single `<audio>` element plays across all screens (never restarts on navigation),
-with a floating player: play/pause + volume slider (starts at 35%).
+and Adariyee starts on that first tap (autoplay with sound is never guaranteed; browser policy decides).
+Also on the welcome screen: a **☀️ GOOD MORNING, MANIKA ❤️** button opening the animated
+sunrise greeting independently of the main flow.
 
 ## Privacy
 Quiz answers never leave the device except through Menu's own confirmed share/copy action.

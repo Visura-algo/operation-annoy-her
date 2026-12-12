@@ -13,10 +13,10 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&family=Dancing+Script:wght@700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet"></noscript>
 <style>
-:root{
-  --pink:#ff6b9d; --pink2:#ff8fb8; --deep:#e83e7a; --soft:#ffe3ef; --bg:#ffd9e9;
-  --card:#fff8fb; --ink:#6b2144; --muted:#a85d81; --yes:#ff4d8d; --no:#fff;
-  --radius:28px; --shadow:0 18px 40px rgba(232,62,122,.22);
+:root{ /* 7.0 identity: warm dawn rose + cream */
+  --pink:#ff5c8a; --pink2:#ff9ec0; --deep:#d81b60; --soft:#ffe9f0; --bg:#ffe3ef;
+  --card:#fff9fa; --ink:#711c40; --muted:#b0607f; --yes:#ff477e; --no:#fff;
+  --radius:28px; --shadow:0 18px 44px rgba(216,27,96,.24);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -25,7 +25,7 @@ body{
   background:
     radial-gradient(circle at 15% 10%, #ffeef6 0 120px, transparent 121px),
     radial-gradient(circle at 85% 85%, #ffc7dd 0 160px, transparent 161px),
-    linear-gradient(160deg,#ffe6f1 0%, #ffbcd6 55%, #ff9ec4 100%);
+    linear-gradient(160deg,#fff3e2 0%, #ffe0ec 52%, #ffb3c8 100%);
   /* perf: no background-attachment:fixed — it forces expensive repaints while scrolling on mobile */
   overflow-x:hidden; min-height:100dvh;
   padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom);
@@ -258,7 +258,7 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
 </div>
 
 <!-- single background song: never recreated, keeps playing across screens -->
-<audio id="song" src="assets/music/sobana.mp3" loop preload="metadata" playsinline></audio>
+<audio id="song" src="assets/music/adariyee.mp3" loop preload="metadata" playsinline></audio>
 <div id="musicPlayer" role="region" aria-label="Music player">
   <button id="playSongBtn" type="button" aria-label="Play our song">❤️</button>
   <div id="songInfo">
@@ -269,10 +269,6 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
   <div id="volWrap">
     <span aria-hidden="true">🔉</span>
     <input id="volSlider" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Volume">
-  </div>
-  <div id="songSelectRow" role="group" aria-label="Choose a song">
-    <button class="song-pill" id="songSobanaBtn" type="button" aria-pressed="true">🎶 Sobana ❤️</button>
-    <button class="song-pill" id="songAdariBtn" type="button" aria-pressed="false">🎶 Adariyee ❤️</button>
   </div>
 </div>
 
@@ -306,7 +302,7 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
   <span class="big-emoji" aria-hidden="true">💌</span>
   <h1 class="title">HEY MENU!! 💗</h1>
   <p class="tap-cta">Tap anywhere to enter ❤️</p>
-  <p class="subtitle" style="margin:0">🎶 Sobana is waiting for you…</p>
+  <p class="subtitle" style="margin:0">🎶 Adariyee is waiting for you…</p>
 </div>
 
 <main>
@@ -319,6 +315,8 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
     <p class="subtitle">This little website was made <strong>especially for you</strong>.</p>
     <p style="font-weight:700;color:var(--muted);margin-top:10px">Your boyfriend has spent an unreasonable amount of time creating this. Please appreciate his efforts. 😂</p>
     <p class="script" style="margin-top:10px">no take-backs. open it. 👉👈</p>
+    <button class="btn btn-primary" id="welcomeMorningBtn" type="button" style="background:linear-gradient(135deg,#ffb26b,#ff8fb8);box-shadow:0 12px 26px rgba(255,150,90,.45)">☀️ GOOD MORNING, MANIKA ❤️</button>
+    <p class="hint" style="margin-top:8px">👆 psst — tap this first, sleepyhead</p>
     <button class="btn btn-primary" id="openBtn" type="button">OPEN YOUR SURPRISE 💌</button>
     <p class="hint">⚠️ Warning: may contain extreme cuteness &amp; mild annoyance</p>
   </div>
@@ -469,6 +467,8 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
     <div class="heart-rain" aria-hidden="true">💗 💖 💗</div>
     <h2 class="title" id="finalTitle">YOU SURVIVED OPERATION ANNOY HER! 💗</h2>
     <p class="subtitle">Thank you for being part of my life, Menu. ❤️</p>
+    <p class="script" style="margin-top:16px;font-size:clamp(20px,5.5vw,25px)">Menu — whatever chaos this operation was,<br>thank you for laughing at my nonsense<br>and for being you. I love you: today,<br>tomorrow, and every annoying day in between. ❤️</p>
+    <p style="font-weight:900;margin-top:10px">— Visura 💌</p>
     <p style="font-weight:800;margin-top:16px;font-size:18px">Sorry for annoying you. Actually, no I'm not. 😂❤️</p>
     <p class="script" style="margin-top:10px">now go collect your prize: one (1) very annoying boyfriend 🏆</p>
     <button class="btn btn-primary" id="finalSendBtn" type="button">SEND MY ANSWERS TO VISURA 💌</button>
@@ -514,6 +514,7 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
 
   <div class="panel">
     <button class="btn btn-primary" id="toCertBtn" type="button" style="margin-top:0">🏆 MY OFFICIAL CERTIFICATE</button><br>
+    <button class="btn btn-small" id="toStoryBtn" type="button" style="margin-top:12px">📖 A tiny choose-your-own-story…</button><br>
     <button class="btn btn-small" id="toMorningBtn" type="button" style="margin-top:12px">psst… there's a sunrise in here ☀️</button><br>
     <button class="btn btn-small" id="surpriseBackBtn" type="button" style="margin-top:12px">← Back to the finale</button>
   </div>
@@ -568,6 +569,19 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
     </div>
   </div>
 </section>
+
+<!-- CHOOSE YOUR OWN STORY -->
+<section class="screen" id="s-story" aria-labelledby="storyTitle">
+  <div class="card">
+    <span class="big-emoji" aria-hidden="true">📖</span>
+    <h2 class="title" id="storyTitle" style="font-size:clamp(28px,8vw,42px)">THE GREAT POTATO MYSTERY 🥔</h2>
+    <p class="subtitle" style="margin-top:8px">A tiny story where Menu makes every decision. No pressure. 😌</p>
+    <p id="storyText" aria-live="polite" style="font-weight:800;font-size:clamp(16px,4.8vw,19px);margin-top:18px;min-height:96px"></p>
+    <div class="options" id="storyChoices"></div>
+    <button class="btn btn-small" id="storyRestartBtn" type="button" hidden style="margin-top:14px">↺ Read it again</button><br>
+    <button class="btn btn-small" id="storyBackBtn" type="button" style="margin-top:12px">← Back to surprises</button>
+  </div>
+</section>
 </main>
 
 <script>
@@ -580,10 +594,9 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
 const PERSONAL = {
   herName: "Menu",
   hisName: "Visura",
-  songFile: "assets/music/sobana.mp3", // default song (refresh always returns to Sobana)
-  songs: [ // one persistent <audio> element switches between these — never two at once
-    { id:"sobana",   title:"Sobana",   artist:"Ridma Weerawardena", file:"assets/music/sobana.mp3" },
-    { id:"adariyee", title:"Adariyee", artist:"Cozzy",              file:"assets/music/adariyee.mp3" } // artist from the MP3's own metadata
+  songFile: "assets/music/adariyee.mp3", // the one and only song (7.0)
+  songs: [ // exactly one persistent <audio> element plays this
+    { id:"adariyee", title:"Adariyee", artist:"Cozzy", file:"assets/music/adariyee.mp3" } // artist from the MP3's own metadata
   ],
   initialVolume: 0.35,
   // 💌 Love letter sections (6+). Edit freely — one reveal per NEXT tap.
@@ -627,19 +640,17 @@ function jingle(){ if(!sfxOn) return; [523,659,784,1047].forEach((f,i)=>tone(f,i
 const song = $('#song'), playBtn = $('#playSongBtn'), songTitle = $('#songTitle'), songPrompt = $('#songPrompt'), volSlider = $('#volSlider');
 song.volume = PERSONAL.initialVolume; volSlider.value = PERSONAL.initialVolume;
 let userPausedSong = false, songUnavailable = false;
-let currentSongId = PERSONAL.songs[0].id; // session-only memory; a refresh returns to Sobana
+let currentSongId = PERSONAL.songs[0].id; // Adariyee — the only song since 7.0
 const unavailableSongs = new Set();
 const currentSong = () => PERSONAL.songs.find(s=>s.id===currentSongId) || PERSONAL.songs[0];
-const playerEl = $('#musicPlayer'), sobanaPill=$('#songSobanaBtn'), adariPill=$('#songAdariBtn');
+const playerEl = $('#musicPlayer');
 function songUI(){
   const cur = currentSong(), broken = unavailableSongs.has(cur.id);
   playerEl.classList.toggle('playing', !song.paused && !broken);
-  sobanaPill.setAttribute('aria-pressed', cur.id==='sobana');
-  adariPill.setAttribute('aria-pressed', cur.id==='adariyee');
   if(broken){
     playBtn.textContent='🎶'; playBtn.disabled=true; playBtn.setAttribute('aria-label','This song is unavailable');
     songTitle.textContent=cur.title+' 🎶';
-    songPrompt.textContent='This song is taking a nap 💤 — try the other one ❤️';
+    songPrompt.textContent='This song is taking a nap 💤 — please try again later ❤️';
   } else if(!song.paused){
     playBtn.textContent='⏸'; playBtn.disabled=false; playBtn.setAttribute('aria-label','Pause song');
     songTitle.textContent=cur.title+' ❤️'; songPrompt.textContent='Now Playing ❤️ — '+cur.artist;
@@ -649,30 +660,6 @@ function songUI(){
     songPrompt.textContent= userPausedSong ? 'Tap play to continue our song 💗' : ('Tap PLAY OUR SONG ❤️ — '+cur.title);
   }
 }
-function switchSong(id){
-  if(id===currentSongId || !PERSONAL.songs.some(s=>s.id===id)) { if(id===currentSongId && song.paused && !unavailableSongs.has(id)) { userPausedSong=false; const p=song.play(); if(p&&p.catch)p.catch(()=>songUI()); } return; }
-  const targetLevel = parseFloat(volSlider.value);
-  const wasPlaying = !song.paused;
-  const doSwitch = ()=>{
-    currentSongId = id;
-    songUnavailable = unavailableSongs.has(id);
-    song.src = currentSong().file; song.load();
-    song.volume = targetLevel; // keep her volume setting across the switch
-    userPausedSong = false;
-    if(unavailableSongs.has(id)){ songUI(); return; }
-    const p = song.play(); // selector tap is a user gesture, so playback is allowed
-    if(p && p.catch) p.catch(()=>songUI());
-    songUI();
-  };
-  if(wasPlaying && !reducedMotion){ // gentle fade-out, then switch on the SAME element
-    let v = song.volume;
-    const step = ()=>{ v = Math.max(0, v - targetLevel/6); song.volume = v;
-      if(v>0) setTimeout(step, 60); else doSwitch(); };
-    step();
-  } else doSwitch();
-}
-sobanaPill.addEventListener('click', ()=>switchSong('sobana'));
-adariPill.addEventListener('click', ()=>switchSong('adariyee'));
 let interactedWithPage = false;
 const enterOverlay = $('#enterOverlay');
 function maybeShowEnterOverlay(){
@@ -893,27 +880,27 @@ $('#toQuizBtn').addEventListener('click', ()=>{ resetQuiz(); showScreen('s-quiz'
 /* ---------- screen 4: quiz ---------- */
 /* Menu, this is THE quiz. Answer honestly — Visura is reading (only if you send it 💌).
    Feedback is playful and never pretends we know your real answers. */
-const QUIZ=[
-  {q:"Who is more annoying?", emoji:"🙄", options:[
-    {t:HIM, fb:"Correct. "+HIM+" wears the crown proudly. 🏅"},
-    {t:HER, fb:"Hmm… the system is reviewing this claim. 😂"},
-    {t:"Both of us 😂", fb:"Diplomatic AND accurate. Points! 💗"}]},
-  {q:"Who usually starts the arguments?", emoji:"🌪️", options:[
-    {t:HIM, fb:"Case closed. He's guilty. Exhibit A: this website. 📝"},
-    {t:HER, fb:""+HER+"? Starting arguments? The court accepts this testimony with suspicion. 😏"},
-    {t:"Both of us 😂", fb:"A perfectly balanced argument. As all things should be. ⚖️"}]},
-  {q:"Who says sorry first?", emoji:"🕊️", options:[
-    {t:HIM, fb:"He agrees. (He wrote this quiz, so this is basically a confession.) 😌"},
-    {t:HER, fb:"Noted. "+HIM+" has been informed and is taking notes. 📝"},
-    {t:"Whoever wants peace.", fb:"A wise peacemaker. Nobel prize when? 🏆"}]},
-  {q:"Who is more dramatic?", emoji:"🎭", options:[
-    {t:HIM, fb:"The dramatic king himself. 👑"},
-    {t:HER, fb:"The system respects the confidence. 💅"},
-    {t:"Both of us 💅", fb:"Two drama legends, one relationship. Iconic. ✨"}]},
-  {q:"Who is more likely to miss the other?", emoji:"🌙", options:[
-    {t:HIM, fb:""+HIM+" would miss you before you even leave the room. 🥹"},
-    {t:HER, fb:""+HER+" misses him too? The detector is melting. 💗"},
-    {t:"Both of us 🥺", fb:"Mutual missing: officially adorable. No notes. 💕"}]},
+const QUIZ=[ // 7.0 fresh set — opinion/blame questions for Menu, no invented facts asserted
+  {q:"Who is more likely to fall asleep mid-movie?", emoji:"😴", options:[
+    {t:HIM, fb:"Caught. The remote is now his pillow. 🛋️😴"},
+    {t:HER, fb:""+HER+"? The system is filing this under 'suspicious but adorable'. 😏"},
+    {t:"Both of us 😂", fb:"A two-person nap championship. Nobody wins, everybody sleeps. 🏆💤"}]},
+  {q:"Who steals the last bite?", emoji:"🍔", options:[
+    {t:HIM, fb:"Evidence Exhibit A: this entire relationship. 🍟"},
+    {t:HER, fb:"The bite-stealing detective strikes again. 🕵️🍰"},
+    {t:"Whoever is faster.", fb:"The law of the jungle (and dinner). ⚖️😂"}]},
+  {q:"Who hogs the blanket?", emoji:"🛌", options:[
+    {t:HIM, fb:"Guilty. The blanket has left the chat. 🥶"},
+    {t:HER, fb:""+HER+" + blanket = international incident. 🛌😂"},
+    {t:"We take turns stealing it back.", fb:"A perfectly balanced blanket economy. 💗"}]},
+  {q:"Who says 'I'm fine' when they are clearly not fine?", emoji:"🙄", options:[
+    {t:HIM, fb:"Translation: 'I am NOT fine.' The detector knows. 📟"},
+    {t:HER, fb:"Filed under: dramatic pause, loading feelings… 😌"},
+    {t:"Both of us 💅", fb:"Vocabulary champions of the word 'fine'. 🏅"}]},
+  {q:"Who is the better driver?", emoji:"🚗", options:[
+    {t:HIM, fb:""+HIM+" accepts this award with enormous humility. 🏆"},
+    {t:HER, fb:"Noted by the Ministry of "+HER+" Driving. 🚗💨"},
+    {t:"I drive, he screams 😂", fb:"A flawless team dynamic. 💗"}]},
   {q:"What is your favourite memory together?", emoji:"💭", type:"text",
      placeholder:"Type your favourite memory together… (only you two know it 💭)",
      fb:"Locked in her heart (and her answers). 💗 You can leave it blank and just continue."},
@@ -922,12 +909,12 @@ const QUIZ=[
      fb:"Idea received, universe notified. 🌌 "+HIM+" has read this (if you send it!) and is smiling."}
 ];
 /* HOW WELL DO YOU KNOW VISURA? — separate factual quiz. Correct answers are fixed facts (edit in PERSONAL-style block below if ever needed). */
-const KNOW_QUIZ=[
-  {q:"What's "+HIM+"'s favourite colour?", art:"🖤", artClass:"black", correct:"Black", options:["Pink","Blue","Black","Green"]},
-  {q:"What's "+HIM+"'s dream car?", art:"🏎️", correct:"Koenigsegg", options:["Ferrari","Koenigsegg","Toyota Corolla","Lamborghini"]},
-  {q:"What's "+HIM+"'s dream bike?", art:"🏍️", correct:"Kawasaki Ninja H2R", options:["Vespa 🛵","Bicycle 🚲","Royal Enfield","Kawasaki Ninja H2R"]},
-  {q:"What's "+HIM+"'s favourite food?", art:"🍽️❤️", correct:HER+" ❤️", options:["Pizza 🍕","Biryani 🍛",HER+" ❤️","Chocolate 🍫"]},
-  {q:"What's "+HIM+"'s favourite hobby?", art:"😂", correct:"Irritating "+HER+" 😂", options:["Gaming 🎮","Reading 📚","Irritating "+HER+" 😂","Sleeping 😴"]}
+const KNOW_QUIZ=[ // 7.0 fresh wording — the five verified facts and correct answers are unchanged
+  {q:"What colour does "+HIM+" believe matches absolutely everything?", art:"🖤", artClass:"black", correct:"Black", options:["White","Black","Red","Pastel Pink"]},
+  {q:HIM+" wins the lottery tomorrow. First extremely sensible purchase?", art:"🏎️", correct:"Koenigsegg", options:["A bigger house","Koenigsegg","A lifetime supply of snacks","A tiny private island"]},
+  {q:"Two wheels. One dream. Zero chill. Which dream bike?", art:"🏍️", correct:"Kawasaki Ninja H2R", options:["Scooter 🛴","Kawasaki Ninja H2R","Bicycle 🚲","A horse 🐴"]},
+  {q:"Science has confirmed "+HIM+"'s favourite food. It is:", art:"🍽️❤️", correct:HER+" ❤️", options:["Pizza 🍕","Biryani 🍛",HER+" ❤️","Chocolate 🍫"]},
+  {q:"What is "+HIM+"'s favourite hobby (a.k.a. his entire personality)?", art:"😂", correct:"Irritating "+HER+" 😂", options:["Gaming 🎮","Reading 📚","Irritating "+HER+" 😂","Sleeping 😴"]}
 ];
 /* answers live ONLY in this session, keyed by question — nothing leaves the phone without her OK */
 const ANSWERS = {};      // relationship quiz { [idx]: { q, a } }
@@ -1054,9 +1041,9 @@ function advanceQuiz(){
     $('#examScore').textContent='Love percentage: '+score+'% 💗 • Questions answered: '+answered+'/'+QUIZ.length;
     const q1=ANSWERS[0] && ANSWERS[0].a;
     $('#examVerdict').textContent = q1===HIM
-      ? "official verdict: "+HER+" admits "+HIM+" is the annoying one. case closed. 😌"
-      : q1===HER ? "official verdict: "+HER+" claims she's the annoying one. "+HIM+" respectfully disagrees. 😂"
-      : "official verdict: both annoying, both loved. balanced. ⚖️💗";
+      ? "official verdict: "+HER+" has spoken — "+HIM+" falls asleep mid-movie. case closed. 😴"
+      : q1===HER ? "official verdict: "+HER+" claims SHE falls asleep first. "+HIM+" respectfully says 'same'. 😂"
+      : "official verdict: both fall asleep mid-movie, both loved. balanced. ⚖️💗";
     jingle(); launchConfetti(80); renderSummary(); showScreen('s-quiz-done');
   }
 }
@@ -1294,7 +1281,9 @@ $('#toSurpriseBtn').addEventListener('click', ()=>showScreen('s-surprise'));
 $('#surpriseBackBtn').addEventListener('click', ()=>showScreen('s-final'));
 $('#toCertBtn').addEventListener('click', ()=>{ initCert(); showScreen('s-certificate'); });
 $('#certBackBtn').addEventListener('click', ()=>showScreen('s-surprise'));
-$('#toMorningBtn').addEventListener('click', ()=>{ showScreen('s-morning'); playMorning(); });
+let gmReturn='s-welcome';
+$('#toMorningBtn').addEventListener('click', ()=>{ gmReturn='s-surprise'; showScreen('s-morning'); playMorning(); });
+$('#welcomeMorningBtn').addEventListener('click', ()=>{ gmReturn='s-welcome'; showScreen('s-morning'); playMorning(); });
 
 /* ---------- GOOD MORNING, MANIKA sunrise ---------- */
 (function buildSkyDecor(){
@@ -1313,7 +1302,7 @@ function playMorning(){
 }
 $('#gmSkipBtn').addEventListener('click', ()=>{ $('#sky').classList.add('playing','skip'); });
 $('#gmReplayBtn').addEventListener('click', playMorning);
-$('#gmStartBtn').addEventListener('click', ()=>showScreen('s-surprise'));
+$('#gmStartBtn').addEventListener('click', ()=>showScreen(gmReturn));
 
 /* ---------- easter eggs (private list in the dev report) ---------- */
 function eggToast(text){ showToast(text, 6000, true); }
@@ -1334,8 +1323,36 @@ function sparkleTap(e){ eggToast('YOU FOUND A SECRET! VISURA OWES YOU A HUG ❤�
 $('#hiddenSparkle').addEventListener('click', sparkleTap);
 $('#hiddenSparkle').addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); sparkleTap(e); } });
 
+/* ---------- choose-your-own-story: THE GREAT POTATO MYSTERY (100% fictional, zero memories invented) ---------- */
+const STORY={
+  start:{text:"One mysterious morning, a tiny potato rolls up to Menu and whispers: “Visura has hidden something somewhere in the kitchen of his heart.” Wait — potatoes can't whisper. Anyway: where do you look first?", choices:[["Follow the potato 🥔","potato"],["Ask the fridge 🧊","fridge"],["Demand a snack first 🍪","snack"]]},
+  potato:{text:"The potato leads you along a trail of crumbs… and tiny hearts. Suspicious. Very suspicious.", choices:[["Follow the crumbs 🍞","crumbs"],["Interview the potato 🕵️","interrogation"]]},
+  fridge:{text:"The fridge opens with a dramatic hum. Inside: confidence, cool air, and one (1) mysterious note.", choices:[["Read the note 📝","note"],["Eat something first 🧀","snack"]]},
+  snack:{text:"Excellent loyal-to-yourself energy. You eat. The potato respects this deeply.", choices:[["Now follow the potato 🥔","potato"]]},
+  crumbs:{text:"The crumbs spell: “SHE FOUND IT.” And beneath them, something glitters…", choices:[["Lift the final crumb ✨","ending"]]},
+  interrogation:{text:"The potato cracks instantly: “Okay okay! The treasure is… a hug voucher. Unlimited. Forever redeemable. Signed, V.”", choices:[["Claim the voucher 💌","ending"]]},
+  note:{text:"The note says, in extremely serious handwriting: “Menu found this. Visura loves her. Pass it on. ❤️”", choices:[["Pass it on 💌","ending"]]},
+  ending:{text:"🏆 THE END (of this tiny story): Menu solved the case, the potato remains a trusted companion, and the hug voucher never expires. Case closed — annoyingly cute, as always. ❤️", choices:[]}
+};
+function renderStory(nodeId){
+  const node=STORY[nodeId], wrap=$('#storyChoices');
+  const txt=$('#storyText'); txt.textContent=node.text;
+  txt.style.animation='none'; void txt.offsetWidth; txt.style.animation='';
+  wrap.innerHTML='';
+  node.choices.forEach(([label,to])=>{
+    const b=document.createElement('button'); b.type='button'; b.className='option-btn'; b.textContent=label;
+    b.addEventListener('click', ()=>{ pop(); renderStory(to); });
+    wrap.appendChild(b);
+  });
+  $('#storyRestartBtn').hidden = node.choices.length>0;
+  if(!node.choices.length){ jingle(); const r=$('#storyTitle').getBoundingClientRect(); requestAnimationFrame(()=>burstHearts(r.left+r.width/2, r.top+60, 14)); }
+}
+$('#toStoryBtn').addEventListener('click', ()=>{ renderStory('start'); showScreen('s-story'); });
+$('#storyRestartBtn').addEventListener('click', ()=>renderStory('start'));
+$('#storyBackBtn').addEventListener('click', ()=>showScreen('s-surprise'));
+
 /* init */
-resetQuiz(); resetKQuiz(); resetLetter();
+resetQuiz(); resetKQuiz(); resetLetter(); renderStory('start');
 </script>
 </body>
 </html>

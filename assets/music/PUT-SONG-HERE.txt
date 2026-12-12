@@ -1,10 +1,7 @@
-Drop Menu's song here, named exactly:
+The website's only song lives here, named exactly:
 
-    sobana.mp3
+    adariyee.mp3
 
-Intended song: "Sobana (සොබනා)" — Ridma Weerawardena.
+Song: "Adariyee" — Cozzy (verified from the MP3's own metadata).
 Only use a legally obtained audio file you have permission to use
 (do not download/extract it from YouTube).
-
-Until the file exists, the floating player shows a graceful
-"Our song will play here soon" state.
