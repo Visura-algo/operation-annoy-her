@@ -1,7 +1,10 @@
-Drop Menu's Sinhala love song here, named exactly:
+Drop Menu's song here, named exactly:
 
-    sinhala-love-song.mp3
+    sobana.mp3
 
-Only use a file you have permission to use. The floating player
-shows a graceful "our song will play here soon" state until the
-file exists, and Menu can also just tap play once it's added.
+Intended song: "Sobana (සොබනා)" — Ridma Weerawardena.
+Only use a legally obtained audio file you have permission to use
+(do not download/extract it from YouTube).
+
+Until the file exists, the floating player shows a graceful
+"Our song will play here soon" state.

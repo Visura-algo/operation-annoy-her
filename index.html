@@ -9,7 +9,9 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💗</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<!-- perf: fonts load non-blocking (no render-block), swap in when ready; system-font fallback paints first -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&family=Dancing+Script:wght@700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --pink:#ff6b9d; --pink2:#ff8fb8; --deep:#e83e7a; --soft:#ffe3ef; --bg:#ffd9e9;
@@ -24,7 +26,8 @@ body{
     radial-gradient(circle at 15% 10%, #ffeef6 0 120px, transparent 121px),
     radial-gradient(circle at 85% 85%, #ffc7dd 0 160px, transparent 161px),
     linear-gradient(160deg,#ffe6f1 0%, #ffbcd6 55%, #ff9ec4 100%);
-  background-attachment:fixed; overflow-x:hidden; min-height:100dvh;
+  /* perf: no background-attachment:fixed — it forces expensive repaints while scrolling on mobile */
+  overflow-x:hidden; min-height:100dvh;
   padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom);
 }
 h1,h2,h3,.display{font-family:'Baloo 2','Nunito',system-ui,sans-serif; line-height:1.15; margin:0}
@@ -49,6 +52,8 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
   padding:84px 18px 108px; text-align:center; width:100%; max-width:640px; margin:0 auto}
 .text-answer{width:100%; min-height:96px; padding:14px 16px; border-radius:18px; border:3px solid #ffd0e2; background:#fff; color:var(--ink); font-family:inherit; font-size:17px; font-weight:700; resize:vertical; margin-top:18px}
 .text-answer:focus{border-color:var(--pink); outline:none}
+.kq-art{font-size:54px; display:block; margin:4px 0 8px; animation:bob 2.4s ease-in-out infinite}
+.kq-art.black{background:#22141c; border-radius:18px; padding:10px 0}
 .summary-list{text-align:left; display:flex; flex-direction:column; gap:10px; margin-top:18px; width:100%}
 .summary-item{background:#fff; border:2px solid #ffe3ef; border-radius:16px; padding:12px 14px}
 .summary-q{font-size:13px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.4px}
@@ -169,7 +174,7 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
 </div>
 
 <!-- single background song: never recreated, keeps playing across screens -->
-<audio id="song" src="assets/music/sinhala-love-song.mp3" loop preload="auto" playsinline></audio>
+<audio id="song" src="assets/music/sobana.mp3" loop preload="metadata" playsinline></audio>
 <div id="musicPlayer" role="region" aria-label="Music player">
   <button id="playSongBtn" type="button" aria-label="Play our song">❤️</button>
   <div id="songInfo">
@@ -283,7 +288,38 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
     <p class="script" style="margin-top:10px" id="examVerdict">official verdict: she passed. obviously. 😌</p>
     <button class="btn btn-primary" id="sendAnswersBtn" type="button">SEND MY ANSWERS TO VISURA 💌</button>
     <button class="btn btn-small" id="viewAnswersBtn" type="button" style="margin-top:12px">View my answers 👀</button><br>
+    <button class="btn btn-small" id="toKQuizBtn" type="button" style="margin-top:12px">HOW WELL DO YOU KNOW VISURA? 💗</button><br>
     <button class="btn btn-small" id="toLetterBtn" type="button" style="margin-top:12px">OPEN YOUR LETTER 💌</button>
+  </div>
+</section>
+
+<!-- HOW WELL DO YOU KNOW VISURA? -->
+<section class="screen" id="s-kquiz" aria-labelledby="kqTitle">
+  <div class="progress-wrap">
+    <div class="progress-label" id="kqProgressLabel">Question 1 of 5</div>
+    <div class="progress" role="progressbar" aria-label="Visura quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="kqProgress"><div class="progress-bar" id="kqBar"></div></div>
+  </div>
+  <div class="card">
+    <h2 class="title" id="kqTitle" style="font-size:clamp(26px,7.5vw,40px)">HOW WELL DO YOU KNOW VISURA? 💗</h2>
+    <p class="subtitle">Let's see how much you actually know about your favourite human. 😂</p>
+    <span class="kq-art" id="kqArt" aria-hidden="true">🖤</span>
+    <h3 id="kqQuestion" style="font-size:clamp(21px,6vw,27px)">What's Visura's favourite colour?</h3>
+    <div class="options" id="kqOptions"></div>
+    <p class="quiz-feedback" id="kqFeedback" aria-live="polite"></p>
+    <button class="btn btn-primary" id="kqNextBtn" type="button" hidden>NEXT ➡️</button>
+  </div>
+</section>
+
+<!-- KNOW-VISURA RESULTS + REVIEW -->
+<section class="screen" id="s-kquiz-done" aria-labelledby="kqDoneTitle">
+  <div class="card">
+    <span class="big-emoji" aria-hidden="true">🔍</span>
+    <h2 class="title" id="kqDoneTitle" style="font-size:clamp(28px,8vw,42px)">YOU KNOW VISURA 5/5!</h2>
+    <p class="subtitle" id="kqVerdict">Official results, Menu. No appeals. 😌</p>
+    <div class="summary-list" id="kqReview"></div>
+    <button class="btn btn-primary" id="kqSendBtn" type="button">SEND MY ANSWERS TO VISURA 💌</button>
+    <button class="btn btn-small" id="kqViewBtn" type="button" style="margin-top:12px">View all my answers 👀</button><br>
+    <button class="btn btn-small" id="kqToLetterBtn" type="button" style="margin-top:12px">OPEN YOUR LETTER 💌</button>
   </div>
 </section>
 
@@ -346,7 +382,7 @@ button:focus-visible{outline:3px solid var(--deep); outline-offset:3px}
 const PERSONAL = {
   herName: "Menu",
   hisName: "Visura",
-  songFile: "assets/music/sinhala-love-song.mp3",
+  songFile: "assets/music/sobana.mp3", // Sobana (සොබනා) — Ridma Weerawardena (add your licensed file here)
   initialVolume: 0.35,
   // 💌 Love letter sections (6+). Edit freely — one reveal per NEXT tap.
   letterSections: [
@@ -366,8 +402,9 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- tiny utils ---------- */
 const wait = ms => new Promise(r => setTimeout(r, ms));
+const SCREENS = $$('.screen'); // cached once — was re-queried on every transition
 function showScreen(id){
-  $$('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+  SCREENS.forEach(s => s.classList.toggle('active', s.id === id));
   window.scrollTo({top:0, behavior: reducedMotion ? 'auto' : 'smooth'});
 }
 
@@ -442,18 +479,18 @@ document.addEventListener('click', e=>{ if(e.target.closest('button') && !e.targ
 /* ---------- floating background hearts ---------- */
 const bg = $('#bgHearts');
 function spawnBgHeart(){
-  if(reducedMotion || document.hidden || bg.childElementCount>=6) return; // perf: cap + pause off-screen
+  if(reducedMotion || document.hidden || bg.childElementCount>=4) return; // perf: cap + pause off-screen
   const h=document.createElement('span'); h.className='bg-heart';
   h.textContent=['💗','💖','💕','✨','🌸'][Math.floor(Math.random()*5)];
   h.style.left=(Math.random()*96)+'vw'; h.style.setProperty('--s',(14+Math.random()*22)+'px');
   h.style.fontSize='var(--s)'; h.style.animationDuration=(7+Math.random()*5)+'s';
   bg.appendChild(h); setTimeout(()=>h.remove(), 13000);
 }
-for(let i=0;i<4;i++) setTimeout(spawnBgHeart, i*900);
-let bgHeartTimer=setInterval(spawnBgHeart, 5200); // perf: was 2600ms — half the DOM churn
+for(let i=0;i<3;i++) setTimeout(spawnBgHeart, i*1100);
+let bgHeartTimer=setInterval(spawnBgHeart, 7000); // perf: sparse hearts, less DOM/compositor churn
 document.addEventListener('visibilitychange', ()=>{
   if(document.hidden){ clearInterval(bgHeartTimer); bgHeartTimer=null; }
-  else if(!bgHeartTimer){ bgHeartTimer=setInterval(spawnBgHeart, 5200); spawnBgHeart(); }
+  else if(!bgHeartTimer){ bgHeartTimer=setInterval(spawnBgHeart, 7000); spawnBgHeart(); }
 });
 
 /* ---------- heart burst + confetti (canvas) ---------- */
@@ -544,9 +581,10 @@ noBtn.addEventListener('click', ()=>{
   }
 });
 yesBtn.addEventListener('click', e=>{
-  const r=e.currentTarget.getBoundingClientRect();
-  burstHearts(r.left+r.width/2, r.top+r.height/2, 26); launchConfetti(90); jingle();
-  showScreen('s-correct');
+  const r=e.currentTarget.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+  showScreen('s-correct'); jingle();
+  /* perf: paint the screen change FIRST, celebrate next frame — keeps tap response instant */
+  requestAnimationFrame(()=>{ burstHearts(cx, cy, 18); launchConfetti(70); });
 });
 $('#toVerifyBtn').addEventListener('click', async ()=>{
   showScreen('s-verify'); runVerification();
@@ -610,35 +648,64 @@ const QUIZ=[
      placeholder:"A date idea? A plan? A dream? Type anything… ✨",
      fb:"Idea received, universe notified. 🌌 "+HIM+" has read this (if you send it!) and is smiling."}
 ];
+/* HOW WELL DO YOU KNOW VISURA? — separate factual quiz. Correct answers are fixed facts (edit in PERSONAL-style block below if ever needed). */
+const KNOW_QUIZ=[
+  {q:"What's "+HIM+"'s favourite colour?", art:"🖤", artClass:"black", correct:"Black", options:["Pink","Blue","Black","Green"]},
+  {q:"What's "+HIM+"'s dream car?", art:"🏎️", correct:"Koenigsegg", options:["Ferrari","Koenigsegg","Toyota Corolla","Lamborghini"]},
+  {q:"What's "+HIM+"'s dream bike?", art:"🏍️", correct:"Kawasaki Ninja H2R", options:["Vespa 🛵","Bicycle 🚲","Royal Enfield","Kawasaki Ninja H2R"]},
+  {q:"What's "+HIM+"'s favourite food?", art:"🍽️❤️", correct:HER+" ❤️", options:["Pizza 🍕","Biryani 🍛",HER+" ❤️","Chocolate 🍫"]},
+  {q:"What's "+HIM+"'s favourite hobby?", art:"😂", correct:"Irritating "+HER+" 😂", options:["Gaming 🎮","Reading 📚","Irritating "+HER+" 😂","Sleeping 😴"]}
+];
 /* answers live ONLY in this session, keyed by question — nothing leaves the phone without her OK */
-const ANSWERS = {};   // { [questionIndex]: { q, a } }
+const ANSWERS = {};      // relationship quiz { [idx]: { q, a } }
+const KNOW_ANSWERS = {}; // know-Visura quiz    { [idx]: { q, a, correct } }
 function saveAnswer(idx, ans){ ANSWERS[idx] = { q: QUIZ[idx].q, a: (ans||"").trim() }; }
+function knowScore(){ return KNOW_QUIZ.reduce((n,item,i)=> n + (KNOW_ANSWERS[i] && KNOW_ANSWERS[i].a===item.correct ? 1 : 0), 0); }
 function buildSummaryText(){
-  const lines=["💗 OPERATION ANNOY HER — "+HER.toUpperCase()+"'S ANSWERS 💗","From: "+HER+"  •  For: "+HIM,""];
+  const lines=["💗 OPERATION ANNOY HER — "+HER.toUpperCase()+"'S ANSWERS 💗","From: "+HER+"  •  For: "+HIM,"",
+    "—— 💕 RELATIONSHIP QUIZ ——"];
   QUIZ.forEach((item,i)=>{
     const rec=ANSWERS[i];
     lines.push((i+1)+". "+item.q);
     lines.push("→ "+(rec && rec.a ? rec.a : "(left blank 💌)"));
     lines.push("");
   });
-  lines.push("Love score: 100% 💗");
+  lines.push("Relationship quiz: "+Object.keys(ANSWERS).length+"/"+QUIZ.length+" answered • Love score: 100% 💗","",
+    "—— 🔍 HOW WELL DOES "+HER.toUpperCase()+" KNOW "+HIM.toUpperCase()+"? ——");
+  if(Object.keys(KNOW_ANSWERS).length===0){
+    lines.push("(not taken yet 💌)","");
+  } else {
+    KNOW_QUIZ.forEach((item,i)=>{
+      const rec=KNOW_ANSWERS[i];
+      lines.push((i+1)+". "+item.q);
+      lines.push("→ "+HER+" said: "+(rec ? rec.a : "(not answered)"));
+      lines.push("✓ Correct answer: "+item.correct+(rec && rec.a===item.correct ? " — she got it! 😭❤️" : ""));
+      lines.push("");
+    });
+  }
+  lines.push(HIM+" quiz score: "+knowScore()+"/"+KNOW_QUIZ.length+" 🏆","");
   lines.push("Completion message: "+HER+" officially survived Operation Annoy Her! 😂❤️");
-  lines.push("Sent with love, straight from her phone — no secrets, she pressed the button herself. 💌");
+  lines.push(HER+" knows "+HIM+" inside out — sent with love, straight from her phone. No secrets: she pressed the button herself. 💌");
   return lines.join("\n");
+}
+function summaryItem(qText, aText){
+  const d=document.createElement('div'); d.className='summary-item';
+  const q=document.createElement('div'); q.className='summary-q'; q.textContent=qText;
+  const a=document.createElement('div'); a.className='summary-a'; a.textContent=aText;
+  d.append(q,a); return d;
 }
 function renderSummary(){
   const list=$('#summaryList'); list.innerHTML='';
-  QUIZ.forEach((item,i)=>{
-    const rec=ANSWERS[i], d=document.createElement('div'); d.className='summary-item';
-    const q=document.createElement('div'); q.className='summary-q'; q.textContent=(i+1)+'. '+item.q;
-    const a=document.createElement('div'); a.className='summary-a'; a.textContent=rec && rec.a ? rec.a : '(left blank 💌)';
-    d.append(q,a); list.appendChild(d);
-  });
-  $('#summaryMeta').textContent='By '+HER+', for '+HIM+' — answers stay on this phone until you press SEND. 💗';
+  QUIZ.forEach((item,i)=>{ const rec=ANSWERS[i]; list.appendChild(summaryItem((i+1)+'. '+item.q, rec && rec.a ? rec.a : '(left blank 💌)')); });
+  const taken = Object.keys(KNOW_ANSWERS).length>0;
+  list.appendChild(summaryItem('🔍 How well does '+HER+' know '+HIM+'?', taken ? ('Score: '+knowScore()+'/'+KNOW_QUIZ.length+' 🏆') : '(not taken yet 💌)'));
+  if(taken) KNOW_QUIZ.forEach((item,i)=>{ const rec=KNOW_ANSWERS[i];
+    list.appendChild(summaryItem((i+1)+'. '+item.q, (rec?rec.a:'(not answered)')+'  ✓ '+item.correct)); });
+  $('#summaryMeta').textContent='By '+HER+', for '+HIM+' — both quizzes. Answers stay on this phone until you press SEND. 💗';
 }
 let summaryReturn='s-quiz-done';
 function openSummary(from){
-  summaryReturn = from==='s-final' ? 's-final' : 's-quiz-done';
+  summaryReturn = ['s-final','s-kquiz-done','s-quiz-done'].includes(from) ? from : 's-quiz-done';
   renderSummary(); showScreen('s-summary');
 }
 async function copySummary(statusEl){
@@ -722,8 +789,8 @@ function advanceQuiz(){
 }
 /* next-button behaviour is assigned per-question in renderQuestion() (single handler, no double-fire) */
 /* summary + sharing buttons (all screens) */
-['#sendAnswersBtn','#sendAnswersBtn2','#finalSendBtn'].forEach(id=>{ const el=$(id); if(el) el.addEventListener('click', openShareDialog); });
-['#viewAnswersBtn','#finalViewBtn'].forEach(id=>{ const el=$(id); if(el) el.addEventListener('click', ()=>openSummary(el.id==='finalViewBtn'?'s-final':'s-quiz-done')); });
+['#sendAnswersBtn','#sendAnswersBtn2','#finalSendBtn','#kqSendBtn'].forEach(id=>{ const el=$(id); if(el) el.addEventListener('click', openShareDialog); });
+[['#viewAnswersBtn','s-quiz-done'],['#finalViewBtn','s-final'],['#kqViewBtn','s-kquiz-done']].forEach(([id,ret])=>{ const el=$(id); if(el) el.addEventListener('click', ()=>openSummary(ret)); });
 $('#copyAnswersBtn').addEventListener('click', ()=>copySummary($('#summaryStatus')));
 $('#summaryBackBtn').addEventListener('click', ()=>showScreen(summaryReturn));
 $('#shareCancelBtn').addEventListener('click', closeShareDialog);
@@ -768,12 +835,64 @@ $('#letterSkipBtn').addEventListener('click', ()=>{
   while(letterIdx<LETTER.length) revealLine();
 });
 $('#toLetterBtn').addEventListener('click', ()=>{ resetLetter(); showScreen('s-letter'); });
+$('#kqToLetterBtn').addEventListener('click', ()=>{ resetLetter(); showScreen('s-letter'); });
+
+/* ---------- HOW WELL DO YOU KNOW VISURA? ---------- */
+let kqi=0, kqShuffled=[];
+function shuffledOptions(item){
+  const arr=item.options.slice(); // Fisher-Yates, correct answer lands anywhere
+  for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=arr[i]; arr[i]=arr[j]; arr[j]=t; }
+  return arr;
+}
+function resetKQuiz(){
+  kqi=0; Object.keys(KNOW_ANSWERS).forEach(k=>delete KNOW_ANSWERS[k]);
+  kqShuffled=KNOW_QUIZ.map(shuffledOptions); renderKQuestion();
+}
+function kqProgress(pct){ $('#kqBar').style.width=pct+'%'; $('#kqProgress').setAttribute('aria-valuenow', pct); }
+function renderKQuestion(){
+  const item=KNOW_QUIZ[kqi], wrap=$('#kqOptions');
+  $('#kqProgressLabel').textContent='Question '+(kqi+1)+' of '+KNOW_QUIZ.length+' — for '+HER+' 💗';
+  kqProgress(Math.round(kqi/KNOW_QUIZ.length*100));
+  const art=$('#kqArt'); art.textContent=item.art; art.classList.toggle('black', !!item.artClass);
+  $('#kqQuestion').textContent=item.q;
+  $('#kqFeedback').textContent=''; $('#kqNextBtn').hidden=true; $('#kqNextBtn').onclick=null;
+  wrap.innerHTML='';
+  kqShuffled[kqi].forEach((opt,i)=>{
+    const b=document.createElement('button'); b.type='button'; b.className='option-btn'; b.textContent=(i+1)+'. '+opt;
+    b.addEventListener('click', ()=>{
+      $$('#kqOptions .option-btn').forEach(x=>x.disabled=true);
+      b.classList.add('selected'); pop();
+      KNOW_ANSWERS[kqi]={ q:item.q, a:opt, correct:item.correct };
+      const right = opt===item.correct;
+      $('#kqFeedback').textContent = right ? "HOW DO YOU KNOW HIM SO WELL? 😭❤️"
+        : HER.toUpperCase()+"!! YOU NEED TO STUDY YOUR BOYFRIEND MORE 😂";
+      if(right) tone(1047,0,.18,'triangle',.12);
+      kqProgress(Math.round((kqi+1)/KNOW_QUIZ.length*100));
+      $('#kqNextBtn').hidden=false; $('#kqNextBtn').onclick=advanceKQuiz;
+      $('#kqNextBtn').textContent = kqi===KNOW_QUIZ.length-1 ? 'SEE RESULTS 🔍' : 'NEXT ➡️';
+    });
+    wrap.appendChild(b);
+  });
+}
+function advanceKQuiz(){
+  if(kqi<KNOW_QUIZ.length-1){ kqi++; renderKQuestion(); return; }
+  const score=knowScore();
+  $('#kqDoneTitle').textContent='YOU KNOW '+HIM.toUpperCase()+' '+score+'/'+KNOW_QUIZ.length+'!';
+  $('#kqVerdict').textContent = score===5 ? "Perfect score, "+HER+". "+HIM+" is officially known by heart. 😭❤️"
+    : score>=3 ? "Strong detective work, "+HER+". "+HIM+" is blushing. 🥹"
+    : "Official homework assigned: study your boyfriend, "+HER+"! 😂💗";
+  const rev=$('#kqReview'); rev.innerHTML='';
+  KNOW_QUIZ.forEach((item,i)=>{ const rec=KNOW_ANSWERS[i];
+    rev.appendChild(summaryItem((i+1)+'. '+item.q, (rec?rec.a:'(no answer)')+'  ✓ '+item.correct)); });
+  jingle(); launchConfetti(60); showScreen('s-kquiz-done');
+}
+$('#toKQuizBtn').addEventListener('click', ()=>{ resetKQuiz(); showScreen('s-kquiz'); });
 
 /* ---------- screen 6: final ---------- */
 function goFinal(){
-  showScreen('s-final'); launchConfetti(160); jingle();
-  burstHearts(innerWidth/2, innerHeight*0.35, 30);
-  if(!reducedMotion) setTimeout(()=>launchConfetti(90),700);
+  showScreen('s-final'); jingle();
+  requestAnimationFrame(()=>{ launchConfetti(110); burstHearts(innerWidth/2, innerHeight*0.35, 22); });
+  if(!reducedMotion) setTimeout(()=>launchConfetti(60),700);
 }
 $('#confettiBtn').addEventListener('click', ()=>launchConfetti(130));
 $('#againBtn').addEventListener('click', restartAll);
@@ -783,11 +902,11 @@ function restartAll(){
   noAttempts=0; noStopped=false; tease.textContent='';
   noBtn.classList.add('initial'); noBtn.style.left=''; noBtn.style.top=''; noBtn.style.transform='';
   noBtn.textContent='NO 🙄'; yesBtn.style.transform='';
-  verifying=false; resetQuiz(); resetLetter();
+  verifying=false; resetQuiz(); resetKQuiz(); resetLetter();
   showScreen('s-welcome');
 }
 /* init */
-resetQuiz(); resetLetter();
+resetQuiz(); resetKQuiz(); resetLetter();
 </script>
 </body>
 </html>
