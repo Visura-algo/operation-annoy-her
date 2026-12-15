@@ -1,17 +1,33 @@
-# OPERATION ANNOY HER 8.0 — The Final Experience ❤️ for Menu, from Visura
+# OPERATION ANNOY HER 9.0 — The Ultimate Smile Mission 😂❤️ for Menu, from Visura
 
 A personalized interactive prank/love site (single `index.html`, vanilla JS, no backend).
 
 Live: https://visura-algo.github.io/operation-annoy-her/
 
-## Screens
-Midnight rose-gold cinematic redesign with a bottom navigation bar
-(Home · Our Little Questions · Choose Our Story · A Letter for You ·
-The Little Us Generator · Little Surprises).
+## Screens (9.0)
+Midnight-navy cinematic scrapbook: warm ivory, muted lavender and rose-gold,
+with a bottom navigation bar (Home · Our Little Questions · Choose Our Story ·
+A Letter for You · The Little Us Generator · Little Surprises) plus a
+**Chaos Hub** reached from the welcome screen where every 9.0 experience lives.
 
-1. **HEY MENU.** — cinematic welcome with two entries:
-   **GOOD MORNING, MANIKA ☀️** (animated sunrise greeting, skip/replay)
-   and **ENTER OUR LITTLE WORLD ❤️** (loading screen → the YES/NO question).
+1. **HEY MENU. ❤️** — "You weren't supposed to find this much nonsense in one
+   website." Two entries: **GOOD MORNING, MANIKA ☀️** (animated sunrise greeting —
+   skip / replay / read immediately / reduced-motion aware) and
+   **ENTER THE CHAOS 😂** (loading screen → the Chaos Hub), plus an animated
+   warning announcement. "Manika" appears only in that greeting; it's **Menu** everywhere else.
+2. **The Angry Girlfriend Experience 😭** — "Visura has entered emergency boyfriend
+   mode" → a 12-question Damage Control quiz (one per screen, progress, back/next,
+   funny reactions, answer review, session-only, leave anytime).
+3. **The Boyfriend Courtroom ⚖️** — *The People vs. Visura*: four charges, Menu as
+   judge, four verdicts, replayable. Sentence: making Menu smile. Purely fictional.
+4. **The Apology Generator 😂** — funny apologies on tap, plus a serious, editable
+   apology that is never turned into a joke.
+5. **The NO Button Prank** — "Do you want Visura to stop being annoying?" YES stays
+   put; NO dodges (mercy rule after a few tries, reduced-motion alternative, never traps).
+6. **The Random Chaos Machine 🎲** — "WHAT'S NEXT? 😂" endless non-repeating nonsense.
+7. **Two Truths and a Wish 🤔** — two fictional possibilities + one real wish; guess the wish.
+8. **A Message From Future Us 🌌** — 1 month / 6 months / 1 year timeline with editable,
+   hopeful (never predictive) messages.
 2. **MENU, DO YOU LOVE ME?** — YES works; NO dodges (mouse + touch, always on-screen, mercy rule).
 3. **Girlfriend Authentication** — fake scan incl. “Scanning Menu's boyfriend tolerance…”.
 4. **THE LITTLE THINGS ABOUT US ❤️ (24 questions)** — Section A Everyday Connection (8),
@@ -20,23 +36,38 @@ The Little Us Generator · Little Surprises).
 5. **Answer summary + sharing** — “SEND MY ANSWERS TO VISURA 💌” opens a confirmation dialog
    explaining nothing is sent yet; summary includes the 24 answers (+ story choices if played).
    Native share / WhatsApp / copy-to-clipboard. Cancel = nothing happens. No tracking, no accounts.
-   (The old “How Well Do You Know Visura?” quiz was removed in 8.0.)
+   Each of the three 8-question quizzes (Everyday Connection / Little Relationship Moments /
+   Imagine Us) can also be started separately from the Chaos Hub.
 6. **Choose Our Story** — branching texting/calls/date-planning story with multiple endings.
-7. **The Little Us Generator** — random little-moment ideas (texting/calls/meeting/challenges)
-   with favourites. **The Little Time Capsule** 🤫 — four “open when…” envelopes
+7. **The Little Us Generator** — activity ideas across Texting · Phone calls · Funny challenges ·
+   Affordable dates · Next-meeting ideas · Small surprises, each with a why-it's-fun note and
+   save-to-favourites. Realistic for two 17-year-olds who don't live together.
+   **The Little Time Capsule** 🤫 — four “open when…” envelopes
    (messages editable via `PERSONAL.capsuleMessages` in `index.html`).
-6. **Secret Surprise Corner** (from the finale) — Infinite Love Button with a love meter,
+8. **Secret Surprise Corner** — Infinite Love Button with a love meter,
    The Potato Question 🥔, a Secret Boyfriend Scan, the Official Menu Certificate
-   (Professional Visura Annoyer ❤️ — shareable/printable), and a hidden **Good Morning, Manika ❤️**
-   animated sunrise greeting (replay + skip; that screen uses “Manika” exactly, Menu elsewhere).
+   (Professional Visura Annoyer ❤️ — shareable/printable), and the
+   **Good Morning, Manika ❤️** animated sunrise greeting.
    Plus occasional cute boyfriend notifications (dismissible, never while typing/reading)
    and several hidden easter eggs.
-7. **Love letter** — animated envelope, 7 sections from Visura to Menu.
-7. **YOU SURVIVED OPERATION ANNOY HER!** — confetti, view/send answers, play again.
+9. **Love letter** — animated envelope, editable sections from Visura to Menu.
+10. **ONE LAST THING, MENU. ❤️** — the 9.0 finale (feelings-first message) with an
+    “OKAY, ONE LAST SURPRISE 😂” heart shower + random cute message, replayable.
+    Forgiveness is never required to reach the ending.
 
 ## ✏️ Personalize it
 All names/text live in the `PERSONAL` constant at the top of the `<script>` in `index.html`
-(`herName`, `hisName`, `letterSections`, song file, initial volume).
+(`herName`, `hisName`, `letterSections`, `capsuleMessages`, `futureMessages`,
+`seriousApology`, song file, initial volume). The 9.0 content also lives in clearly
+labelled JS constants (`ANGRY_Q`, `APOLOGIES`, `CHAOS`, `TWO_TRUTHS`) — edit and replay freely.
+
+## 🧪 Tests
+```
+python -m unittest discover -s tests -v
+```
+Static acceptance tests: quiz counts (12 + 8 + 8 + 8), exact Good Morning message,
+single-song/Adariyee checks, no leftover references to the old song or old quiz,
+and presence of every 9.0 section.
 
 ## 🎶 The song
 One song since 7.0 — **Adariyee** (artist Cozzy, per the file's own metadata):
