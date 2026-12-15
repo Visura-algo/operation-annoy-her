@@ -106,6 +106,11 @@ class TestOperationAnnoyHer9(unittest.TestCase):
                     'cat:"Affordable dates"', 'cat:"Next-meeting ideas"', 'cat:"Small surprises"']:
             self.assertIn(cat, HTML, cat)
 
+    def test_10_remix_design(self):
+        self.assertIn("10.0 THE REMIX", HTML)
+        self.assertIn("risograph zine", HTML)  # 10.0 design layer marker
+        self.assertIn("Archivo+Black", HTML)
+
     def test_reduced_motion_respected(self):
         self.assertIn("prefers-reduced-motion", HTML)
         self.assertIn("reducedMotion", HTML)

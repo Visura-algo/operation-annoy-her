@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#070d24">
-<meta name="description" content="OPERATION ANNOY HER 💗 — a cute, funny interactive surprise">
-<title>OPERATION ANNOY HER 9.0 😂❤️ — The Ultimate Smile Mission</title>
+<meta name="theme-color" content="#fff3d6">
+<meta name="description" content="OPERATION ANNOY HER 10.0 — THE REMIX 😂❤️ a loud little zine of nonsense for Menu">
+<title>OPERATION ANNOY HER 10.0 😂❤️ — THE REMIX</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💗</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- perf: fonts load non-blocking (no render-block), swap in when ready; system-font fallback paints first -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&family=Dancing+Script:wght@700&family=Playfair+Display:wght@600;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=Caveat:wght@700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&family=Dancing+Script:wght@700&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{ /* 7.0 identity: warm dawn rose + cream */
@@ -344,6 +344,190 @@ body{background:
 .verdict-row{display:flex; flex-direction:column; gap:12px; margin-top:18px; width:100%}
 .sentence{font-family:'Playfair Display',serif; font-size:clamp(24px,7vw,34px); color:#f3c892; margin-top:16px; animation:screenIn .6s ease both}
 @media (prefers-reduced-motion: reduce){ .announce span{animation:none; white-space:normal} .gavel{animation:none} }
+
+/* ============================================================
+   10.0 THE REMIX — risograph zine / neo-brutalist redesign.
+   Cream newsprint, black ink, hard shadows, sticker rotations,
+   per-screen accent paper. Overrides every 8.0/9.0 rule above.
+   ============================================================ */
+:root{
+  --ink:#16130e; --paper:#fff8ea; --yellow:#ffc700; --red:#ff4b2e;
+  --blue:#2e9bff; --pink:#ff6fa5; --lav:#c9a7ff; --green:#37d67a;
+}
+body{
+  font-family:'Space Grotesk',system-ui,sans-serif; color:var(--ink);
+  background-color:#fff3d6;
+  background-image:radial-gradient(rgba(22,19,14,.16) 1.6px, transparent 1.7px);
+  background-size:22px 22px;
+}
+/* every screen gets its own paper colour */
+body:has(#s-angry.active),body:has(#s-angry-quiz.active),body:has(#s-angry-review.active){background-color:#ffd23f}
+body:has(#s-court.active){background-color:#ffe3b3}
+body:has(#s-apology.active){background-color:#ffc2d9}
+body:has(#s-chaos.active){background-color:#a8d8ff}
+body:has(#s-twotruths.active){background-color:#dcc6ff}
+body:has(#s-noprunk.active){background-color:#ffb59e}
+body:has(#s-future.active){background-color:#221d33; background-image:radial-gradient(rgba(255,255,255,.75) 1.6px, transparent 1.7px)}
+body:has(#s-final.active){background-color:#ff4b2e}
+body:has(#s-hub.active){background-color:#fff3d6}
+body:has(#s-letter.active){background-color:#d9f2e3}
+body:has(#s-surprise.active),body:has(#s-certificate.active){background-color:#ffe9f4}
+body:has(#s-morning.active){background-color:#ffd9a0}
+body:has(#s-generator.active){background-color:#c9f5da}
+body:has(#s-capsule.active){background-color:#e3dcff}
+
+h1,h2,h3,.display,.title,.gen-act,.cert-title,.cert-name,.chaos-text,.sentence,.gm-title{
+  font-family:'Archivo Black','Arial Black',sans-serif; letter-spacing:.2px;
+}
+.title{color:var(--ink); text-transform:uppercase; text-shadow:5px 5px 0 var(--yellow)}
+.subtitle{color:#3d3627; font-family:'Space Grotesk',sans-serif}
+.script{font-family:'Caveat',cursive; color:var(--red); font-size:clamp(26px,7vw,32px)}
+.hint,.footer-note,.progress-label,.meter-label{color:#5c5340}
+.tease,.quiz-feedback{color:var(--ink)}
+
+/* paper cards with ink borders + hard shadows (no more glass) */
+.card,.panel,.share-box,.gen-result,.capsule-msg{
+  background:var(--paper); color:var(--ink);
+  border:3px solid var(--ink); border-radius:10px;
+  box-shadow:10px 10px 0 var(--ink);
+}
+.card::before,.panel::before{content:none}
+.card{overflow:visible}
+.letter-paper,.summary-item,.check-item,.fav-item,.gen-result{
+  background:#fff; border:3px solid var(--ink); border-radius:8px; box-shadow:5px 5px 0 var(--ink); color:var(--ink);
+}
+.summary-q{color:#8a5a00}
+.summary-a{color:var(--ink)}
+.check-item.done{background:#ffe9a8}
+.check-item{opacity:.55}
+.check-item.active,.check-item.done{opacity:1}
+
+/* buttons: chunky stickers you can almost hear */
+.btn{border:3px solid var(--ink); border-radius:10px; box-shadow:5px 5px 0 var(--ink);
+  font-family:'Archivo Black','Arial Black',sans-serif; text-transform:uppercase; letter-spacing:.4px; color:var(--ink)}
+.btn:active{transform:translate(3px,3px); box-shadow:2px 2px 0 var(--ink)}
+.btn-primary{background:var(--yellow); color:var(--ink)}
+.btn-primary:hover{background:#ffd23f; transform:translate(-1px,-1px); box-shadow:6px 6px 0 var(--ink)}
+.btn-yes{background:var(--red); color:#fff}
+.btn-no{background:#fff; color:var(--ink)}
+.btn-small{background:#fff; color:var(--ink); box-shadow:3px 3px 0 var(--ink)}
+.btn-whatsapp{background:var(--green); color:var(--ink)}
+.toggle-btn{background:var(--ink); color:var(--yellow); border:3px solid var(--ink); border-radius:8px; box-shadow:3px 3px 0 rgba(22,19,14,.55)}
+.toggle-btn[aria-pressed="true"]{background:var(--yellow); color:var(--ink)}
+
+/* options: index-card choices, black ink when picked */
+.option-btn{background:#fff; color:var(--ink); border:3px solid var(--ink); border-radius:8px; box-shadow:4px 4px 0 var(--ink); font-weight:700}
+.option-btn:hover{transform:translate(-1px,-1px); box-shadow:5px 5px 0 var(--ink); border-color:var(--ink)}
+.option-btn:active{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink)}
+.option-btn.selected{background:var(--ink); color:var(--yellow); border-color:var(--ink)}
+.text-answer{background:#fff; color:var(--ink); border:3px solid var(--ink); border-radius:8px; box-shadow:4px 4px 0 var(--ink)}
+.text-answer::placeholder{color:#9a8f76}
+
+/* quiz feedback becomes a speech-bubble sticker */
+.quiz-feedback{background:var(--ink); color:var(--yellow); border-radius:12px; padding:12px 16px; margin-top:18px; transform:rotate(-.6deg)}
+.quiz-feedback:empty{display:none}
+
+/* progress: barber-pole hazard bar */
+.progress{height:20px; background:#fff; border:3px solid var(--ink); border-radius:99px}
+.progress-bar{background:repeating-linear-gradient(45deg,var(--red) 0 14px,var(--yellow) 14px 28px); border-radius:99px}
+.meter{height:22px; background:#fff; border:3px solid var(--ink)}
+.meter-bar{background:repeating-linear-gradient(45deg,var(--pink) 0 12px,var(--red) 12px 24px)}
+
+/* welcome hero stickers */
+.sticker{display:inline-block; background:var(--red); color:#fff; border:3px solid var(--ink); border-radius:8px;
+  box-shadow:4px 4px 0 var(--ink); padding:6px 14px; font-family:'Archivo Black',sans-serif; font-size:12px;
+  text-transform:uppercase; letter-spacing:1px; transform:rotate(-4deg)}
+.sticker.blue{background:var(--blue); transform:rotate(3deg)}
+.sticker.green{background:var(--green); color:var(--ink); transform:rotate(-2deg)}
+.sticker-row{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:16px 0 4px}
+.announce{background:var(--ink); border:3px solid var(--ink); border-radius:8px; transform:rotate(-1.2deg); box-shadow:5px 5px 0 var(--red)}
+.announce span{color:var(--yellow); font-family:'Archivo Black',sans-serif; font-size:12px; letter-spacing:.6px; padding-left:100%}
+@keyframes tick{to{transform:translateX(-100%)}}
+#welcomeTitle{font-size:clamp(44px,13vw,72px); line-height:.98; text-shadow:6px 6px 0 var(--red)}
+.big-emoji{filter:drop-shadow(4px 4px 0 rgba(22,19,14,.85))}
+
+/* hub: sticker collage tiles */
+.hub-tile{background:#fff; color:var(--ink); border:3px solid var(--ink); border-radius:12px;
+  box-shadow:6px 6px 0 var(--ink); font-family:'Archivo Black',sans-serif; font-size:13px; text-transform:uppercase}
+.hub-tile:nth-child(4n+1){background:var(--yellow); transform:rotate(-1.6deg)}
+.hub-tile:nth-child(4n+2){background:#fff; transform:rotate(1.2deg)}
+.hub-tile:nth-child(4n+3){background:var(--pink); color:#fff; transform:rotate(-.8deg)}
+.hub-tile:nth-child(4n){background:var(--blue); color:#fff; transform:rotate(1.8deg)}
+.hub-tile:active{transform:scale(.96) rotate(0)}
+
+/* courtroom poster + apology paper + chaos slot */
+.sentence{background:var(--red); color:#fff; border:3px solid var(--ink); border-radius:10px;
+  box-shadow:6px 6px 0 var(--ink); padding:18px 14px; transform:rotate(-1deg); text-transform:uppercase}
+.chaos-text{background:var(--yellow); color:var(--ink); border:3px solid var(--ink); border-radius:10px;
+  box-shadow:6px 6px 0 var(--ink); padding:20px 16px; transform:rotate(-1deg); text-transform:uppercase; font-size:clamp(19px,5.6vw,26px)}
+#apologyText{background:#fff; transform:rotate(1deg)}
+.gavel{filter:drop-shadow(4px 4px 0 rgba(22,19,14,.8))}
+#prankArena{border:3px dashed var(--ink); border-radius:12px; background:rgba(255,255,255,.55)}
+
+/* future timeline: ink line, popsicle dots */
+.timeline::before{background:var(--ink); height:4px}
+.tl-dot{color:var(--ink)}
+.tl-dot .dot{background:#fff; border:3px solid var(--ink); box-shadow:3px 3px 0 var(--ink); color:var(--ink)}
+.tl-dot.active .dot{background:var(--yellow)}
+body:has(#s-future.active) .tl-dot{color:#fff}
+
+/* generator + capsule stickers */
+.gen-cat{background:var(--yellow); border:3px solid var(--ink); box-shadow:3px 3px 0 var(--ink); color:var(--ink)}
+.gen-act{color:var(--ink)}
+.gen-why{color:#4c4433}
+.capsule-env{background:#fff; color:var(--ink); border:3px solid var(--ink); box-shadow:5px 5px 0 var(--ink); border-radius:12px}
+.capsule-env:nth-child(1){background:var(--pink); color:#fff}
+.capsule-env:nth-child(2){background:var(--yellow)}
+.capsule-env:nth-child(3){background:var(--blue); color:#fff}
+.capsule-env:nth-child(4){background:var(--lav)}
+.capsule-env:nth-child(odd){transform:rotate(-1.4deg)}
+.capsule-env:nth-child(even){transform:rotate(1.2deg)}
+.capsule-msg p{font-family:'Caveat',cursive; color:var(--ink)}
+
+/* letter: notebook page */
+.letter-paper{background:repeating-linear-gradient(#fffdf5 0 30px,#ffe9a8 30px 32px); border:3px solid var(--ink)}
+.letter-line{font-family:'Caveat',cursive; color:#7a1f00; font-size:clamp(24px,6.4vw,29px)}
+.letter-line.sweet{font-family:'Caveat',cursive}
+.env-back{background:var(--red)} .env-flap{background:var(--yellow)} .env-front{background:linear-gradient(200deg,transparent 49%,var(--ink) 50%,transparent 51%),linear-gradient(160deg,transparent 49%,var(--ink) 50%,transparent 51%)}
+.env-letter{background:#fff; color:var(--red); border:3px solid var(--ink); font-family:'Caveat',cursive}
+
+/* certificate & scan */
+.cert{background:#fff; border:4px solid var(--ink); outline:none; box-shadow:10px 10px 0 var(--ink); color:var(--ink); border-radius:10px}
+.cert-title{color:var(--red); text-shadow:3px 3px 0 var(--yellow)}
+.cert-name{color:var(--ink)}
+.scan-box{background:#fff; border:4px solid var(--ink); box-shadow:6px 6px 0 var(--ink)}
+.scan-line{background:var(--red); box-shadow:none}
+#verifyStatus,.scan-status{color:var(--red)}
+
+/* morning: keep the sky, change the voice */
+.gm-title{font-family:'Archivo Black',sans-serif; text-transform:uppercase; text-shadow:4px 4px 0 var(--red)!important}
+.gm-msg p{background:#fff; border:3px solid var(--ink); box-shadow:4px 4px 0 var(--ink); color:var(--ink); border-radius:10px}
+.gm-sign{font-family:'Caveat',cursive!important; color:var(--red)!important}
+
+/* fixed chrome: black bar nav, ink player */
+#bottomNav{background:var(--ink); border:3px solid var(--ink); border-radius:14px; box-shadow:6px 6px 0 rgba(22,19,14,.45)}
+.nav-btn{color:#fff3d6; font-family:'Archivo Black',sans-serif; text-transform:uppercase; font-size:9.5px}
+.nav-btn.active{background:var(--yellow); color:var(--ink); border-radius:8px}
+#musicPlayer{background:var(--ink); border:3px solid var(--ink); box-shadow:5px 5px 0 var(--red)}
+#playSongBtn{background:var(--yellow); color:var(--ink); border:3px solid var(--yellow)}
+#songTitle{color:var(--yellow)} #songPrompt{color:#fff3d6}
+.eq span{background:var(--yellow)}
+#volSlider{accent-color:var(--yellow)}
+#toast{background:#fff; border:3px solid var(--ink); box-shadow:5px 5px 0 var(--ink); border-radius:10px}
+#toastMsg{color:var(--ink)} #toastClose{background:var(--yellow); color:var(--ink)}
+#loadingScreen{background:var(--yellow); background-image:radial-gradient(rgba(22,19,14,.18) 1.6px, transparent 1.7px); background-size:22px 22px}
+#loadBar{background:repeating-linear-gradient(45deg,var(--red) 0 12px,var(--ink) 12px 24px)}
+#loadMsg{color:var(--ink); font-family:'Archivo Black',sans-serif; text-transform:uppercase}
+#enterOverlay{background:var(--pink); background-image:radial-gradient(rgba(255,255,255,.5) 1.6px, transparent 1.7px); background-size:22px 22px}
+#enterOverlay .title{text-shadow:5px 5px 0 #fff}
+#enterOverlay .tap-cta{color:var(--ink)}
+.sparkle,.secret-heart{filter:drop-shadow(2px 2px 0 var(--ink))}
+
+/* motion: snappy slide-in instead of floaty fade */
+.screen.active{animation:screenIn10 .38s cubic-bezier(.22,1.4,.36,1) both}
+@keyframes screenIn10{from{opacity:0; transform:translateY(-18px) scale(.98) rotate(.5deg)}to{opacity:1; transform:none}}
+.gen-result,.capsule-msg{animation:screenIn10 .35s cubic-bezier(.22,1.4,.36,1) both}
+@media (prefers-reduced-motion: reduce){ .screen.active,.gen-result,.capsule-msg{animation:none} }
 </style>
 </head>
 <body>
@@ -372,12 +556,12 @@ body{background:
 
 <!-- 8.0 bottom navigation -->
 <nav id="bottomNav" aria-label="Main navigation">
-  <button class="nav-btn active" type="button" data-nav="home"><span class="nav-ico" aria-hidden="true">🏠</span>Home</button>
-  <button class="nav-btn" type="button" data-nav="questions"><span class="nav-ico" aria-hidden="true">💬</span>Our Little Questions</button>
-  <button class="nav-btn" type="button" data-nav="story"><span class="nav-ico" aria-hidden="true">📖</span>Choose Our Story</button>
-  <button class="nav-btn" type="button" data-nav="letter"><span class="nav-ico" aria-hidden="true">💌</span>A Letter for You</button>
-  <button class="nav-btn" type="button" data-nav="generator"><span class="nav-ico" aria-hidden="true">✨</span>The Little Us Generator</button>
-  <button class="nav-btn" type="button" data-nav="surprises"><span class="nav-ico" aria-hidden="true">🎁</span>Little Surprises</button>
+  <button class="nav-btn active" type="button" data-nav="home"><span class="nav-ico" aria-hidden="true">🏠</span>Start</button>
+  <button class="nav-btn" type="button" data-nav="questions"><span class="nav-ico" aria-hidden="true">💬</span>Quizzes</button>
+  <button class="nav-btn" type="button" data-nav="story"><span class="nav-ico" aria-hidden="true">📖</span>Story</button>
+  <button class="nav-btn" type="button" data-nav="letter"><span class="nav-ico" aria-hidden="true">💌</span>Letter</button>
+  <button class="nav-btn" type="button" data-nav="generator"><span class="nav-ico" aria-hidden="true">✨</span>Ideas</button>
+  <button class="nav-btn" type="button" data-nav="surprises"><span class="nav-ico" aria-hidden="true">🎁</span>Extras</button>
 </nav>
 
 <!-- cute toast: occasional boyfriend notifications + easter-egg secrets -->
@@ -418,16 +602,17 @@ body{background:
 <section class="screen active" id="s-welcome" aria-labelledby="welcomeTitle">
   <div class="card">
     <span class="sparkle" style="top:12px;left:14px">✨</span><span class="sparkle" style="top:16px;right:16px;animation-delay:.6s">⭐</span>
+    <div class="sticker-row" aria-hidden="true"><span class="sticker">100% annoying</span><span class="sticker blue">0% boring</span><span class="sticker green">est. chaos dept.</span></div>
     <span class="big-emoji" id="welcomeEmoji" aria-hidden="true" title="psst…">💌</span>
     <h1 class="title" id="welcomeTitle">HEY MENU. ❤️</h1>
     <p class="subtitle" style="font-family:'Playfair Display',serif;font-size:clamp(19px,5.5vw,24px)">You weren't supposed to find this much nonsense in one website.</p>
-    <p style="font-weight:700;color:#d9c2d4;margin-top:6px">A personal collection of funny surprises, made by Visura — just for Menu.</p>
+    <p style="font-weight:700;color:#5c5340;margin-top:6px">A personal collection of funny surprises, made by Visura — just for Menu.</p>
     <div class="announce" aria-label="Warning: One extremely annoying boyfriend has prepared something."><span>⚠️ WARNING: One extremely annoying boyfriend has prepared something. 😂</span></div>
     <button class="btn btn-primary" id="welcomeMorningBtn" type="button" style="background:linear-gradient(135deg,#ffb26b,#ff8fb8);box-shadow:0 12px 26px rgba(255,150,90,.45)">GOOD MORNING, MANIKA ☀️</button>
     <button class="btn btn-primary" id="openBtn" type="button">ENTER THE CHAOS 😂</button>
     <p class="hint">No pressure, no rules. Wander wherever looks fun. 💛</p>
   </div>
-  <p class="footer-note">OPERATION ANNOY HER 💗 • a very serious mission</p>
+  <p class="footer-note">OPERATION ANNOY HER 10.0 — THE REMIX 😂❤️ • printed with love &amp; 3px borders</p>
 </section>
 
 <!-- 2 IMPOSSIBLE NO -->
@@ -712,7 +897,7 @@ body{background:
 <section class="screen" id="s-hub" aria-labelledby="hubTitle">
   <div class="card">
     <span class="big-emoji" aria-hidden="true">😂</span>
-    <h2 class="title" id="hubTitle" style="font-size:clamp(28px,8vw,42px)">ENTER THE CHAOS 😂</h2>
+    <h2 class="title" id="hubTitle" style="font-size:clamp(28px,8vw,42px)">PICK YOUR POISON 😂</h2>
     <p class="subtitle">Pick anything. Skip anything. Come back anytime. No timers, no pressure — just nonsense, made for Menu. ❤️</p>
     <div class="hub-grid">
       <button class="hub-tile" type="button" data-go="angry"><span class="t-ico">😭</span>THE ANGRY GIRLFRIEND EXPERIENCE</button>

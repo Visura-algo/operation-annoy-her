@@ -1,4 +1,12 @@
-# OPERATION ANNOY HER 9.0 — The Ultimate Smile Mission 😂❤️ for Menu, from Visura
+# OPERATION ANNOY HER 10.0 — THE REMIX 😂❤️ for Menu, from Visura
+
+> **10.0 is a full visual remix.** The 8.0/9.0 midnight-cinematic scrapbook is gone:
+> 10.0 is a loud risograph zine — cream newsprint with dot-grid, black ink borders,
+> hard offset shadows, chunky Archivo Black type, rotated sticker badges, hazard-stripe
+> progress bars, and a different paper colour on every screen (angry = yellow,
+> courtroom = tan, chaos = blue, future = starry ink-dark…). Same tested content and
+> exact messages underneath; completely new skin, voice (“Pick Your Poison”, nav:
+> Start · Quizzes · Story · Letter · Ideas · Extras) and snappy pop-in motion.
 
 A personalized interactive prank/love site (single `index.html`, vanilla JS, no backend).
 
